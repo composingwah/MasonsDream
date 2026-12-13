@@ -23,7 +23,7 @@ import masons_dream.registry.MDBlocks;
 public abstract class IcebergFeatureMixin extends Feature<BlockStateConfiguration> {
 
     @Unique
-    private BlockState stonewall$snowCoverState; // null = no cover
+    private BlockState masonsDream$snowCoverState; // null = no cover
 
     protected IcebergFeatureMixin(Codec<BlockStateConfiguration> codec) {
         super(codec);
@@ -31,19 +31,19 @@ public abstract class IcebergFeatureMixin extends Feature<BlockStateConfiguratio
 
     @SuppressWarnings("RedundantCast")
     @Inject(method = "place", at = @At("HEAD"))
-    private void stonewall$rollCover(FeaturePlaceContext<BlockStateConfiguration> context, CallbackInfoReturnable<Boolean> cir) {
+    private void masonsDream$rollCover(FeaturePlaceContext<BlockStateConfiguration> context, CallbackInfoReturnable<Boolean> cir) {
         double roll = context.random().nextDouble();
         if (roll < 0.10) {
-            stonewall$snowCoverState = Blocks.SNOW_BLOCK.defaultBlockState();
+            masonsDream$snowCoverState = Blocks.SNOW_BLOCK.defaultBlockState();
         } else if (roll < 0.40) {
-            stonewall$snowCoverState = MDBlocks.PACKED_SNOW.defaultBlockState();
+            masonsDream$snowCoverState = MDBlocks.PACKED_SNOW.defaultBlockState();
         } else {
-            stonewall$snowCoverState = ((BlockStateConfiguration) context.config()).state;
+            masonsDream$snowCoverState = ((BlockStateConfiguration) context.config()).state;
         }
     }
 
     @Inject(method = "setIcebergBlock", at = @At("HEAD"), cancellable = true)
-    private void stonewall$setIcebergBlock(BlockPos pos, LevelAccessor level, RandomSource random,
+    private void masonsDream$setIcebergBlock(BlockPos pos, LevelAccessor level, RandomSource random,
                                            int hDiff, int height, boolean isEllipse,
                                            boolean snowOnTop, BlockState mainBlockState,
                                            CallbackInfo ci) {
@@ -55,7 +55,7 @@ public abstract class IcebergFeatureMixin extends Feature<BlockStateConfiguratio
                     && (double) hDiff <= (double) random.nextInt(Math.max(1, height / divisor)) + (double) height * 0.6
                     && randomness;
             if (MDConfigAccess.packedSnowGeneration()) {
-                this.setBlock(level, pos, inCoverZone ? stonewall$snowCoverState : mainBlockState);
+                this.setBlock(level, pos, inCoverZone ? masonsDream$snowCoverState : mainBlockState);
             } else if (snowOnTop && inCoverZone) {
                 this.setBlock(level, pos, Blocks.SNOW_BLOCK.defaultBlockState());
             } else {
@@ -66,7 +66,7 @@ public abstract class IcebergFeatureMixin extends Feature<BlockStateConfiguratio
     }
 
     @Inject(method = "isIcebergState", at = @At("RETURN"), cancellable = true)
-    private static void stonewall$isIcebergState(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+    private static void masonsDream$isIcebergState(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValue() && state.is(MDBlocks.PACKED_SNOW.block().get())) cir.setReturnValue(true);
     }
 }

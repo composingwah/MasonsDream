@@ -20,22 +20,22 @@ public class ServerGamePacketListenerImplMixin {
     @Shadow
     public ServerPlayer player;
 
-    @Unique private boolean stonewall$wasUseAction = false; // will be true if "right-click"-use
+    @Unique private boolean masonsDream$wasUseAction = false; // will be true if "right-click"-use
 
     @Inject(method = "handleUseItem", at = @At("HEAD"))
-    private void stonewall$onUseItem(ServerboundUseItemPacket packet, CallbackInfo ci) {
-        this.stonewall$wasUseAction = true;
+    private void masonsDream$onUseItem(ServerboundUseItemPacket packet, CallbackInfo ci) {
+        this.masonsDream$wasUseAction = true;
     }
 
     @Inject(method = "handleUseItemOn", at = @At("HEAD"))
-    private void stonewall$onUseItemOn(ServerboundUseItemOnPacket packet, CallbackInfo ci) {
-        this.stonewall$wasUseAction = true;
+    private void masonsDream$onUseItemOn(ServerboundUseItemOnPacket packet, CallbackInfo ci) {
+        this.masonsDream$wasUseAction = true;
     }
 
     @Inject(method = "handleAnimate", at = @At("TAIL"))
-    private void stonewall$onHandleAnimate(ServerboundSwingPacket packet, CallbackInfo ci) {
-        boolean wasUse = this.stonewall$wasUseAction;
-        this.stonewall$wasUseAction = false;
+    private void masonsDream$onHandleAnimate(ServerboundSwingPacket packet, CallbackInfo ci) {
+        boolean wasUse = this.masonsDream$wasUseAction;
+        this.masonsDream$wasUseAction = false;
 
         if (wasUse) return;
 

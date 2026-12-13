@@ -31,7 +31,7 @@ public class MDBlockTagProvider extends BlockTagsProvider {
         super(output, lookupProvider, Constants.MOD_ID);
     }
 
-    protected @NonNull Iterable<Block> getKnownBlocks() { // gets every new block from Stonewall
+    protected @NonNull Iterable<Block> getKnownBlocks() { // gets every new block from Mason's Dream
         return NeoForgeRegistryHelper.BLOCKS.getEntries()
                 .stream()
                 .map(entry ->(Block) entry.value())

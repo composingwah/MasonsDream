@@ -18,7 +18,7 @@ public class MDBiomeCatalystItem extends Item {
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> builder, TooltipFlag tooltipFlag) {
-        String messageTranslationKey = "stone_walls.biomeStaffCatalyst.useless";
+        String messageTranslationKey = "masons_dream.biomeStaffCatalyst.useless";
         if (!MDConfigAccess.biomeStaffRequiresCatalyst() || MDConfigAccess.biomeStaffDisabled()) {
             builder.accept(Component.translatableWithFallback(messageTranslationKey, "Useless with current mod config").withColor(11184810));
         }

@@ -23,7 +23,7 @@ public class MDItemTagProvider extends ItemTagsProvider {
         super(output, lookupProvider, Constants.MOD_ID);
     }
 
-    protected @NonNull Iterable<Item> getKnownItems() { // gets every new item from Stonewall
+    protected @NonNull Iterable<Item> getKnownItems() { // gets every new item from Masons Dream
         return NeoForgeRegistryHelper.ITEMS.getEntries()
                 .stream()
                 .map(entry ->(Item) entry.value())

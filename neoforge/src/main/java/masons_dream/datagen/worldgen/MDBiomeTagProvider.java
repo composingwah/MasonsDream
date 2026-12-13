@@ -28,6 +28,10 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptionalTag(BiomeTags.IS_OVERWORLD)
                 .addOptionalTag(Tags.Biomes.IS_OVERWORLD)
                 .addOptionalTag(RUBiomeTags.ALL_OVERWORLD);
+        tag(MDBiomeTags.BIOME_STAFF_WHITELIST)
+                .addOptionalTag(BiomeTags.IS_OVERWORLD)
+                .addOptionalTag(Tags.Biomes.IS_OVERWORLD)
+                .addOptionalTag(RUBiomeTags.ALL_OVERWORLD);
         tag(MDBiomeTags.GENERATES_DRIPSTONE_MALACHITE)
                 .addOptional(Biomes.DRIPSTONE_CAVES);
         tag(MDBiomeTags.GENERATES_CALCITE_MALACHITE_VEINS)

@@ -1,4 +1,4 @@
-# Stonewall
+# Mason's Dream
 This project is developed using the MultiLoader Template, as to provide easy access on both NeoForge and Fabric.
 
 This mod aims to fill in a few gaps I'm missing as a builder in the vanilla game, mostly focused on the stones of minecraft.
@@ -19,7 +19,7 @@ On fabric, mod-menu is required for fzzy-config
 This mod has explicit compatability with Biomes O'Plenty, Regions Unexplored and Nature's Spirit, 
 adding additional block variants to their rocks and gems while they are detected.
 
-Other mods and datapacks which affect worldgen should be mostly compatible with Stonewall, 
+Other mods and datapacks which affect worldgen should be mostly compatible with Mason's Dream, 
 but there might be some unintended behavior when additional ore-variants are enabled.
 
 ### AI Policy

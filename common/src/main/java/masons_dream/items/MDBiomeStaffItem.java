@@ -1,5 +1,6 @@
 package masons_dream.items;
 
+import masons_dream.registry.MDBiomeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -65,7 +66,7 @@ public class MDBiomeStaffItem extends Item {
         return super.canDestroyBlock(itemStack, state, level, pos, user);
     }
 
-    public void biomeStaffSwing(ItemStack itemStack, Player player) { // also used by the ServerGamePacketListenerImpl - mixin
+    public void biomeStaffSwing(ItemStack itemStack, Player player) { // used by the ServerGamePacketListenerImplMixin when punching while sneaking
 
         if (itemStack.has(MDDataComponents.SAVED_BIOME.get()) || itemStack.has(MDDataComponents.BIOME_STAFF_RANGE.get())) {
             ServerLevel level = (ServerLevel) player.level();
@@ -106,8 +107,8 @@ public class MDBiomeStaffItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        if (MDConfigAccess.biomeStaffRestrictedToOverworld() && !currentBiome.is(BiomeTags.IS_OVERWORLD)) {
-            String wrongBiome = "stone_walls.biomeStaff.wrongBiome";
+        if (MDConfigAccess.biomeStaffRestrictedToOverworld() && !currentBiome.is(MDBiomeTags.BIOME_STAFF_WHITELIST)) {
+            String wrongBiome = "masons_dream.biomeStaff.wrongBiome";
 
             player.playSound(SoundEvents.FIRE_EXTINGUISH, 0.4F, 0.8F);
             player.sendOverlayMessage(Component.translatableWithFallback(wrongBiome, "The Biome Staff only works in the Overworld"));
@@ -158,7 +159,7 @@ public class MDBiomeStaffItem extends Item {
         }
 
         if (Objects.equals(stack.get(MDDataComponents.SAVED_BIOME.get()), currentBiome)) { // Do nothing when the current and saved biomes are the same
-            String sameBiome = "stone_walls.biomeStaff.sameBiome";
+            String sameBiome = "masons_dream.biomeStaff.sameBiome";
 
             player.playSound(SoundEvents.DISPENSER_FAIL, 0.4F, 1);
             player.sendOverlayMessage(Component.translatableWithFallback(sameBiome, "Saved Biome and current Biome are the same!"));
@@ -178,7 +179,7 @@ public class MDBiomeStaffItem extends Item {
             }
 
             if ((biomeCatalyst == null)) { // If the player has no biome catalyst, do nothing
-                String noCatalystFound = "stone_walls.biomeStaff.noBiomeCatalystFound";
+                String noCatalystFound = "masons_dream.biomeStaff.noBiomeCatalystFound";
 
                 player.playSound(SoundEvents.DISPENSER_FAIL, 0.4F, 1);
                 player.sendOverlayMessage(Component.translatableWithFallback(noCatalystFound, "No Biome Catalyst found!"));
@@ -216,7 +217,7 @@ public class MDBiomeStaffItem extends Item {
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> builder, TooltipFlag tooltipFlag) {
         if (MDConfigAccess.biomeStaffDisabled()) {
-            String biomeStaffDisabledKey = "stone_walls.biomeStaff.biomeStaffDisabled";
+            String biomeStaffDisabledKey = "masons_dream.biomeStaff.biomeStaffDisabled";
             String biomeStaffDisabled = "The Biome Staff features are currently disabled";
             builder.accept(Component.translatableWithFallback(biomeStaffDisabledKey, biomeStaffDisabled).withColor(13114900));
         }
@@ -231,8 +232,8 @@ public class MDBiomeStaffItem extends Item {
                 String biomeSource = biomeString.substring(0, indexOf);
                 String biomeName = biomeString.substring(indexOf + 1);
                 String biomeTranslationKey = "biome." + biomeSource + "." + biomeName;
-                String messageTranslationKey = "stone_walls.biomeStaff.hoverTextStart";
-                String messageRadiusTranslationKey = "stone_walls.biomeStaff.hoverTextRadius";
+                String messageTranslationKey = "masons_dream.biomeStaff.hoverTextStart";
+                String messageRadiusTranslationKey = "masons_dream.biomeStaff.hoverTextRadius";
 
                 int biomeColor = savedBiome.value().getFoliageColor();
 
@@ -245,7 +246,7 @@ public class MDBiomeStaffItem extends Item {
             }
         }
         if (completeColumn) {
-            String topToBottomEnabled = "stone_walls.biomeStaff.topToBottomEnabled";
+            String topToBottomEnabled = "masons_dream.biomeStaff.topToBottomEnabled";
             builder.accept(Component.translatableWithFallback(topToBottomEnabled, "Works in complete Column"));
         }
     }

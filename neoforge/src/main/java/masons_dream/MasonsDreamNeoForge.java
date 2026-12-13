@@ -37,7 +37,7 @@ public class MasonsDreamNeoForge {
                 event.addPackFinders(
                         Identifier.fromNamespaceAndPath(Constants.MOD_ID, "resourcepacks/bop_fixes"),
                         PackType.SERVER_DATA,
-                        Component.literal("Stonewall BOP fixes"),
+                        Component.literal("Mason's Dream BOP fixes"),
                         PackSource.DEFAULT,
                         true,
                         Pack.Position.TOP
