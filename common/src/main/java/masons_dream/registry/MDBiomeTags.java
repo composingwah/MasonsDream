@@ -17,6 +17,7 @@ public class MDBiomeTags {
     private static final List<TagKey<Biome>> BIOME_TAGS = new ArrayList<>();
 
     public static final TagKey<Biome> OVERWORLD_BIOMES = create("overworld_biomes");
+    public static final TagKey<Biome> BIOME_STAFF_WHITELIST = create("biome_staff_whitelist");
 
     public static final TagKey<Biome> GENERATES_CALCITE_MALACHITE_VEINS = create("generates_calcite_malachite_veins");
     public static final TagKey<Biome> GENERATES_DRIPSTONE_MALACHITE = create("generates_dripstone_malachite");

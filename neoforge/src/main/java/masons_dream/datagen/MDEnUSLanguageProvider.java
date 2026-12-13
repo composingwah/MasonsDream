@@ -138,7 +138,7 @@ public class MDEnUSLanguageProvider extends LanguageProvider {
             add(itemTag, formatString(itemTag.location().getPath()));
         }
 
-        add(MDCreativeTabs.STONEWALL_TAB.get().getDisplayName(), Constants.MOD_NAME);
+        add(MDCreativeTabs.MASONS_DREAM_TAB.get().getDisplayName(), Constants.MOD_NAME);
 
         add("masons_dream.biomeStaff.biomeStaffDisabled", "The Biome Staff features are currently disabled");
         add("masons_dream.biomeStaff.hoverTextStart", "Saved biome: ");

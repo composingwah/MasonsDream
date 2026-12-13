@@ -7,6 +7,10 @@
     "authors": [
         "${mod_author}"
     ],
+    "contact": {
+        "homepage": "${modURL}",
+        "sources": "${gitURL}"
+    },
     "license": "${license}",
     "icon": "masons_dream.png",
     "environment": "*",

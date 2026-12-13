@@ -15,8 +15,8 @@ public final class MDCreativeTabs {
     }
 
 
-    public static final RegistryHandle<CreativeModeTab> STONEWALL_TAB =
-            Services.REGISTRY.registerCreativeTab("stonewall_tab", () -> new ItemStack(MDBlocks.PRIDE_BRICK_WALL.item().get()),
+    public static final RegistryHandle<CreativeModeTab> MASONS_DREAM_TAB =
+            Services.REGISTRY.registerCreativeTab("masons_dream_tab", () -> new ItemStack(MDBlocks.PRIDE_BRICK_WALL.item().get()),
                     output -> BuiltInRegistries.ITEM.stream()
                             .filter(entry -> Objects.equals(BuiltInRegistries.ITEM.getKey(entry).getNamespace(), Constants.MOD_ID))
                             .forEachOrdered(output::accept));

@@ -14,7 +14,7 @@ import masons_dream.items.MDBiomeStaffItem;
 public class PlayerMixin {
 
     @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
-    private void stonewall$onAttack(Entity entity, CallbackInfo ci) {
+    private void masonsDream$onAttack(Entity entity, CallbackInfo ci) {
         Player player = (Player) (Object) this;
         ItemStack stack = player.getMainHandItem();
 

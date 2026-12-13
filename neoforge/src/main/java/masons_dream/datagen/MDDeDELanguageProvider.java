@@ -44,14 +44,14 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 || string.endsWith("fliesen");
     }
 
-    protected Iterable<Block> getKnownBlocks() { // gets every new block from Stonewall
+    protected Iterable<Block> getKnownBlocks() { // gets every new block from Masons Dream
         return NeoForgeRegistryHelper.BLOCKS.getEntries()
                 .stream()
                 .map(entry ->(Block) entry.value())
                 .toList();
     }
 
-    protected Iterable<Item> getKnownItems() { // gets every new item from Stonewall
+    protected Iterable<Item> getKnownItems() { // gets every new item from Masons Dream
         return NeoForgeRegistryHelper.ITEMS.getEntries()
                 .stream()
                 .map(entry ->(Item) entry.value())
@@ -733,7 +733,7 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 }
         );
 
-        add(MDCreativeTabs.STONEWALL_TAB.get().getDisplayName(), Constants.MOD_NAME);
+        add(MDCreativeTabs.MASONS_DREAM_TAB.get().getDisplayName(), Constants.MOD_NAME);
 
 
         add("masons_dream.biomeStaff.biomeStaffDisabled", "Der Biomwandler ist aktuell funktionslos");

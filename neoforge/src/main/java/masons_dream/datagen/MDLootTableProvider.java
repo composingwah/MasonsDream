@@ -43,19 +43,19 @@ public class MDLootTableProvider extends LootTableProvider {
                 output,
                 Set.of(),
                 List.of(
-                        new SubProviderEntry(StonewallBlockLootSubProvider::new, LootContextParamSets.BLOCK)
+                        new SubProviderEntry(MasonsDreamBlockLootSubProvider::new, LootContextParamSets.BLOCK)
                 ),
                 registries
         );
     }
 
-    public static class StonewallBlockLootSubProvider extends BlockLootSubProvider {
-        StonewallBlockLootSubProvider(HolderLookup.Provider registries) {
+    public static class MasonsDreamBlockLootSubProvider extends BlockLootSubProvider {
+        MasonsDreamBlockLootSubProvider(HolderLookup.Provider registries) {
             super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
         }
 
         @Override
-        protected @NonNull Iterable<Block> getKnownBlocks() { // gets every new block from Stonewall
+        protected @NonNull Iterable<Block> getKnownBlocks() { // gets every new block from MasonsDream
             return NeoForgeRegistryHelper.BLOCKS.getEntries()
                     .stream()
                     .map(entry ->(Block) entry.value())
