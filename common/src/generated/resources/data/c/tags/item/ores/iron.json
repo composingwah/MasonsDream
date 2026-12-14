@@ -27,18 +27,6 @@
     {
       "id": "masons_dream:basalt_iron_ore",
       "required": false
-    },
-    {
-      "id": "masons_dream:chalk_iron_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_iron_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_iron_ore",
-      "required": false
     }
   ]
 }

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "masons_dream:block/natures_spirit_compat/mossy_chert_top",
-    "side": "masons_dream:block/natures_spirit_compat/mossy_chert"
-  }
-}

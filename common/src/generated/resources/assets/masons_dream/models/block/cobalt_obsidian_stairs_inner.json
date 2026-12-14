@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "regions_unexplored:block/cobalt_obsidian",
-    "side": "regions_unexplored:block/cobalt_obsidian",
-    "top": "regions_unexplored:block/cobalt_obsidian"
-  }
-}

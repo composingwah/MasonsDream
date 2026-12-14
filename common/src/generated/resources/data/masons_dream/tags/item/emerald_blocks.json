@@ -67,18 +67,6 @@
     {
       "id": "masons_dream:basalt_emerald_ore",
       "required": false
-    },
-    {
-      "id": "masons_dream:chalk_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_emerald_ore",
-      "required": false
     }
   ]
 }

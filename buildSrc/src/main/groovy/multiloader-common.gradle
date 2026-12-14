@@ -82,12 +82,10 @@ processResources {
             'glitchCore_version'           : glitchCore_version,
             'terraBlender_version'         : terraBlender_version,
             'regionsUnexplored_version'    : regionsUnexplored_version,
-            'lithostitched_version'        : lithostitched_version,
-            'drops_backport_version'       : drops_backport_version,
-            'unified_api_version'          : unified_api_version,
+            //'lithostitched_version'        : lithostitched_version,
             'natures_spirit_version'       : natures_spirit_version,
-            'supplementaries_version'      : supplementaries_version,
-            'moonlight_version'            : moonlight_version
+            //'supplementaries_version'      : supplementaries_version,
+            //'moonlight_version'            : moonlight_version
     ]
 
     var jsonExpandProps = expandProps.collectEntries {

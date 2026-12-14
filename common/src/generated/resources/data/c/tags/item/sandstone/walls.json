@@ -101,22 +101,6 @@
       "required": false
     },
     {
-      "id": "masons_dream:smooth_pink_sandstone_wall",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_pink_sandstone_wall",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_brick_wall",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_tile_wall",
-      "required": false
-    },
-    {
       "id": "minecraft:sandstone_wall",
       "required": false
     },

@@ -25,18 +25,6 @@
       "required": false
     },
     {
-      "id": "#regions_unexplored:silt/all",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:peat/all",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:dirt_and_podzol",
-      "required": false
-    },
-    {
       "id": "minecraft:dirt",
       "required": false
     },
@@ -70,10 +58,6 @@
     },
     {
       "id": "minecraft:stone",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:red_moss_block",
       "required": false
     }
   ]

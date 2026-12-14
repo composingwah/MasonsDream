@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/button_pressed",
-  "textures": {
-    "texture": "masons_dream:block/bop_compat/smooth_brimstone"
-  }
-}

@@ -1,16 +1,12 @@
 package masons_dream.datagen.worldgen;
 
 import biomesoplenty.api.biome.BOPBiomes;
-import net.hibiscus.naturespirit.registration.NSBiomes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.neoforge.common.Tags;
-import net.rebel459.drops_backport.registry.DBBiomes;
-import net.regions_unexplored.registry.data.RUBiomes;
-import net.regions_unexplored.registry.tag.RUBiomeTags;
 import org.jspecify.annotations.NonNull;
 import masons_dream.Constants;
 import masons_dream.registry.MDBiomeTags;
@@ -27,11 +23,13 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
         tag(MDBiomeTags.OVERWORLD_BIOMES)
                 .addOptionalTag(BiomeTags.IS_OVERWORLD)
                 .addOptionalTag(Tags.Biomes.IS_OVERWORLD)
-                .addOptionalTag(RUBiomeTags.ALL_OVERWORLD);
+//                .addOptionalTag(RUBiomeTags.ALL_OVERWORLD)
+        ;
         tag(MDBiomeTags.BIOME_STAFF_WHITELIST)
                 .addOptionalTag(BiomeTags.IS_OVERWORLD)
                 .addOptionalTag(Tags.Biomes.IS_OVERWORLD)
-                .addOptionalTag(RUBiomeTags.ALL_OVERWORLD);
+//                .addOptionalTag(RUBiomeTags.ALL_OVERWORLD)
+        ;
         tag(MDBiomeTags.GENERATES_DRIPSTONE_MALACHITE)
                 .addOptional(Biomes.DRIPSTONE_CAVES);
         tag(MDBiomeTags.GENERATES_CALCITE_MALACHITE_VEINS)
@@ -65,10 +63,10 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptional(BOPBiomes.CRAG)
                 .addOptional(BOPBiomes.JADE_CLIFFS)
                 .addOptional(BOPBiomes.HIGHLAND)
-                .addOptional(RUBiomes.CHALK_CLIFFS)
-                .addOptional(RUBiomes.TROPICAL_RIVER)
-                .addOptional(RUBiomes.MUDDY_RIVER)
-                .addOptional(RUBiomes.ANCIENT_DELTA)
+//                .addOptional(RUBiomes.CHALK_CLIFFS)
+//                .addOptional(RUBiomes.TROPICAL_RIVER)
+//                .addOptional(RUBiomes.MUDDY_RIVER)
+//                .addOptional(RUBiomes.ANCIENT_DELTA)
                 .addOptional(Biomes.RIVER)
                 .addOptional(Biomes.DRIPSTONE_CAVES)
                 .addOptional(Biomes.LUSH_CAVES)
@@ -77,10 +75,11 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptional(Biomes.WINDSWEPT_FOREST);
         tag(MDBiomeTags.GENERATES_LUSH_MOSSY_STONES)
                 .addOptional(Biomes.LUSH_CAVES)
-                .addOptional(RUBiomes.ANCIENT_DELTA);
+//                .addOptional(RUBiomes.ANCIENT_DELTA)
+        ;
         tag(MDBiomeTags.GENERATES_CAVE_DIRT)
-                .addOptionalTag(RUBiomeTags.SURFACE_PEAT)
-                .addOptionalTag(RUBiomeTags.SURFACE_SILT)
+//                .addOptionalTag(RUBiomeTags.SURFACE_PEAT)
+//                .addOptionalTag(RUBiomeTags.SURFACE_SILT)
                 .addOptionalTag(Tags.Biomes.IS_TEMPERATE_OVERWORLD)
                 .addOptionalTag(Tags.Biomes.IS_PLAINS)
                 .addOptionalTag(Tags.Biomes.IS_FOREST)
@@ -94,7 +93,8 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptionalTag(Tags.Biomes.IS_FLORAL)
                 .addOptional(Biomes.MUSHROOM_FIELDS)
                 .addOptional(Biomes.WINDSWEPT_FOREST)
-                .addOptional(DBBiomes.DAPPLED_FOREST);
+//                .addOptional(DBBiomes.DAPPLED_FOREST)
+        ;
         tag(MDBiomeTags.GENERATES_CAVE_MUD)
                 .addOptionalTag(BiomeTags.IS_RIVER)
                 .addOptionalTag(BiomeTags.IS_OCEAN)
@@ -119,15 +119,17 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
         tag(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)
                 .addOptional(Biomes.LUSH_CAVES)
                 .addOptional(Biomes.DRIPSTONE_CAVES)
-                .addOptional(DBBiomes.SULFUR_CAVES)
+                .addOptional(Biomes.SULFUR_CAVES)
                 .addOptional(BOPBiomes.GLOWING_GROTTO)
                 .addOptional(BOPBiomes.VOLCANO)
-                .addOptional(RUBiomes.INFERNO)
-                .addOptional(RUBiomes.REMOVED_SCORCHING_CAVES)
-                .addOptional(RUBiomes.REDSTONE_CAVES)
-                .addOptional(RUBiomes.PRISMACHASM)
-                .addOptional(RUBiomes.BIOSHROOM_CAVES)
-                .addOptional(RUBiomes.ANCIENT_DELTA);
+                .addOptionalTag(Tags.Biomes.IS_CAVE)
+//                .addOptional(RUBiomes.INFERNO)
+//                .addOptional(RUBiomes.REMOVED_SCORCHING_CAVES)
+//                .addOptional(RUBiomes.REDSTONE_CAVES)
+//                .addOptional(RUBiomes.PRISMACHASM)
+//                .addOptional(RUBiomes.BIOSHROOM_CAVES)
+//                .addOptional(RUBiomes.ANCIENT_DELTA)
+        ;
         tag(MDBiomeTags.STONY_CLIFFS_BLACKLIST)
                 .addOptionalTag(BiomeTags.IS_END)
                 .addOptionalTag(BiomeTags.IS_NETHER)
@@ -144,16 +146,17 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptional(Biomes.BADLANDS)
                 .addOptional(Biomes.ERODED_BADLANDS)
                 .addOptional(Biomes.WOODED_BADLANDS)
-                .addOptional(DBBiomes.SULFUR_CAVES)
+                .addOptional(Biomes.SULFUR_CAVES)
                 .addOptional(BOPBiomes.VOLCANO)
                 .addOptional(BOPBiomes.HOT_SPRINGS)
                 .addOptional(BOPBiomes.CRAG)
                 .addOptional(BOPBiomes.WASTELAND)
-                .addOptional(RUBiomes.CHALK_CLIFFS)
-                .addOptional(NSBiomes.WHITE_CLIFFS);
+//                .addOptional(RUBiomes.CHALK_CLIFFS)
+//                .addOptional(NSBiomes.WHITE_CLIFFS)
+        ;
         tag(MDBiomeTags.STONY_CLIFFS_WHITELIST)
-                .addOptional(RUBiomes.DRY_BUSHLAND)
-                .addOptional(RUBiomes.OLD_GROWTH_FOREST)
+//                .addOptional(RUBiomes.DRY_BUSHLAND)
+//                .addOptional(RUBiomes.OLD_GROWTH_FOREST)
                 .addOptional(BOPBiomes.DRYLAND)
                 .addOptional(BOPBiomes.TUNDRA)
                 .addOptional(BOPBiomes.WASTELAND_STEPPE);
@@ -165,7 +168,7 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptional(Biomes.FROZEN_PEAKS)
                 .addOptional(Biomes.JAGGED_PEAKS)
                 .addOptional(Biomes.ICE_SPIKES)
-                .addOptional(NSBiomes.SNOWCAPPED_RED_PEAKS)
+//                .addOptional(NSBiomes.SNOWCAPPED_RED_PEAKS)
                 .addOptional(BOPBiomes.COLD_DESERT);
         tag(MDBiomeTags.SPARSE_PACKED_SNOW)
                 .addOptional(Biomes.WINDSWEPT_HILLS)
@@ -174,11 +177,12 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptional(BOPBiomes.MUSKEG)
                 .addOptional(BOPBiomes.SNOWY_FIR_CLEARING)
                 .addOptional(BOPBiomes.TUNDRA)
-                .addOptional(RUBiomes.REMOVED_FROZEN_TUNDRA)
-                .addOptional(RUBiomes.ICY_HEIGHTS)
-                .addOptional(RUBiomes.SPIRES)
-                .addOptional(NSBiomes.TUNDRA)
-                .addOptional(NSBiomes.BOREAL_TAIGA);
+//                .addOptional(RUBiomes.REMOVED_FROZEN_TUNDRA)
+//                .addOptional(RUBiomes.ICY_HEIGHTS)
+//                .addOptional(RUBiomes.SPIRES)
+//                .addOptional(NSBiomes.TUNDRA)
+//                .addOptional(NSBiomes.BOREAL_TAIGA)
+        ;
         tag(MDBiomeTags.GENERATES_CITRINE_GEODES)
                 .addOptionalTag(BiomeTags.IS_JUNGLE)
                 .addOptionalTag(BiomeTags.IS_SAVANNA)
@@ -204,10 +208,11 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptionalTag(Tags.Biomes.IS_DRY_OVERWORLD)
                 .addOptional(BOPBiomes.HOT_SPRINGS)
                 .addOptional(BOPBiomes.MEDITERRANEAN_FOREST)
-                .addOptional(RUBiomes.FLOWER_FIELDS)
-                .addOptional(RUBiomes.ANCIENT_DELTA)
-                .addOptional(RUBiomes.PRISMACHASM)
-                .addOptional(DBBiomes.DAPPLED_FOREST);
+//                .addOptional(RUBiomes.FLOWER_FIELDS)
+//                .addOptional(RUBiomes.ANCIENT_DELTA)
+//                .addOptional(RUBiomes.PRISMACHASM)
+//                .addOptional(DBBiomes.DAPPLED_FOREST)
+        ;
         tag(MDBiomeTags.GENERATES_EMERALD_GEODES)
                 .addOptional(Biomes.MEADOW)
                 .addOptional(Biomes.CHERRY_GROVE)
@@ -224,7 +229,8 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptionalTag(Tags.Biomes.IS_MOUNTAIN)
                 .addOptionalTag(Tags.Biomes.IS_MOUNTAIN_PEAK)
                 .addOptionalTag(Tags.Biomes.IS_MOUNTAIN_SLOPE)
-                .addOptional(RUBiomes.PRISMACHASM);
+//                .addOptional(RUBiomes.PRISMACHASM)
+        ;
         tag(MDBiomeTags.GENERATES_PRISMARINE_GEODES)
                 .addOptionalTag(BiomeTags.IS_OCEAN)
                 .addOptionalTag(BiomeTags.IS_BEACH)
@@ -232,13 +238,15 @@ public class MDBiomeTagProvider extends BiomeTagsProvider {
                 .addOptional(Biomes.MANGROVE_SWAMP)
                 .addOptionalTag(Tags.Biomes.IS_OCEAN)
                 .addOptionalTag(Tags.Biomes.IS_BEACH)
-                .addOptional(RUBiomes.PRISMACHASM);
+//                .addOptional(RUBiomes.PRISMACHASM)
+        ;
         tag(MDBiomeTags.GENERATES_EXPOSED_PRISMARINE_GEODES)
                 .addOptionalTag(BiomeTags.IS_DEEP_OCEAN)
                 .addOptionalTag(Tags.Biomes.IS_DEEP_OCEAN)
                 .addOptional(Biomes.OCEAN)
                 .addOptional(Biomes.COLD_OCEAN)
-                .addOptional(RUBiomes.HYACINTH_DEEPS);
+//                .addOptional(RUBiomes.HYACINTH_DEEPS)
+        ;
 
     }
 }

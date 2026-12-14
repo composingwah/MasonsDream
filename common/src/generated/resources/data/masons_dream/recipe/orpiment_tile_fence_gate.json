@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tile_fence_gate"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tiles"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "fences",
+  "key": {
+    "m": "masons_dream:orpiment_tiles",
+    "s": "biomesoplenty:orpiment"
+  },
+  "pattern": [
+    "sms",
+    "sms"
+  ],
+  "result": {
+    "count": 2,
+    "id": "masons_dream:orpiment_tile_fence_gate"
+  }
+}

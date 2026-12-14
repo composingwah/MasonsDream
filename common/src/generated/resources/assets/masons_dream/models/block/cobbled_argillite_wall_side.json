@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/template_wall_side",
-  "textures": {
-    "wall": "masons_dream:block/ru_compat/cobbled_argillite"
-  }
-}

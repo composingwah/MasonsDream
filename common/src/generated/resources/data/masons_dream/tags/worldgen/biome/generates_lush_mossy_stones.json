@@ -3,10 +3,6 @@
     {
       "id": "minecraft:lush_caves",
       "required": false
-    },
-    {
-      "id": "regions_unexplored:ancient_delta",
-      "required": false
     }
   ]
 }

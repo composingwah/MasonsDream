@@ -70,9 +70,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
         String fixed = "";
 
         if (replaced.contains("item")) {
-            reformatted = replaced.replace("item.masons_dream.", "");
+            reformatted = replaced.replace("item.masons dream.", "");
         } else if (replaced.contains("block")) {
-            reformatted = replaced.replace("block.masons_dream.", "");
+            reformatted = replaced.replace("block.masons dream.", "");
         } else {
             reformatted = replaced;
         }
@@ -267,8 +267,8 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translatedMaterial = translatedVariant.replace("pink sandstone", "rosa sandstein");
         } else if (translatedVariant.contains("sandstone")) {
             translatedMaterial = translatedVariant.replace("sandstone", "sandstein");
-        } else if (translatedVariant.contains("brimstone")) {
-            translatedMaterial = translatedVariant.replace("brimstone", "schwefel");
+        } else if (translatedVariant.contains("orpiment")) {
+            translatedMaterial = translatedVariant.replace("orpiment", "auripigment");
         } else if (translatedVariant.contains("fired mud")) {
             if (isFeminine(translatedVariant) || isPlural(translatedVariant)) {
                 translatedMaterial = translatedVariant.replace("fired mud", "gebrannte schlamm");

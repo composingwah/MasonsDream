@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "masons_dream:block/bop_compat/brimstone_tiles",
-    "side": "masons_dream:block/bop_compat/brimstone_tiles",
-    "top": "masons_dream:block/bop_compat/brimstone_tiles"
-  }
-}

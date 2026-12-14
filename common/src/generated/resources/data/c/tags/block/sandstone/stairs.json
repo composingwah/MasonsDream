@@ -79,18 +79,6 @@
     {
       "id": "masons_dream:black_sandstone_tile_stairs",
       "required": false
-    },
-    {
-      "id": "masons_dream:cut_pink_sandstone_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_tile_stairs",
-      "required": false
     }
   ]
 }

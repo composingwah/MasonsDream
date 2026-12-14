@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tile_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "biomesoplenty:orpiment_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orpiment_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomesoplenty:orpiment_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:orpiment_tile_slab_from_orpiment_bricks_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orpiment_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:orpiment_tile_slab_from_orpiment_bricks_stonecutting"
+    ]
+  }
+}

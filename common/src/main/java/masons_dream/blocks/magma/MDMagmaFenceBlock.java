@@ -25,10 +25,6 @@ public class MDMagmaFenceBlock extends MDFenceBlock {
         );
     }
 
-    @SuppressWarnings("unused")
-    private static boolean always(BlockState state, BlockGetter blockGetter, BlockPos pos) {
-        return true;
-    }
 
     @SuppressWarnings("unused")
     private static BlockPos postProcessAbove(BlockState state, BlockGetter blockGetter, BlockPos pos) {

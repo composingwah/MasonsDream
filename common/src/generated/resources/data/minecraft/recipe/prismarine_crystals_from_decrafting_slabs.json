@@ -10,28 +10,11 @@
     }
   ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "#masons_dream:prismarine_crystal_slabs"
   ],
   "result": {
     "count": 2,
     "id": "minecraft:prismarine_crystals"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "minecraft:prismarine_crystals"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:polished_prismarine_crystal_block"
-      ]
-    }
-  ]
+  }
 }

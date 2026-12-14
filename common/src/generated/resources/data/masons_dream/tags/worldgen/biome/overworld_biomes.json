@@ -7,10 +7,6 @@
     {
       "id": "#c:is_overworld",
       "required": false
-    },
-    {
-      "id": "#regions_unexplored:all_overworld",
-      "required": false
     }
   ]
 }

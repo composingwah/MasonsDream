@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tiles"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "biomesoplenty:orpiment_bricks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "biomesoplenty:orpiment_bricks"
+  },
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "masons_dream:orpiment_tiles"
+  }
+}

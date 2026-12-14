@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tile_wall"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "masons_dream:orpiment_tiles"
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "masons_dream:orpiment_tile_wall"
+  }
+}

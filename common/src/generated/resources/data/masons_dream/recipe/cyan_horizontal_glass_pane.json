@@ -10,7 +10,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "horizontal_panes",
   "key": {
     "p": "minecraft:cyan_stained_glass_pane"
@@ -21,21 +20,5 @@
   "result": {
     "count": 3,
     "id": "masons_dream:cyan_horizontal_glass_pane"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:cyan_horizontal_glass_pane"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "minecraft:cyan_stained_glass_pane"
-      ]
-    }
-  ]
+  }
 }

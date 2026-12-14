@@ -59,6 +59,14 @@ public record MDWoodTypes() {
                     "basalt", MDBlockSetTypes.BASALT, SoundType.BASALT, SoundType.CHERRY_WOOD_HANGING_SIGN, SoundEvents.CHERRY_WOOD_FENCE_GATE_CLOSE, SoundEvents.CHERRY_WOOD_FENCE_GATE_OPEN
             )
     );
+    public static final WoodType SULFUR = MDWoodTypes.register(new WoodType(
+                    "sulfur", MDBlockSetTypes.SULFUR, SoundType.SULFUR, SoundType.CHERRY_WOOD_HANGING_SIGN, SoundEvents.CHERRY_WOOD_FENCE_GATE_CLOSE, SoundEvents.CHERRY_WOOD_FENCE_GATE_OPEN
+            )
+    );
+    public static final WoodType CINNABAR = MDWoodTypes.register(new WoodType(
+                    "cinnabar", MDBlockSetTypes.CINNABAR, SoundType.CINNABAR, SoundType.CHERRY_WOOD_HANGING_SIGN, SoundEvents.CHERRY_WOOD_FENCE_GATE_CLOSE, SoundEvents.CHERRY_WOOD_FENCE_GATE_OPEN
+            )
+    );
     public static final WoodType RESIN = MDWoodTypes.register(new WoodType(
                     "resin", MDBlockSetTypes.RESIN, SoundType.RESIN_BRICKS, SoundType.CHERRY_WOOD_HANGING_SIGN, SoundEvents.CHERRY_WOOD_FENCE_GATE_CLOSE, SoundEvents.CHERRY_WOOD_FENCE_GATE_OPEN
             )

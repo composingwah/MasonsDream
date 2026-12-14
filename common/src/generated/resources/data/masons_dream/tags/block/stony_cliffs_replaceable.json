@@ -1,18 +1,6 @@
 {
   "values": [
     {
-      "id": "#regions_unexplored:silt/all",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:peat/all",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:dirt_and_podzol",
-      "required": false
-    },
-    {
       "id": "minecraft:dirt",
       "required": false
     },
@@ -62,14 +50,6 @@
     },
     {
       "id": "biomesoplenty:white_sand",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:ashen_dirt",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:ashen_grass",
       "required": false
     }
   ]

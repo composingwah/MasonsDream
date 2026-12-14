@@ -25,7 +25,7 @@ public class MDMagmaBlock extends MDBlock {
         );
     }
 
-    public static boolean always(BlockState state, BlockGetter blockGetter, BlockPos pos) {
+    public static boolean always(BlockState blockState) {
         return true;
     }
 

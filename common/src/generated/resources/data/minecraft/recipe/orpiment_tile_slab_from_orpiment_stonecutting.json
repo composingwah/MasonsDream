@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tile_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "biomesoplenty:orpiment"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "biomesoplenty:orpiment",
+  "result": {
+    "count": 2,
+    "id": "masons_dream:orpiment_tile_slab"
+  }
+}

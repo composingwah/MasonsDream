@@ -8,22 +8,19 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
     // Dependencies
-    compileOnly("com.terraformersmc:modmenu:${modmenu_version}")
-    compileOnly("me.fzzyhmstrs:fzzy_config:${fzzy_config_version}") {
+    implementation("com.terraformersmc:modmenu:${modmenu_version}")
+    implementation("me.fzzyhmstrs:fzzy_config:${fzzy_config_version}") {
         // Excluded because 0.7.0-SNAPSHOT doesn't exist as of this commit
         // It only impacts dev testing and shouldn't be an issue for a release
         exclude group: "me.lucko", module: "fabric-permissions-api"
     }
-    compileOnly("com.github.glitchfiend:BiomesOPlenty-fabric:$minecraft_version-$biomesOPlenty_version")
+    implementation("com.github.glitchfiend:BiomesOPlenty-fabric:$minecraft_version-$biomesOPlenty_version")
 
-    //runtimeOnly("com.github.glitchfiend:GlitchCore-fabric:$minecraft_version-$glitchCore_version")
-    //runtimeOnly("com.github.glitchfiend:TerraBlender-fabric:$minecraft_version-$terraBlender_version")
+    runtimeOnly("com.github.glitchfiend:GlitchCore-fabric:$minecraft_version-$glitchCore_version")
+    runtimeOnly("com.github.glitchfiend:TerraBlender-fabric:$minecraft_version-$terraBlender_version")
 
     compileOnly "maven.modrinth:regions-unexplored:$regionsUnexplored_version-fabric-26.1"
     //runtimeOnly "maven.modrinth:lithostitched:$lithostitched_version-fabric-26.1"
-
-    compileOnly "maven.modrinth:drops-backport:$drops_backport_version-fabric"
-    compileOnly "maven.modrinth:unified-api:$unified_api_version-fabric"
 
     compileOnly "maven.modrinth:WBvnqHfV:WTzZA3gg"
 

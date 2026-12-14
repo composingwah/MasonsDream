@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "masons_dream:block/natures_spirit_compat/mossy_chert_bricks",
-    "side": "masons_dream:block/natures_spirit_compat/mossy_chert_bricks",
-    "top": "masons_dream:block/natures_spirit_compat/mossy_chert_bricks"
-  }
-}

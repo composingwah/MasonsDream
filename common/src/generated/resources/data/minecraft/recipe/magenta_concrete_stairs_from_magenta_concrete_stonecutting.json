@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:magenta_concrete_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:magenta_concrete"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:magenta_concrete",
+  "result": {
+    "id": "masons_dream:magenta_concrete_stairs"
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/fence_inventory",
-  "textures": {
-    "texture": "masons_dream:block/bop_compat/brimstone_tiles"
-  }
-}

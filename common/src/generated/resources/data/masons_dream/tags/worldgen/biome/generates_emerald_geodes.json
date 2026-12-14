@@ -59,10 +59,6 @@
     {
       "id": "#c:is_mountain/slope",
       "required": false
-    },
-    {
-      "id": "regions_unexplored:prismachasm",
-      "required": false
     }
   ]
 }

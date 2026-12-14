@@ -5,27 +5,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_gray_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_wool_stairs",
-      "required": false
-    },
-    {
       "id": "masons_dream:orange_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_wool_stairs",
       "required": false
     },
     {
@@ -37,7 +25,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:green_wool_stairs",
+      "id": "masons_dream:pink_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_wool_stairs",
       "required": false
     },
     {
@@ -45,7 +41,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_blue_wool_stairs",
+      "id": "masons_dream:purple_wool_stairs",
       "required": false
     },
     {
@@ -53,15 +49,19 @@
       "required": false
     },
     {
-      "id": "masons_dream:purple_wool_stairs",
+      "id": "masons_dream:brown_wool_stairs",
       "required": false
     },
     {
-      "id": "masons_dream:magenta_wool_stairs",
+      "id": "masons_dream:green_wool_stairs",
       "required": false
     },
     {
-      "id": "masons_dream:pink_wool_stairs",
+      "id": "masons_dream:red_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_wool_stairs",
       "required": false
     },
     {
@@ -69,27 +69,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_gray_wool_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_wool_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_wool_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_wool_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_wool_slab",
-      "required": false
-    },
-    {
       "id": "masons_dream:orange_wool_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_wool_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_wool_slab",
       "required": false
     },
     {
@@ -101,7 +89,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:green_wool_slab",
+      "id": "masons_dream:pink_wool_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_wool_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_wool_slab",
       "required": false
     },
     {
@@ -109,7 +105,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_blue_wool_slab",
+      "id": "masons_dream:purple_wool_slab",
       "required": false
     },
     {
@@ -117,15 +113,19 @@
       "required": false
     },
     {
-      "id": "masons_dream:purple_wool_slab",
+      "id": "masons_dream:brown_wool_slab",
       "required": false
     },
     {
-      "id": "masons_dream:magenta_wool_slab",
+      "id": "masons_dream:green_wool_slab",
       "required": false
     },
     {
-      "id": "masons_dream:pink_wool_slab",
+      "id": "masons_dream:red_wool_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_wool_slab",
       "required": false
     }
   ]

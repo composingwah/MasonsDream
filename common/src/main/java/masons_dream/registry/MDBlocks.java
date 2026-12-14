@@ -1,14 +1,18 @@
 package masons_dream.registry;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -26,6 +30,7 @@ import masons_dream.various.MDWoodTypes;
 import masons_dream.services.Services;
 import masons_dream.services.util.BlockWithItemRegistryHandle;
 
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -40,6 +45,13 @@ public final class MDBlocks {
     }
 
     // All the methods to simplify the registration in the main body
+
+    private static boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
+    private static Boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos, EntityType<?> entityType) {
+        return false;
+    }
 
     static BlockWithItemRegistryHandle<MDBlock> block(String name, Function<BlockBehaviour.Properties, MDBlock> function) {
         return Services.REGISTRY.registerBlockWithItem(name, function);
@@ -155,6 +167,19 @@ public final class MDBlocks {
                 new MDGemFenceGateBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
                         .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))), type)
         );
+    }
+
+    static <T extends Block> ColorCollection<BlockWithItemRegistryHandle<T>> registerDyedBlockWithItem(String namePattern, BiFunction<DyeColor, BlockBehaviour.Properties, T> block) {
+        return ColorCollection.VALUES.map(color ->
+                Services.REGISTRY.        registerBlockWithItem(
+                        namePattern.replace("{color}", color.getName()),
+                        properties -> block.apply(
+                                color,
+                                properties
+                                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(
+                                                Constants.MOD_ID, namePattern.replace("{color}", color.getName())
+                                        )))
+                        )));
     }
 
     static BlockWithItemRegistryHandle<MDExperienceBlock> ores(String name, IntProvider intProvider, float strength) {
@@ -302,23 +327,6 @@ public final class MDBlocks {
         else if (name.contains("pink_")) dyeColor = DyeColor.PINK;
         else dyeColor = DyeColor.RED;
         return dyeColor;
-    }
-
-    static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> stainedHorizontalPane(String name, Supplier<Block> base) {
-        return Services.REGISTRY.registerBlockWithItem(name, _ ->
-                new MDStainedHorizontalPaneBlock(
-                        BlockBehaviour
-                                .Properties.ofFullCopy(base.get())
-                                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))),
-                        getDyeColor(name)));
-    }
-    static BlockWithItemRegistryHandle<MDBlock> coloredLamp(String name) {
-        return block(name, properties -> new MDBlock(properties
-                .lightLevel((_) -> 15)
-                .strength(0.3F)
-                .sound(SoundType.GLASS)
-                .mapColor(getDyeColor(name))
-                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
     }
 
     //Main Registry Body
@@ -1558,6 +1566,46 @@ public final class MDBlocks {
 
     public static final BlockWithItemRegistryHandle<MDWallBlock> DARK_PRISMARINE_WALL =
             wall("dark_prismarine_wall", () -> Blocks.DARK_PRISMARINE);
+
+    //Sulfur Blocks
+
+    public static final BlockWithItemRegistryHandle<MDButtonBlock> POLISHED_SULFUR_BUTTON =
+            button("polished_sulfur_button", () -> Blocks.POLISHED_SULFUR, MDBlockSetTypes.SULFUR);
+    public static final BlockWithItemRegistryHandle<MDPressurePlateBlock> POLISHED_SULFUR_PRESSURE_PLATE =
+            pressurePlate("polished_sulfur_pressure_plate", () -> Blocks.POLISHED_SULFUR, MDBlockSetTypes.SULFUR);
+
+    public static final BlockWithItemRegistryHandle<MDBlock> SULFUR_TILES =
+            block("sulfur_tiles", () -> Blocks.POLISHED_SULFUR);
+    public static final BlockWithItemRegistryHandle<MDStairBlock> SULFUR_TILE_STAIRS =
+            stairs("sulfur_tile_stairs", () -> MDBlocks.SULFUR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDSlabBlock> SULFUR_TILE_SLAB =
+            slab("sulfur_tile_slab", () -> MDBlocks.SULFUR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDWallBlock> SULFUR_TILE_WALL =
+            wall("sulfur_tile_wall", () -> MDBlocks.SULFUR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceBlock> SULFUR_TILE_FENCE =
+            fence("sulfur_tile_fence", () -> MDBlocks.SULFUR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceGateBlock> SULFUR_TILE_FENCE_GATE =
+            fenceGate("sulfur_tile_fence_gate", () -> MDBlocks.SULFUR_TILES.block().get(), MDWoodTypes.SULFUR);
+
+    //Cinnabar Blocks
+
+    public static final BlockWithItemRegistryHandle<MDButtonBlock> POLISHED_CINNABAR_BUTTON =
+            button("polished_cinnabar_button", () -> Blocks.POLISHED_CINNABAR, MDBlockSetTypes.CINNABAR);
+    public static final BlockWithItemRegistryHandle<MDPressurePlateBlock> POLISHED_CINNABAR_PRESSURE_PLATE =
+            pressurePlate("polished_cinnabar_pressure_plate", () -> Blocks.POLISHED_CINNABAR, MDBlockSetTypes.CINNABAR);
+
+    public static final BlockWithItemRegistryHandle<MDBlock> CINNABAR_TILES =
+            block("cinnabar_tiles", () -> Blocks.POLISHED_CINNABAR);
+    public static final BlockWithItemRegistryHandle<MDStairBlock> CINNABAR_TILE_STAIRS =
+            stairs("cinnabar_tile_stairs", () -> MDBlocks.CINNABAR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDSlabBlock> CINNABAR_TILE_SLAB =
+            slab("cinnabar_tile_slab", () -> MDBlocks.CINNABAR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDWallBlock> CINNABAR_TILE_WALL =
+            wall("cinnabar_tile_wall", () -> MDBlocks.CINNABAR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceBlock> CINNABAR_TILE_FENCE =
+            fence("cinnabar_tile_fence", () -> MDBlocks.CINNABAR_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceGateBlock> CINNABAR_TILE_FENCE_GATE =
+            fenceGate("cinnabar_tile_fence_gate", () -> MDBlocks.CINNABAR_TILES.block().get(), MDWoodTypes.CINNABAR);
 
     //Obsidian
 
@@ -2927,219 +2975,144 @@ public final class MDBlocks {
 
     //Colored Blocks:
     //Concrete:
-
-    public static BlockWithItemRegistryHandle<MDWallBlock> WHITE_CONCRETE_WALL =
-            wall("white_concrete_wall", () -> Blocks.WHITE_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> LIGHT_GRAY_CONCRETE_WALL =
-            wall("light_gray_concrete_wall", () -> Blocks.LIGHT_GRAY_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> GRAY_CONCRETE_WALL =
-            wall("gray_concrete_wall", () -> Blocks.GRAY_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> BLACK_CONCRETE_WALL =
-            wall("black_concrete_wall", () -> Blocks.BLACK_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> BROWN_CONCRETE_WALL =
-            wall("brown_concrete_wall", () -> Blocks.BROWN_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> RED_CONCRETE_WALL =
-            wall("red_concrete_wall", () -> Blocks.RED_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> ORANGE_CONCRETE_WALL =
-            wall("orange_concrete_wall", () -> Blocks.ORANGE_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> YELLOW_CONCRETE_WALL =
-            wall("yellow_concrete_wall", () -> Blocks.YELLOW_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> LIME_CONCRETE_WALL =
-            wall("lime_concrete_wall", () -> Blocks.LIME_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> GREEN_CONCRETE_WALL =
-            wall("green_concrete_wall", () -> Blocks.GREEN_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> CYAN_CONCRETE_WALL =
-            wall("cyan_concrete_wall", () -> Blocks.CYAN_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> LIGHT_BLUE_CONCRETE_WALL =
-            wall("light_blue_concrete_wall", () -> Blocks.LIGHT_BLUE_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> BLUE_CONCRETE_WALL =
-            wall("blue_concrete_wall", () -> Blocks.BLUE_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> PURPLE_CONCRETE_WALL =
-            wall("purple_concrete_wall", () -> Blocks.PURPLE_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> MAGENTA_CONCRETE_WALL =
-            wall("magenta_concrete_wall", () -> Blocks.MAGENTA_CONCRETE);
-    public static BlockWithItemRegistryHandle<MDWallBlock> PINK_CONCRETE_WALL =
-            wall("pink_concrete_wall", () -> Blocks.PINK_CONCRETE);
+    public static ColorCollection<BlockWithItemRegistryHandle<MDStairBlock>> CONCRETE_STAIRS =
+            registerDyedBlockWithItem(
+                    "{color}_concrete_stairs",
+                    (color, properties) -> new MDStairBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .instrument(NoteBlockInstrument.BASEDRUM)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(1.8F)
+                    )
+            );
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> CONCRETE_SLAB =
+            registerDyedBlockWithItem(
+                    "{color}_concrete_slab",
+                    (color, properties) -> new MDSlabBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .instrument(NoteBlockInstrument.BASEDRUM)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(1.8F)
+                    )
+            );
+    public static ColorCollection<BlockWithItemRegistryHandle<MDWallBlock>> CONCRETE_WALLS =
+            registerDyedBlockWithItem(
+                    "{color}_concrete_wall",
+                    (color, properties) -> new MDWallBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .instrument(NoteBlockInstrument.BASEDRUM)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(1.8F)
+                    )
+            );
 
     //Terracotta:
 
     public static BlockWithItemRegistryHandle<MDStairBlock> TERRACOTTA_STAIRS =
             stairs("terracotta_stairs", () -> Blocks.TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> WHITE_TERRACOTTA_STAIRS =
-            stairs("white_terracotta_stairs", () -> Blocks.WHITE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> LIGHT_GRAY_TERRACOTTA_STAIRS =
-            stairs("light_gray_terracotta_stairs", () -> Blocks.LIGHT_GRAY_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> GRAY_TERRACOTTA_STAIRS =
-            stairs("gray_terracotta_stairs", () -> Blocks.GRAY_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> BLACK_TERRACOTTA_STAIRS =
-            stairs("black_terracotta_stairs", () -> Blocks.BLACK_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> BROWN_TERRACOTTA_STAIRS =
-            stairs("brown_terracotta_stairs", () -> Blocks.BROWN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> RED_TERRACOTTA_STAIRS =
-            stairs("red_terracotta_stairs", () -> Blocks.RED_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> ORANGE_TERRACOTTA_STAIRS =
-            stairs("orange_terracotta_stairs", () -> Blocks.ORANGE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> YELLOW_TERRACOTTA_STAIRS =
-            stairs("yellow_terracotta_stairs", () -> Blocks.YELLOW_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> LIME_TERRACOTTA_STAIRS =
-            stairs("lime_terracotta_stairs", () -> Blocks.LIME_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> GREEN_TERRACOTTA_STAIRS =
-            stairs("green_terracotta_stairs", () -> Blocks.GREEN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> CYAN_TERRACOTTA_STAIRS =
-            stairs("cyan_terracotta_stairs", () -> Blocks.CYAN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> LIGHT_BLUE_TERRACOTTA_STAIRS =
-            stairs("light_blue_terracotta_stairs", () -> Blocks.LIGHT_BLUE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> BLUE_TERRACOTTA_STAIRS =
-            stairs("blue_terracotta_stairs", () -> Blocks.BLUE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> PURPLE_TERRACOTTA_STAIRS =
-            stairs("purple_terracotta_stairs", () -> Blocks.PURPLE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> MAGENTA_TERRACOTTA_STAIRS =
-            stairs("magenta_terracotta_stairs", () -> Blocks.MAGENTA_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDStairBlock> PINK_TERRACOTTA_STAIRS =
-            stairs("pink_terracotta_stairs", () -> Blocks.PINK_TERRACOTTA);
-
+    public static ColorCollection<BlockWithItemRegistryHandle<MDStairBlock>> DYED_TERRACOTTA_STAIRS =
+            registerDyedBlockWithItem(
+                    "{color}_terracotta_stairs",
+                    (color, properties) -> new MDStairBlock(
+                            properties
+                                    .mapColor(color.getTerracottaColor())
+                                    .instrument(NoteBlockInstrument.BASEDRUM)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(1.25F, 4.2F)
+                    )
+            );
     public static BlockWithItemRegistryHandle<MDSlabBlock> TERRACOTTA_SLAB =
             slab("terracotta_slab", () -> Blocks.TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> WHITE_TERRACOTTA_SLAB =
-            slab("white_terracotta_slab", () -> Blocks.WHITE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> LIGHT_GRAY_TERRACOTTA_SLAB =
-            slab("light_gray_terracotta_slab", () -> Blocks.LIGHT_GRAY_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> GRAY_TERRACOTTA_SLAB =
-            slab("gray_terracotta_slab", () -> Blocks.GRAY_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> BLACK_TERRACOTTA_SLAB =
-            slab("black_terracotta_slab", () -> Blocks.BLACK_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> BROWN_TERRACOTTA_SLAB =
-            slab("brown_terracotta_slab", () -> Blocks.BROWN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> RED_TERRACOTTA_SLAB =
-            slab("red_terracotta_slab", () -> Blocks.RED_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> ORANGE_TERRACOTTA_SLAB =
-            slab("orange_terracotta_slab", () -> Blocks.ORANGE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> YELLOW_TERRACOTTA_SLAB =
-            slab("yellow_terracotta_slab", () -> Blocks.YELLOW_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> LIME_TERRACOTTA_SLAB =
-            slab("lime_terracotta_slab", () -> Blocks.LIME_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> GREEN_TERRACOTTA_SLAB =
-            slab("green_terracotta_slab", () -> Blocks.GREEN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> CYAN_TERRACOTTA_SLAB =
-            slab("cyan_terracotta_slab", () -> Blocks.CYAN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> LIGHT_BLUE_TERRACOTTA_SLAB =
-            slab("light_blue_terracotta_slab", () -> Blocks.LIGHT_BLUE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> BLUE_TERRACOTTA_SLAB =
-            slab("blue_terracotta_slab", () -> Blocks.BLUE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> PURPLE_TERRACOTTA_SLAB =
-            slab("purple_terracotta_slab", () -> Blocks.PURPLE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> MAGENTA_TERRACOTTA_SLAB =
-            slab("magenta_terracotta_slab", () -> Blocks.MAGENTA_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDSlabBlock> PINK_TERRACOTTA_SLAB =
-            slab("pink_terracotta_slab", () -> Blocks.PINK_TERRACOTTA);
-
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> DYED_TERRACOTTA_SLAB =
+            registerDyedBlockWithItem(
+                    "{color}_terracotta_slab",
+                    (color, properties) -> new MDSlabBlock(
+                            properties
+                                    .mapColor(color.getTerracottaColor())
+                                    .instrument(NoteBlockInstrument.BASEDRUM)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(1.25F, 4.2F)
+                    )
+            );
     public static BlockWithItemRegistryHandle<MDWallBlock> TERRACOTTA_WALL =
             wall("terracotta_wall", () -> Blocks.TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> WHITE_TERRACOTTA_WALL =
-            wall("white_terracotta_wall", () -> Blocks.WHITE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> LIGHT_GRAY_TERRACOTTA_WALL =
-            wall("light_gray_terracotta_wall", () -> Blocks.LIGHT_GRAY_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> GRAY_TERRACOTTA_WALL =
-            wall("gray_terracotta_wall", () -> Blocks.GRAY_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> BLACK_TERRACOTTA_WALL =
-            wall("black_terracotta_wall", () -> Blocks.BLACK_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> BROWN_TERRACOTTA_WALL =
-            wall("brown_terracotta_wall", () -> Blocks.BROWN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> RED_TERRACOTTA_WALL =
-            wall("red_terracotta_wall", () -> Blocks.RED_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> ORANGE_TERRACOTTA_WALL =
-            wall("orange_terracotta_wall", () -> Blocks.ORANGE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> YELLOW_TERRACOTTA_WALL =
-            wall("yellow_terracotta_wall", () -> Blocks.YELLOW_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> LIME_TERRACOTTA_WALL =
-            wall("lime_terracotta_wall", () -> Blocks.LIME_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> GREEN_TERRACOTTA_WALL =
-            wall("green_terracotta_wall", () -> Blocks.GREEN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> CYAN_TERRACOTTA_WALL =
-            wall("cyan_terracotta_wall", () -> Blocks.CYAN_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> LIGHT_BLUE_TERRACOTTA_WALL =
-            wall("light_blue_terracotta_wall", () -> Blocks.LIGHT_BLUE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> BLUE_TERRACOTTA_WALL =
-            wall("blue_terracotta_wall", () -> Blocks.BLUE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> PURPLE_TERRACOTTA_WALL =
-            wall("purple_terracotta_wall", () -> Blocks.PURPLE_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> MAGENTA_TERRACOTTA_WALL =
-            wall("magenta_terracotta_wall", () -> Blocks.MAGENTA_TERRACOTTA);
-    public static BlockWithItemRegistryHandle<MDWallBlock> PINK_TERRACOTTA_WALL =
-            wall("pink_terracotta_wall", () -> Blocks.PINK_TERRACOTTA);
+    public static ColorCollection<BlockWithItemRegistryHandle<MDWallBlock>> DYED_TERRACOTTA_WALLS =
+            registerDyedBlockWithItem(
+                    "{color}_terracotta_wall",
+                    (color, properties) -> new MDWallBlock(
+                            properties
+                                    .mapColor(color.getTerracottaColor())
+                                    .instrument(NoteBlockInstrument.BASEDRUM)
+                                    .requiresCorrectToolForDrops()
+                                    .strength(1.25F, 4.2F)
+                    )
+            );
+
+
+    //Wool:
+    public static ColorCollection<BlockWithItemRegistryHandle<MDStairBlock>> WOOL_STAIRS =
+            registerDyedBlockWithItem(
+                    "{color}_wool_stairs",
+                    (color, properties) -> new MDStairBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .instrument(NoteBlockInstrument.GUITAR)
+                                    .strength(0.8F)
+                                    .sound(SoundType.WOOL)
+                                    .ignitedByLava()
+                    )
+            );
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> WOOL_SLAB =
+            registerDyedBlockWithItem(
+                    "{color}_wool_slab",
+                    (color, properties) -> new MDSlabBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .instrument(NoteBlockInstrument.GUITAR)
+                                    .strength(0.8F)
+                                    .sound(SoundType.WOOL)
+                                    .ignitedByLava()
+                    )
+            );
 
     //Horizontal Panes:
 
     public static BlockWithItemRegistryHandle<MDHorizontalPaneBlock> HORIZONTAL_GLASS_PANE =
             horizontalPane("horizontal_glass_pane", () -> Blocks.GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> WHITE_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("white_horizontal_glass_pane", () -> Blocks.WHITE_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> LIGHT_GRAY_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("light_gray_horizontal_glass_pane", () -> Blocks.LIGHT_GRAY_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> GRAY_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("gray_horizontal_glass_pane", () -> Blocks.GRAY_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> BLACK_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("black_horizontal_glass_pane", () -> Blocks.BLACK_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> BROWN_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("brown_horizontal_glass_pane", () -> Blocks.BROWN_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> RED_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("red_horizontal_glass_pane", () -> Blocks.RED_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> ORANGE_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("orange_horizontal_glass_pane", () -> Blocks.ORANGE_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> YELLOW_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("yellow_horizontal_glass_pane", () -> Blocks.YELLOW_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> LIME_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("lime_horizontal_glass_pane", () -> Blocks.LIME_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> GREEN_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("green_horizontal_glass_pane", () -> Blocks.GREEN_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> CYAN_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("cyan_horizontal_glass_pane", () -> Blocks.CYAN_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> LIGHT_BLUE_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("light_blue_horizontal_glass_pane", () -> Blocks.LIGHT_BLUE_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> BLUE_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("blue_horizontal_glass_pane", () -> Blocks.BLUE_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> PURPLE_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("purple_horizontal_glass_pane", () -> Blocks.PURPLE_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> MAGENTA_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("magenta_horizontal_glass_pane", () -> Blocks.MAGENTA_STAINED_GLASS);
-    public static BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock> PINK_HORIZONTAL_GLASS_PANE =
-            stainedHorizontalPane("pink_horizontal_glass_pane", () -> Blocks.PINK_STAINED_GLASS);
+
+    public static ColorCollection<BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock>> DYED_HORIZONTAL_GLASS_PANE =
+            registerDyedBlockWithItem(
+                    "{color}_horizontal_glass_pane",
+                    (color, properties) -> new MDStainedHorizontalPaneBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .instrument(NoteBlockInstrument.HAT)
+                                    .strength(0.3F)
+                                    .sound(SoundType.GLASS)
+                                    .noOcclusion()
+                                    .isValidSpawn(MDBlocks::never)
+                                    .isSuffocating(MDBlocks::never)
+                                    .isViewBlocking(MDBlocks::never),
+                            color
+                    )
+            );
 
     //Colored Lamps:
 
-    public static BlockWithItemRegistryHandle<MDBlock> WHITE_LAMP =
-            coloredLamp("white_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> LIGHT_GRAY_LAMP =
-            coloredLamp("light_gray_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> GRAY_LAMP =
-            coloredLamp("gray_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> BLACK_LAMP =
-            coloredLamp("black_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> BROWN_LAMP =
-            coloredLamp("brown_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> RED_LAMP =
-            coloredLamp("red_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> ORANGE_LAMP =
-            coloredLamp("orange_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> YELLOW_LAMP =
-            coloredLamp("yellow_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> LIME_LAMP =
-            coloredLamp("lime_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> GREEN_LAMP =
-            coloredLamp("green_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> CYAN_LAMP =
-            coloredLamp("cyan_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> LIGHT_BLUE_LAMP =
-            coloredLamp("light_blue_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> BLUE_LAMP =
-            coloredLamp("blue_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> PURPLE_LAMP =
-            coloredLamp("purple_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> MAGENTA_LAMP =
-            coloredLamp("magenta_lamp");
-    public static BlockWithItemRegistryHandle<MDBlock> PINK_LAMP =
-            coloredLamp("pink_lamp");
-
+    public static ColorCollection<BlockWithItemRegistryHandle<MDBlock>> DYED_LAMPS =
+            registerDyedBlockWithItem(
+                    "{color}_lamp",
+                    (color, properties) -> new MDBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .strength(0.3F)
+                                    .lightLevel((_) -> 15)
+                                    .sound(SoundType.GLASS)
+                    )
+            );
     public static BlockWithItemRegistryHandle<MDStairBlock> REDSTONE_LAMP_STAIRS =
             Services.REGISTRY.registerBlockWithItem("redstone_lamp_stairs",
                     properties -> new MDStairBlock(
@@ -3148,73 +3121,32 @@ public final class MDBlocks {
                                     .lightLevel((_) -> 15)
                                     .strength(0.3F)
                                     .sound(SoundType.GLASS)));
+    public static ColorCollection<BlockWithItemRegistryHandle<MDStairBlock>> DYED_LAMP_STAIRS =
+            registerDyedBlockWithItem(
+                    "{color}_lamp_stairs",
+                    (color, properties) -> new MDStairBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .strength(0.3F)
+                                    .lightLevel((_) -> 15)
+                                    .sound(SoundType.GLASS)
+                    )
+            );
 
-    public static BlockWithItemRegistryHandle<MDStairBlock> WHITE_LAMP_STAIRS =
-            stairs("white_lamp_stairs", () -> MDBlocks.WHITE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> LIGHT_GRAY_LAMP_STAIRS =
-            stairs("light_gray_lamp_stairs", () -> MDBlocks.LIGHT_GRAY_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> GRAY_LAMP_STAIRS =
-            stairs("gray_lamp_stairs", () -> MDBlocks.GRAY_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> BLACK_LAMP_STAIRS =
-            stairs("black_lamp_stairs", () -> MDBlocks.BLACK_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> BROWN_LAMP_STAIRS =
-            stairs("brown_lamp_stairs", () -> MDBlocks.BROWN_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> RED_LAMP_STAIRS =
-            stairs("red_lamp_stairs", () -> MDBlocks.RED_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> ORANGE_LAMP_STAIRS =
-            stairs("orange_lamp_stairs", () -> MDBlocks.ORANGE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> YELLOW_LAMP_STAIRS =
-            stairs("yellow_lamp_stairs", () -> MDBlocks.YELLOW_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> LIME_LAMP_STAIRS =
-            stairs("lime_lamp_stairs", () -> MDBlocks.LIME_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> GREEN_LAMP_STAIRS =
-            stairs("green_lamp_stairs", () -> MDBlocks.GREEN_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> CYAN_LAMP_STAIRS =
-            stairs("cyan_lamp_stairs", () -> MDBlocks.CYAN_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> LIGHT_BLUE_LAMP_STAIRS =
-            stairs("light_blue_lamp_stairs", () -> MDBlocks.LIGHT_BLUE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> BLUE_LAMP_STAIRS =
-            stairs("blue_lamp_stairs", () -> MDBlocks.BLUE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> PURPLE_LAMP_STAIRS =
-            stairs("purple_lamp_stairs", () -> MDBlocks.PURPLE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> MAGENTA_LAMP_STAIRS =
-            stairs("magenta_lamp_stairs", () -> MDBlocks.MAGENTA_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDStairBlock> PINK_LAMP_STAIRS =
-            stairs("pink_lamp_stairs", () -> MDBlocks.PINK_LAMP.block().get());
 
     public static BlockWithItemRegistryHandle<MDSlabBlock> REDSTONE_LAMP_SLAB =
             slab("redstone_lamp_slab", () -> MDBlocks.REDSTONE_LAMP_STAIRS.block().get());
 
-    public static BlockWithItemRegistryHandle<MDSlabBlock> WHITE_LAMP_SLAB =
-            slab("white_lamp_slab", () -> MDBlocks.WHITE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> LIGHT_GRAY_LAMP_SLAB =
-            slab("light_gray_lamp_slab", () -> MDBlocks.LIGHT_GRAY_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> GRAY_LAMP_SLAB =
-            slab("gray_lamp_slab", () -> MDBlocks.GRAY_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> BLACK_LAMP_SLAB =
-            slab("black_lamp_slab", () -> MDBlocks.BLACK_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> BROWN_LAMP_SLAB =
-            slab("brown_lamp_slab", () -> MDBlocks.BROWN_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> RED_LAMP_SLAB =
-            slab("red_lamp_slab", () -> MDBlocks.RED_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> ORANGE_LAMP_SLAB =
-            slab("orange_lamp_slab", () -> MDBlocks.ORANGE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> YELLOW_LAMP_SLAB =
-            slab("yellow_lamp_slab", () -> MDBlocks.YELLOW_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> LIME_LAMP_SLAB =
-            slab("lime_lamp_slab", () -> MDBlocks.LIME_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> GREEN_LAMP_SLAB =
-            slab("green_lamp_slab", () -> MDBlocks.GREEN_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> CYAN_LAMP_SLAB =
-            slab("cyan_lamp_slab", () -> MDBlocks.CYAN_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> LIGHT_BLUE_LAMP_SLAB =
-            slab("light_blue_lamp_slab", () -> MDBlocks.LIGHT_BLUE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> BLUE_LAMP_SLAB =
-            slab("blue_lamp_slab", () -> MDBlocks.BLUE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> PURPLE_LAMP_SLAB =
-            slab("purple_lamp_slab", () -> MDBlocks.PURPLE_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> MAGENTA_LAMP_SLAB =
-            slab("magenta_lamp_slab", () -> MDBlocks.MAGENTA_LAMP.block().get());
-    public static BlockWithItemRegistryHandle<MDSlabBlock> PINK_LAMP_SLAB =
-            slab("pink_lamp_slab", () -> MDBlocks.PINK_LAMP.block().get());
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> DYED_LAMP_SLAB =
+            registerDyedBlockWithItem(
+                    "{color}_lamp_slab",
+                    (color, properties) -> new MDSlabBlock(
+                            properties
+                                    .mapColor(color.getMapColor())
+                                    .strength(0.3F)
+                                    .lightLevel((_) -> 15)
+                                    .sound(SoundType.GLASS)
+                    )
+            );
+
 }

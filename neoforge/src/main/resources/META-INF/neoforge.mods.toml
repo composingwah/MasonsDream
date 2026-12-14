@@ -4,7 +4,7 @@ license = "${license}" # Review your options at https://choosealicense.com/.
 issueTrackerURL="${gitURL}/issues" #optional
 [[mods]] #mandatory
 modId = "${mod_id}" #mandatory
-version = "${version}" #mandatory
+version = "${minecraft_version}-${version}" #mandatory
 displayName = "${mod_name}" #mandatory
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional (see https://docs.neoforged.net/docs/misc/updatechecker/)
 displayURL="${modURL}" #optional (displayed in the mod UI)
@@ -57,24 +57,11 @@ versionRange = "[${regionsUnexplored_version},)"
 ordering = "AFTER"
 side = "BOTH"
 [[dependencies.${mod_id}]]
-modId = "drops_backport"
-type = "OPTIONAL"
-versionRange = "[${drops_backport_version},)"
-ordering = "AFTER"
-side = "BOTH"
-[[dependencies.${mod_id}]]
 modId = "natures_spirit"
 type = "OPTIONAL"
 versionRange = "[${natures_spirit_version},)"
 ordering = "AFTER"
 side = "BOTH"
-[[dependencies.${mod_id}]]
-modId = "supplementaries"
-type = "OPTIONAL"
-versionRange = "[${supplementaries_version},)"
-ordering = "AFTER"
-side = "BOTH"
-
 [modproperties.fzzy_config]
 fzzy_config="${mod_id}"
 

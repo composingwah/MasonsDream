@@ -109,6 +109,14 @@
       "required": false
     },
     {
+      "id": "masons_dream:sulfur_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cinnabar_tile_fence",
+      "required": false
+    },
+    {
       "id": "masons_dream:obsidian_tile_fence",
       "required": false
     },
@@ -221,14 +229,6 @@
       "required": false
     },
     {
-      "id": "masons_dream:sulfur_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cinnabar_tile_fence",
-      "required": false
-    },
-    {
       "id": "masons_dream:white_sandstone_tile_fence",
       "required": false
     },
@@ -241,7 +241,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:brimstone_tile_fence",
+      "id": "masons_dream:orpiment_tile_fence",
       "required": false
     },
     {
@@ -250,46 +250,6 @@
     },
     {
       "id": "masons_dream:rose_quartz_adorned_brick_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobalt_obsidian_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_travertine_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chert_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chert_tile_fence",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_tile_fence",
       "required": false
     }
   ]

@@ -216,8 +216,8 @@ public final class MDFeatureProvider {
                                         MDBlocks.LARGE_CITRINE_BUD.defaultBlockState(),
                                         MDBlocks.CITRINE_CLUSTER.defaultBlockState()
                                 ),
-                                BlockTags.FEATURES_CANNOT_REPLACE,
-                                BlockTags.GEODE_INVALID_BLOCKS
+                                blocks.getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE),
+                                blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)
                         ),
                         new GeodeLayerSettings(
                                 1.5,
@@ -293,8 +293,8 @@ public final class MDFeatureProvider {
                                         MDBlocks.LARGE_EMERALD_BUD.defaultBlockState(),
                                         MDBlocks.EMERALD_CLUSTER.defaultBlockState()
                                 ),
-                                BlockTags.FEATURES_CANNOT_REPLACE,
-                                BlockTags.GEODE_INVALID_BLOCKS
+                                blocks.getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE),
+                                blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)
                         ),
                         new GeodeLayerSettings(
                                 1.5,
@@ -335,8 +335,8 @@ public final class MDFeatureProvider {
                                         MDBlocks.LARGE_PRISMARINE_CRYSTAL_BUD.defaultBlockState(),
                                         MDBlocks.PRISMARINE_CRYSTAL_CLUSTER.defaultBlockState()
                                 ),
-                                BlockTags.FEATURES_CANNOT_REPLACE,
-                                BlockTags.GEODE_INVALID_BLOCKS
+                                blocks.getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE),
+                                blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)
                         ),
                         new GeodeLayerSettings(
                                 1.4,
@@ -380,8 +380,8 @@ public final class MDFeatureProvider {
                                         MDBlocks.LARGE_PRISMARINE_CRYSTAL_BUD.defaultBlockState(),
                                         MDBlocks.PRISMARINE_CRYSTAL_CLUSTER.defaultBlockState()
                                 ),
-                                MDBlockTags.EXPOSED_PRISMARINE_GEODE_CANNOT_REPLACE,
-                                BlockTags.GEODE_INVALID_BLOCKS
+                                blocks.getOrThrow(MDBlockTags.EXPOSED_PRISMARINE_GEODE_CANNOT_REPLACE),
+                                blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)
                         ),
                         new GeodeLayerSettings(
                                 1.8,

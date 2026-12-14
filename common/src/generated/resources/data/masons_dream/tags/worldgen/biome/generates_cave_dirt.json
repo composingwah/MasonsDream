@@ -1,14 +1,6 @@
 {
   "values": [
     {
-      "id": "#regions_unexplored:surface/peat",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:surface/silt",
-      "required": false
-    },
-    {
       "id": "#c:is_temperate/overworld",
       "required": false
     },
@@ -58,10 +50,6 @@
     },
     {
       "id": "minecraft:windswept_forest",
-      "required": false
-    },
-    {
-      "id": "minecraft:dappled_forest",
       "required": false
     }
   ]

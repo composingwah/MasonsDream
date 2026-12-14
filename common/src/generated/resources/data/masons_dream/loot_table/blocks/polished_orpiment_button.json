@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:block",
+      "value": "masons_dream:polished_orpiment_button"
+    }
+  ],
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "masons_dream:polished_orpiment_button"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "masons_dream:blocks/polished_orpiment_button"
+}

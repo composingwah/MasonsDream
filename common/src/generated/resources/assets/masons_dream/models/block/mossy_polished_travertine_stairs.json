@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "masons_dream:block/natures_spirit_compat/mossy_polished_travertine",
-    "side": "masons_dream:block/natures_spirit_compat/mossy_polished_travertine",
-    "top": "masons_dream:block/natures_spirit_compat/mossy_polished_travertine"
-  }
-}

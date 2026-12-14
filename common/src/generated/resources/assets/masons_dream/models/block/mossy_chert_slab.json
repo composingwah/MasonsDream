@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "masons_dream:block/natures_spirit_compat/mossy_chert",
-    "side": "masons_dream:block/natures_spirit_compat/mossy_chert",
-    "top": "masons_dream:block/natures_spirit_compat/mossy_chert"
-  }
-}

@@ -48,17 +48,14 @@ tasks.register('addFabricConditions', JavaExec) {
 }
 
 dependencies {
-    compileOnly "me.fzzyhmstrs:fzzy_config:${fzzy_config_version}+neoforge"
+    implementation "me.fzzyhmstrs:fzzy_config:${fzzy_config_version}+neoforge"
 
-    compileOnly "com.github.glitchfiend:BiomesOPlenty-neoforge:$minecraft_version-$biomesOPlenty_version"
-    //runtimeOnly "com.github.glitchfiend:GlitchCore-neoforge:$minecraft_version-$glitchCore_version"
-    //runtimeOnly "com.github.glitchfiend:TerraBlender-neoforge:$minecraft_version-$terraBlender_version"
+    implementation "com.github.glitchfiend:BiomesOPlenty-neoforge:$minecraft_version-$biomesOPlenty_version"
+    runtimeOnly "com.github.glitchfiend:GlitchCore-neoforge:$minecraft_version-$glitchCore_version"
+    runtimeOnly "com.github.glitchfiend:TerraBlender-neoforge:$minecraft_version-$terraBlender_version"
 
     compileOnly "maven.modrinth:regions-unexplored:$regionsUnexplored_version-neoforge-26.1"
     //runtimeOnly "maven.modrinth:lithostitched:$lithostitched_version-neoforge-26.1"
-
-    compileOnly "maven.modrinth:drops-backport:$drops_backport_version-neoforge"
-    compileOnly "maven.modrinth:unified-api:$unified_api_version-neoforge"
 
     compileOnly "maven.modrinth:WBvnqHfV:fXzcxJN1" // Natures Spirit
 
@@ -90,7 +87,11 @@ sourceSets.configureEach {
 repositories {
     maven {
         name = "FzzyMaven"
-        url = uri("https://maven.fzzyhmstrs.me/")
+        url = "https://maven.fzzyhmstrs.me/"
+    }
+    maven {
+        name = "NyonMaven"
+        url = "https://repo.nyon.dev/releases"
     }
     maven {
         url = "https://thedarkcolour.github.io/KotlinForForge/"

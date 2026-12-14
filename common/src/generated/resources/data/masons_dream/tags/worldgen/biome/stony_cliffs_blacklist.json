@@ -79,14 +79,6 @@
     {
       "id": "biomesoplenty:wasteland",
       "required": false
-    },
-    {
-      "id": "regions_unexplored:chalk_cliffs",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:white_cliffs",
-      "required": false
     }
   ]
 }

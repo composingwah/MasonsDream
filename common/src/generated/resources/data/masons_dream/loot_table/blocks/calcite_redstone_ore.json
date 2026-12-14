@@ -9,7 +9,6 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:alternatives",
@@ -39,7 +38,6 @@
               "type": "minecraft:item",
               "functions": [
                 {
-                  "add": false,
                   "count": {
                     "type": "minecraft:uniform",
                     "max": 5.0,
@@ -67,14 +65,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/calcite_redstone_ore",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:calcite_redstone_ore"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/calcite_redstone_ore"
 }

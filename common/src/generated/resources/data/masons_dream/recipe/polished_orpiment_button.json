@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_orpiment_button"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "biomesoplenty:polished_orpiment"
+  ],
+  "result": {
+    "id": "masons_dream:polished_orpiment_button"
+  }
+}

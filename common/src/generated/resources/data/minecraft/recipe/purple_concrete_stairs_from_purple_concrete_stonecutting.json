@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:purple_concrete_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:purple_concrete"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:purple_concrete",
+  "result": {
+    "id": "masons_dream:purple_concrete_stairs"
+  }
+}

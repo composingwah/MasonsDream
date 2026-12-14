@@ -5,27 +5,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_gray_lamp",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_lamp",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_lamp",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_lamp",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_lamp",
-      "required": false
-    },
-    {
       "id": "masons_dream:orange_lamp",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_lamp",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_lamp",
       "required": false
     },
     {
@@ -37,7 +25,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:green_lamp",
+      "id": "masons_dream:pink_lamp",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_lamp",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_lamp",
       "required": false
     },
     {
@@ -45,7 +41,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_blue_lamp",
+      "id": "masons_dream:purple_lamp",
       "required": false
     },
     {
@@ -53,15 +49,19 @@
       "required": false
     },
     {
-      "id": "masons_dream:purple_lamp",
+      "id": "masons_dream:brown_lamp",
       "required": false
     },
     {
-      "id": "masons_dream:magenta_lamp",
+      "id": "masons_dream:green_lamp",
       "required": false
     },
     {
-      "id": "masons_dream:pink_lamp",
+      "id": "masons_dream:red_lamp",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_lamp",
       "required": false
     },
     {

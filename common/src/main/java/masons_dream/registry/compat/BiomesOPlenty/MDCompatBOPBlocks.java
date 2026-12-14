@@ -1,5 +1,6 @@
 package masons_dream.registry.compat.BiomesOPlenty;
 
+import biomesoplenty.api.block.BOPBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -398,65 +399,34 @@ public final class MDCompatBOPBlocks {
     public static final BlockWithItemRegistryHandle<MDFenceGateBlock> BLACK_SANDSTONE_TILE_FENCE_GATE =
             fenceGate("black_sandstone_tile_fence_gate", () -> MDCompatBOPBlocks.BLACK_SANDSTONE_TILES.block().get(), MDWoodTypes.STONE);
 
-    //Brimstone Blocks
+    //orpiment Blocks
 
-    public static final BlockWithItemRegistryHandle<MDStairBlock> BRIMSTONE_STAIRS =
-            stairs("brimstone_stairs", BlockBehaviour.Properties.of()
-                            .instrument(NoteBlockInstrument.BASEDRUM)
-                            .mapColor(MapColor.COLOR_YELLOW)
-                            .requiresCorrectToolForDrops()
-                            .strength(0.5F)
-                    );
-    public static final BlockWithItemRegistryHandle<MDSlabBlock> BRIMSTONE_SLAB =
-            slab("brimstone_slab", BlockBehaviour.Properties.of()
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .requiresCorrectToolForDrops()
-                    .strength(0.5F)
-            );
-    public static final BlockWithItemRegistryHandle<MDWallBlock> BRIMSTONE_WALL =
-            wall("brimstone_wall", BlockBehaviour.Properties.of()
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .requiresCorrectToolForDrops()
-                    .strength(0.5F)
-            );
 
-    public static final BlockWithItemRegistryHandle<MDBlock> SMOOTH_BRIMSTONE =
-            block("smooth_brimstone", BlockBehaviour.Properties.of()
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .requiresCorrectToolForDrops()
-                    .strength(1.5F, 6.0F)
-            );
-    public static final BlockWithItemRegistryHandle<MDStairBlock> SMOOTH_BRIMSTONE_STAIRS =
-            stairs("smooth_brimstone_stairs", () -> MDCompatBOPBlocks.SMOOTH_BRIMSTONE.block().get());
-    public static final BlockWithItemRegistryHandle<MDSlabBlock> SMOOTH_BRIMSTONE_SLAB =
-            slab("smooth_brimstone_slab", () -> MDCompatBOPBlocks.SMOOTH_BRIMSTONE.block().get());
-    public static final BlockWithItemRegistryHandle<MDWallBlock> SMOOTH_BRIMSTONE_WALL =
-            wall("smooth_brimstone_wall", () -> MDCompatBOPBlocks.SMOOTH_BRIMSTONE.block().get());
-    public static final BlockWithItemRegistryHandle<MDButtonBlock> SMOOTH_BRIMSTONE_BUTTON =
-            button("smooth_brimstone_button", () -> MDCompatBOPBlocks.SMOOTH_BRIMSTONE.block().get(), MDBlockSetTypes.STONES);
-    public static final BlockWithItemRegistryHandle<MDPressurePlateBlock> SMOOTH_BRIMSTONE_PRESSURE_PLATE =
-            pressurePlate("smooth_brimstone_pressure_plate", () -> MDCompatBOPBlocks.SMOOTH_BRIMSTONE.block().get(), MDBlockSetTypes.STONES);
+    public static final BlockWithItemRegistryHandle<MDButtonBlock> POLISHED_ORPIMENT_BUTTON =
+            button("polished_orpiment_button", () -> BOPBlocks.POLISHED_ORPIMENT, MDBlockSetTypes.STONES);
+    public static final BlockWithItemRegistryHandle<MDPressurePlateBlock> POLISHED_ORPIMENT_PRESSURE_PLATE =
+            pressurePlate("polished_orpiment_pressure_plate", () -> BOPBlocks.POLISHED_ORPIMENT, MDBlockSetTypes.STONES);
 
-    public static final BlockWithItemRegistryHandle<MDBlock> BRIMSTONE_TILES =
-            block("brimstone_tiles", BlockBehaviour.Properties.of()
+    //TODO: Change texture
+    public static final BlockWithItemRegistryHandle<MDBlock> ORPIMENT_TILES =
+            block("orpiment_tiles", BlockBehaviour.Properties.of()
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .mapColor(MapColor.COLOR_YELLOW)
                     .requiresCorrectToolForDrops()
                     .strength(1.0F, 3.0F)
             );
-    public static final BlockWithItemRegistryHandle<MDStairBlock> BRIMSTONE_TILE_STAIRS =
-            stairs("brimstone_tile_stairs", () -> MDCompatBOPBlocks.BRIMSTONE_TILES.block().get());
-    public static final BlockWithItemRegistryHandle<MDSlabBlock> BRIMSTONE_TILE_SLAB =
-            slab("brimstone_tile_slab", () -> MDCompatBOPBlocks.BRIMSTONE_TILES.block().get());
-    public static final BlockWithItemRegistryHandle<MDWallBlock> BRIMSTONE_TILE_WALL =
-            wall("brimstone_tile_wall", () -> MDCompatBOPBlocks.BRIMSTONE_TILES.block().get());
-    public static final BlockWithItemRegistryHandle<MDFenceBlock> BRIMSTONE_TILE_FENCE =
-            fence("brimstone_tile_fence", () -> MDCompatBOPBlocks.BRIMSTONE_TILES.block().get());
-    public static final BlockWithItemRegistryHandle<MDFenceGateBlock> BRIMSTONE_TILE_FENCE_GATE =
-            fenceGate("brimstone_tile_fence_gate", () -> MDCompatBOPBlocks.BRIMSTONE_TILES.block().get(), MDWoodTypes.STONE);
+    public static final BlockWithItemRegistryHandle<MDStairBlock> ORPIMENT_TILE_STAIRS =
+            stairs("orpiment_tile_stairs", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDSlabBlock> ORPIMENT_TILE_SLAB =
+            slab("orpiment_tile_slab", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDWallBlock> ORPIMENT_TILE_WALL =
+            wall("orpiment_tile_wall", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceBlock> ORPIMENT_TILE_FENCE =
+            fence("orpiment_tile_fence", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceGateBlock> ORPIMENT_TILE_FENCE_GATE =
+            fenceGate("orpiment_tile_fence_gate", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get(), MDWoodTypes.STONE);
+
+    //TODO: ADD Sphalerite compat blocks
 
     //Rose Quartz Blocks
 

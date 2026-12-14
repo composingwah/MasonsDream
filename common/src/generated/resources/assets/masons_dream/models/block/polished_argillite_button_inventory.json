@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/button_inventory",
-  "textures": {
-    "texture": "masons_dream:block/ru_compat/polished_argillite"
-  }
-}

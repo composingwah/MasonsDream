@@ -59,14 +59,6 @@
     {
       "id": "masons_dream:black_sandstone_tile_slab",
       "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_brick_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_tile_slab",
-      "required": false
     }
   ]
 }

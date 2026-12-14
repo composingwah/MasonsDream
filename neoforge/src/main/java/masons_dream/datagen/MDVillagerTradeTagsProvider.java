@@ -1,19 +1,16 @@
 package masons_dream.datagen;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.VillagerTradesTagsProvider;
 import net.minecraft.tags.VillagerTradeTags;
-import net.minecraft.world.item.trading.VillagerTrade;
-import masons_dream.Constants;
 import masons_dream.registry.MDVillagerTrades;
 
 import java.util.concurrent.CompletableFuture;
 
-public class MDVillagerTradeTagsProvider extends KeyTagProvider<VillagerTrade> {
+public class MDVillagerTradeTagsProvider extends VillagerTradesTagsProvider {
     public MDVillagerTradeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.VILLAGER_TRADE, lookupProvider, Constants.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @SuppressWarnings({"unchecked", "NullableProblems"})

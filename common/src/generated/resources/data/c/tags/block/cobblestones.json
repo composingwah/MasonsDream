@@ -43,30 +43,6 @@
     {
       "id": "masons_dream:mossy_cobbled_calcite",
       "required": false
-    },
-    {
-      "id": "masons_dream:cobbled_chalk",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_chalk",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobbled_argillite",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_argillite",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobbled_chert",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_chert",
-      "required": false
     }
   ]
 }

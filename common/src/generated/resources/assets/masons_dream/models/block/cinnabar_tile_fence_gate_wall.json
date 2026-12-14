@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_fence_gate_wall",
   "textures": {
-    "texture": "masons_dream:block/drop_backport_compat/cinnabar_tiles"
+    "texture": "masons_dream:block/cinnabar_tiles"
   }
 }

@@ -65,6 +65,14 @@
       "required": false
     },
     {
+      "id": "masons_dream:polished_sulfur_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_cinnabar_pressure_plate",
+      "required": false
+    },
+    {
       "id": "masons_dream:polished_obsidian_pressure_plate",
       "required": false
     },
@@ -121,14 +129,6 @@
       "required": false
     },
     {
-      "id": "masons_dream:polished_sulfur_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_cinnabar_pressure_plate",
-      "required": false
-    },
-    {
       "id": "masons_dream:cut_white_sandstone_pressure_plate",
       "required": false
     },
@@ -141,31 +141,11 @@
       "required": false
     },
     {
-      "id": "masons_dream:smooth_brimstone_pressure_plate",
+      "id": "masons_dream:polished_orpiment_pressure_plate",
       "required": false
     },
     {
       "id": "masons_dream:polished_rose_quartz_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_chalk_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_argillite_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_travertine_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_chert_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_pink_sandstone_pressure_plate",
       "required": false
     }
   ]

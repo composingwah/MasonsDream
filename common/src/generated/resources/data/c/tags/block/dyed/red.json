@@ -1,6 +1,14 @@
 {
   "values": [
     {
+      "id": "masons_dream:red_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_concrete_slab",
+      "required": false
+    },
+    {
       "id": "masons_dream:red_concrete_wall",
       "required": false
     },
@@ -14,6 +22,14 @@
     },
     {
       "id": "masons_dream:red_terracotta_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_wool_slab",
       "required": false
     },
     {
@@ -38,22 +54,6 @@
     },
     {
       "id": "masons_dream:red_lamp_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_wool_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_concrete_slab",
       "required": false
     }
   ]

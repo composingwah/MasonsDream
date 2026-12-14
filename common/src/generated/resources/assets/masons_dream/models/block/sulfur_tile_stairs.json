@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/stairs",
   "textures": {
-    "bottom": "masons_dream:block/drop_backport_compat/sulfur_tiles",
-    "side": "masons_dream:block/drop_backport_compat/sulfur_tiles",
-    "top": "masons_dream:block/drop_backport_compat/sulfur_tiles"
+    "bottom": "masons_dream:block/sulfur_tiles",
+    "side": "masons_dream:block/sulfur_tiles",
+    "top": "masons_dream:block/sulfur_tiles"
   }
 }

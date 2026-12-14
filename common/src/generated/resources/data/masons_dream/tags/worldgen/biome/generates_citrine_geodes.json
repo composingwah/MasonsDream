@@ -95,22 +95,6 @@
     {
       "id": "biomesoplenty:mediterranean_forest",
       "required": false
-    },
-    {
-      "id": "regions_unexplored:flower_fields",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:ancient_delta",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:prismachasm",
-      "required": false
-    },
-    {
-      "id": "minecraft:dappled_forest",
-      "required": false
     }
   ]
 }

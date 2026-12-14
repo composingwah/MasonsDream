@@ -149,91 +149,11 @@
       "required": false
     },
     {
-      "id": "masons_dream:mossy_chalk",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_chalk",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_chalk",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk_bricks",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_argillite",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_argillite",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite_bricks",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_travertine",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_travertine",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_travertine_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_chert",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_chert",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chert_bricks",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chert_tiles",
-      "required": false
-    },
-    {
       "id": "minecraft:mossy_cobblestone",
       "required": false
     },
     {
       "id": "minecraft:mossy_stone_bricks",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:mossy_stone",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:mossy_cobbled_travertine",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:mossy_travertine_bricks",
       "required": false
     }
   ]

@@ -27,18 +27,6 @@
     {
       "id": "masons_dream:basalt_coal_ore",
       "required": false
-    },
-    {
-      "id": "masons_dream:chalk_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_coal_ore",
-      "required": false
     }
   ]
 }

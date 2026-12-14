@@ -9,7 +9,6 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "conditions": [
         {
           "condition": "minecraft:match_tool",
@@ -36,14 +35,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/medium_citrine_bud",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:medium_citrine_bud"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/medium_citrine_bud"
 }

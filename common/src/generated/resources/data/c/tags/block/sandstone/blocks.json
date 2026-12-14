@@ -111,22 +111,6 @@
     {
       "id": "masons_dream:cracked_black_sandstone_tiles",
       "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_bricks",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cracked_pink_sandstone_bricks",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cracked_pink_sandstone_tiles",
-      "required": false
     }
   ]
 }

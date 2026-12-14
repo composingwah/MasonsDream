@@ -67,13 +67,7 @@
     },
     "crack": {
       "base_crack_size": 3.0,
-      "crack_point_offset": 2,
       "generate_crack_chance": 0.8
-    },
-    "distribution_points": {
-      "type": "minecraft:uniform",
-      "max_inclusive": 4,
-      "min_inclusive": 3
     },
     "invalid_blocks_threshold": 1,
     "layers": {
@@ -82,8 +76,6 @@
       "middle_layer": 3.0,
       "outer_layer": 4.0
     },
-    "max_gen_offset": 16,
-    "min_gen_offset": -16,
     "noise_multiplier": 0.06,
     "outer_wall_distance": {
       "type": "minecraft:uniform",
@@ -91,11 +83,6 @@
       "min_inclusive": 4
     },
     "placements_require_layer0_alternate": false,
-    "point_offset": {
-      "type": "minecraft:uniform",
-      "max_inclusive": 2,
-      "min_inclusive": 1
-    },
     "use_alternate_layer0_chance": 0.09,
     "use_potential_placements_chance": 0.038
   }

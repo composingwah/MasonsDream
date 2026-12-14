@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_fence_gate_open",
   "textures": {
-    "texture": "masons_dream:block/drop_backport_compat/sulfur_tiles"
+    "texture": "masons_dream:block/sulfur_tiles"
   }
 }

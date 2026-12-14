@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "masons_dream:block/ru_compat/mossy_polished_argillite",
-    "side": "masons_dream:block/ru_compat/mossy_polished_argillite",
-    "top": "masons_dream:block/ru_compat/mossy_polished_argillite"
-  }
-}

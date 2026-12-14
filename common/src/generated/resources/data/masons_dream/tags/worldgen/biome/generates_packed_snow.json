@@ -17,10 +17,6 @@
       "required": false
     },
     {
-      "id": "natures_spirit:snowcapped_red_peaks",
-      "required": false
-    },
-    {
       "id": "biomesoplenty:cold_desert",
       "required": false
     }

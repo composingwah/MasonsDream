@@ -1,6 +1,7 @@
 package masons_dream.registry;
 
 
+import masons_dream.services.util.BlockWithItemRegistryHandle;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -10,8 +11,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.compat.BiomesOPlenty.MDCompatBOPCreativeTabContents;
-import masons_dream.registry.compat.DropsBackport.MDCompatDBCreativeTabContents;
-import masons_dream.registry.compat.DropsBackport.MDReplacedCreativeTabContents;
 import masons_dream.registry.compat.NaturesSpirit.MDCompatNSCreativeTabContents;
 import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUCreativeTabContents;
 import masons_dream.services.Services;
@@ -1068,7 +1067,7 @@ public final class MDCreativeTabContents {
                 MDBlocks.PRISMARINE_ADORNED_BRICK_FENCE_GATE.item()
         ));
 
-        Services.REGISTRY.addToCreativeTab(BUILDING_BLOCKS, IRegistryHelper.TabInsertion.BEFORE, () -> new ItemStack(Items.COPPER_BLOCK), List.of(
+        Services.REGISTRY.addToCreativeTab(BUILDING_BLOCKS, IRegistryHelper.TabInsertion.BEFORE, () -> new ItemStack(Items.COPPER_BLOCK.weathering().unaffected()), List.of(
                 () -> new ItemStack(Items.RAW_COPPER_BLOCK)
         ));
         addAfterToTab(BUILDING_BLOCKS, () -> new ItemStack(Items.RAW_COPPER_BLOCK), List.of(
@@ -1079,159 +1078,42 @@ public final class MDCreativeTabContents {
 
 
         //Colored Blocks
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WOOL.pink()),
+                MDBlocks.WOOL_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WOOL.pink()),
+                MDBlocks.WOOL_STAIRS.map(BlockWithItemRegistryHandle::item).asList()
+        );
 
-        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.PINK_TERRACOTTA), List.of(
-                MDBlocks.WHITE_TERRACOTTA_STAIRS.item(),
-                MDBlocks.LIGHT_GRAY_TERRACOTTA_STAIRS.item(),
-                MDBlocks.GRAY_TERRACOTTA_STAIRS.item(),
-                MDBlocks.BLACK_TERRACOTTA_STAIRS.item(),
-                MDBlocks.BROWN_TERRACOTTA_STAIRS.item(),
-                MDBlocks.RED_TERRACOTTA_STAIRS.item(),
-                MDBlocks.ORANGE_TERRACOTTA_STAIRS.item(),
-                MDBlocks.YELLOW_TERRACOTTA_STAIRS.item(),
-                MDBlocks.LIME_TERRACOTTA_STAIRS.item(),
-                MDBlocks.GREEN_TERRACOTTA_STAIRS.item(),
-                MDBlocks.CYAN_TERRACOTTA_STAIRS.item(),
-                MDBlocks.LIGHT_BLUE_TERRACOTTA_STAIRS.item(),
-                MDBlocks.BLUE_TERRACOTTA_STAIRS.item(),
-                MDBlocks.PURPLE_TERRACOTTA_STAIRS.item(),
-                MDBlocks.MAGENTA_TERRACOTTA_STAIRS.item(),
-                MDBlocks.PINK_TERRACOTTA_STAIRS.item(),
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
+                MDBlocks.CONCRETE_WALLS.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
+                MDBlocks.CONCRETE_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
+                MDBlocks.CONCRETE_STAIRS.map(BlockWithItemRegistryHandle::item).asList()
+        );
 
-                MDBlocks.WHITE_TERRACOTTA_SLAB.item(),
-                MDBlocks.LIGHT_GRAY_TERRACOTTA_SLAB.item(),
-                MDBlocks.GRAY_TERRACOTTA_SLAB.item(),
-                MDBlocks.BLACK_TERRACOTTA_SLAB.item(),
-                MDBlocks.BROWN_TERRACOTTA_SLAB.item(),
-                MDBlocks.RED_TERRACOTTA_SLAB.item(),
-                MDBlocks.ORANGE_TERRACOTTA_SLAB.item(),
-                MDBlocks.YELLOW_TERRACOTTA_SLAB.item(),
-                MDBlocks.LIME_TERRACOTTA_SLAB.item(),
-                MDBlocks.GREEN_TERRACOTTA_SLAB.item(),
-                MDBlocks.CYAN_TERRACOTTA_SLAB.item(),
-                MDBlocks.LIGHT_BLUE_TERRACOTTA_SLAB.item(),
-                MDBlocks.BLUE_TERRACOTTA_SLAB.item(),
-                MDBlocks.PURPLE_TERRACOTTA_SLAB.item(),
-                MDBlocks.MAGENTA_TERRACOTTA_SLAB.item(),
-                MDBlocks.PINK_TERRACOTTA_SLAB.item(),
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
+                MDBlocks.DYED_TERRACOTTA_WALLS.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
+                MDBlocks.DYED_TERRACOTTA_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
+                MDBlocks.DYED_TERRACOTTA_STAIRS.map(BlockWithItemRegistryHandle::item).asList()
+        );
 
-                MDBlocks.WHITE_TERRACOTTA_WALL.item(),
-                MDBlocks.LIGHT_GRAY_TERRACOTTA_WALL.item(),
-                MDBlocks.GRAY_TERRACOTTA_WALL.item(),
-                MDBlocks.BLACK_TERRACOTTA_WALL.item(),
-                MDBlocks.BROWN_TERRACOTTA_WALL.item(),
-                MDBlocks.RED_TERRACOTTA_WALL.item(),
-                MDBlocks.ORANGE_TERRACOTTA_WALL.item(),
-                MDBlocks.YELLOW_TERRACOTTA_WALL.item(),
-                MDBlocks.LIME_TERRACOTTA_WALL.item(),
-                MDBlocks.GREEN_TERRACOTTA_WALL.item(),
-                MDBlocks.CYAN_TERRACOTTA_WALL.item(),
-                MDBlocks.LIGHT_BLUE_TERRACOTTA_WALL.item(),
-                MDBlocks.BLUE_TERRACOTTA_WALL.item(),
-                MDBlocks.PURPLE_TERRACOTTA_WALL.item(),
-                MDBlocks.MAGENTA_TERRACOTTA_WALL.item(),
-                MDBlocks.PINK_TERRACOTTA_WALL.item()
-        ));
-
-        addBeforeToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WHITE_CONCRETE_POWDER), List.of(
-                MDBlocks.WHITE_CONCRETE_WALL.item(),
-                MDBlocks.LIGHT_GRAY_CONCRETE_WALL.item(),
-                MDBlocks.GRAY_CONCRETE_WALL.item(),
-                MDBlocks.BLACK_CONCRETE_WALL.item(),
-                MDBlocks.BROWN_CONCRETE_WALL.item(),
-                MDBlocks.RED_CONCRETE_WALL.item(),
-                MDBlocks.ORANGE_CONCRETE_WALL.item(),
-                MDBlocks.YELLOW_CONCRETE_WALL.item(),
-                MDBlocks.LIME_CONCRETE_WALL.item(),
-                MDBlocks.GREEN_CONCRETE_WALL.item(),
-                MDBlocks.CYAN_CONCRETE_WALL.item(),
-                MDBlocks.LIGHT_BLUE_CONCRETE_WALL.item(),
-                MDBlocks.BLUE_CONCRETE_WALL.item(),
-                MDBlocks.PURPLE_CONCRETE_WALL.item(),
-                MDBlocks.MAGENTA_CONCRETE_WALL.item(),
-                MDBlocks.PINK_CONCRETE_WALL.item()
-        ));
-
-        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.PINK_STAINED_GLASS_PANE), List.of(
-
-                MDBlocks.HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.WHITE_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.LIGHT_GRAY_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.GRAY_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.BLACK_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.BROWN_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.RED_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.ORANGE_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.YELLOW_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.LIME_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.GREEN_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.CYAN_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.LIGHT_BLUE_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.BLUE_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.PURPLE_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.MAGENTA_HORIZONTAL_GLASS_PANE.item(),
-                MDBlocks.PINK_HORIZONTAL_GLASS_PANE.item()
-        ));
-
-        Services.REGISTRY.addToCreativeTab(COLORED_BLOCKS, IRegistryHelper.TabInsertion.AFTER, () -> new ItemStack(Items.PINK_SHULKER_BOX), List.of(
+        Services.REGISTRY.addToCreativeTab(COLORED_BLOCKS, IRegistryHelper.TabInsertion.AFTER, () -> new ItemStack(Items.DYED_SHULKER_BOX.pink()), List.of(
                 () -> new ItemStack(Items.REDSTONE_LAMP)
         ));
 
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.REDSTONE_LAMP), List.of(
-
-                MDBlocks.WHITE_LAMP.item(),
-                MDBlocks.LIGHT_GRAY_LAMP.item(),
-                MDBlocks.GRAY_LAMP.item(),
-                MDBlocks.BLACK_LAMP.item(),
-                MDBlocks.BROWN_LAMP.item(),
-                MDBlocks.RED_LAMP.item(),
-                MDBlocks.ORANGE_LAMP.item(),
-                MDBlocks.YELLOW_LAMP.item(),
-                MDBlocks.LIME_LAMP.item(),
-                MDBlocks.GREEN_LAMP.item(),
-                MDBlocks.CYAN_LAMP.item(),
-                MDBlocks.LIGHT_BLUE_LAMP.item(),
-                MDBlocks.BLUE_LAMP.item(),
-                MDBlocks.PURPLE_LAMP.item(),
-                MDBlocks.MAGENTA_LAMP.item(),
-                MDBlocks.PINK_LAMP.item(),
-
                 MDBlocks.REDSTONE_LAMP_STAIRS.item(),
-                MDBlocks.WHITE_LAMP_STAIRS.item(),
-                MDBlocks.LIGHT_GRAY_LAMP_STAIRS.item(),
-                MDBlocks.GRAY_LAMP_STAIRS.item(),
-                MDBlocks.BLACK_LAMP_STAIRS.item(),
-                MDBlocks.BROWN_LAMP_STAIRS.item(),
-                MDBlocks.RED_LAMP_STAIRS.item(),
-                MDBlocks.ORANGE_LAMP_STAIRS.item(),
-                MDBlocks.YELLOW_LAMP_STAIRS.item(),
-                MDBlocks.LIME_LAMP_STAIRS.item(),
-                MDBlocks.GREEN_LAMP_STAIRS.item(),
-                MDBlocks.CYAN_LAMP_STAIRS.item(),
-                MDBlocks.LIGHT_BLUE_LAMP_STAIRS.item(),
-                MDBlocks.BLUE_LAMP_STAIRS.item(),
-                MDBlocks.PURPLE_LAMP_STAIRS.item(),
-                MDBlocks.MAGENTA_LAMP_STAIRS.item(),
-                MDBlocks.PINK_LAMP_STAIRS.item(),
-
-                MDBlocks.REDSTONE_LAMP_SLAB.item(),
-                MDBlocks.WHITE_LAMP_SLAB.item(),
-                MDBlocks.LIGHT_GRAY_LAMP_SLAB.item(),
-                MDBlocks.GRAY_LAMP_SLAB.item(),
-                MDBlocks.BLACK_LAMP_SLAB.item(),
-                MDBlocks.BROWN_LAMP_SLAB.item(),
-                MDBlocks.RED_LAMP_SLAB.item(),
-                MDBlocks.ORANGE_LAMP_SLAB.item(),
-                MDBlocks.YELLOW_LAMP_SLAB.item(),
-                MDBlocks.LIME_LAMP_SLAB.item(),
-                MDBlocks.GREEN_LAMP_SLAB.item(),
-                MDBlocks.CYAN_LAMP_SLAB.item(),
-                MDBlocks.LIGHT_BLUE_LAMP_SLAB.item(),
-                MDBlocks.BLUE_LAMP_SLAB.item(),
-                MDBlocks.PURPLE_LAMP_SLAB.item(),
-                MDBlocks.MAGENTA_LAMP_SLAB.item(),
-                MDBlocks.PINK_LAMP_SLAB.item()
+                MDBlocks.REDSTONE_LAMP_SLAB.item()
         ));
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.REDSTONE_LAMP),
+                MDBlocks.DYED_LAMPS.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(MDBlocks.REDSTONE_LAMP_STAIRS.item().get()),
+                MDBlocks.DYED_LAMP_STAIRS.map(BlockWithItemRegistryHandle::item).asList());
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(MDBlocks.REDSTONE_LAMP_SLAB.item().get()),
+                MDBlocks.DYED_LAMP_SLAB.map(BlockWithItemRegistryHandle::item).asList());
 
         //Natural Blocks
 
@@ -1353,24 +1235,8 @@ public final class MDCreativeTabContents {
         ));
 
         //Functional Blocks
-        addAfterToTab(FUNCTIONAL_BLOCKS, () -> new ItemStack(Items.REDSTONE_LAMP), List.of(
-                MDBlocks.WHITE_LAMP.item(),
-                MDBlocks.LIGHT_GRAY_LAMP.item(),
-                MDBlocks.GRAY_LAMP.item(),
-                MDBlocks.BLACK_LAMP.item(),
-                MDBlocks.BROWN_LAMP.item(),
-                MDBlocks.RED_LAMP.item(),
-                MDBlocks.ORANGE_LAMP.item(),
-                MDBlocks.YELLOW_LAMP.item(),
-                MDBlocks.LIME_LAMP.item(),
-                MDBlocks.GREEN_LAMP.item(),
-                MDBlocks.CYAN_LAMP.item(),
-                MDBlocks.LIGHT_BLUE_LAMP.item(),
-                MDBlocks.BLUE_LAMP.item(),
-                MDBlocks.PURPLE_LAMP.item(),
-                MDBlocks.MAGENTA_LAMP.item(),
-                MDBlocks.PINK_LAMP.item()
-        ));
+        addAfterToTab(FUNCTIONAL_BLOCKS, () -> new ItemStack(Items.REDSTONE_LAMP),
+                MDBlocks.DYED_LAMPS.map(BlockWithItemRegistryHandle::item).asList());
         addAfterToTab(FUNCTIONAL_BLOCKS, () -> new ItemStack(Items.GLOWSTONE), List.of(
                 MDBlocks.POLISHED_GLOWSTONE.item(),
                 MDBlocks.GLOWSTONE_BRICKS.item(),
@@ -1417,11 +1283,6 @@ public final class MDCreativeTabContents {
         ));
 
         //Compat Section:
-        if (MDConfigAccess.dbpCompat()) {
-            MDCompatDBCreativeTabContents.modifyTabs();
-        } else {
-            MDReplacedCreativeTabContents.modifyTabs();
-        }
 
         if (MDConfigAccess.bopCompat()) {
             MDCompatBOPCreativeTabContents.modifyTabs();

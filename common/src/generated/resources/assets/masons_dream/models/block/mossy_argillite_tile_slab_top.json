@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "masons_dream:block/ru_compat/mossy_argillite_tiles",
-    "side": "masons_dream:block/ru_compat/mossy_argillite_tiles",
-    "top": "masons_dream:block/ru_compat/mossy_argillite_tiles"
-  }
-}

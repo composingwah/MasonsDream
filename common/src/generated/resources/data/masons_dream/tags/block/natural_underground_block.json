@@ -113,18 +113,6 @@
       "required": false
     },
     {
-      "id": "#regions_unexplored:peat/all",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:silt/all",
-      "required": false
-    },
-    {
-      "id": "#regions_unexplored:dirt_and_podzol",
-      "required": false
-    },
-    {
       "id": "minecraft:sandstone",
       "required": false
     },
@@ -217,71 +205,11 @@
       "required": false
     },
     {
-      "id": "regions_unexplored:mossy_stone",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:stone_grass_block",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:argillite_grass_block",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:chalk_grass_block",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:deepslate_grass_block",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:prismoss",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:deepslate_prismoss",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:brimsprout_nylium",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:mycotoxic_nylium",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:deepslate_viridescent_nylium",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:viridescent_nylium",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:glistering_nylium",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:cobalt_nylium",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:alpha_grass_block",
-      "required": false
-    },
-    {
-      "id": "regions_unexplored:overgrown_bone_block",
-      "required": false
-    },
-    {
       "id": "biomesoplenty:glowing_moss_block",
       "required": false
     },
     {
-      "id": "biomesoplenty:brimstone",
+      "id": "biomesoplenty:orpiment",
       "required": false
     },
     {
@@ -298,26 +226,6 @@
     },
     {
       "id": "biomesoplenty:black_sandstone",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:chert",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:travertine",
-      "required": false
-    },
-    {
-      "id": "natures_spirit:pink_sandstone",
-      "required": false
-    },
-    {
-      "id": "#natures_spirit:kaolin",
-      "required": false
-    },
-    {
-      "id": "#natures_spirit:chalk",
       "required": false
     }
   ]

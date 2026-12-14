@@ -67,18 +67,6 @@
     {
       "id": "masons_dream:redstone_lamp_stairs",
       "required": false
-    },
-    {
-      "id": "masons_dream:chalk_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_redstone_ore",
-      "required": false
     }
   ]
 }

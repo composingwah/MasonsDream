@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_orpiment_pressure_plate"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "biomesoplenty:polished_orpiment"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "masons_dream:polished_orpiment_pressure_plate"
+  }
+}

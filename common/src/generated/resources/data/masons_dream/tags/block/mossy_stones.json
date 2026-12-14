@@ -31,14 +31,6 @@
     {
       "id": "masons_dream:mossy_dripstone_block",
       "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite",
-      "required": false
     }
   ]
 }

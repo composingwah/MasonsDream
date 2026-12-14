@@ -85,6 +85,18 @@ public record MDBlockSetTypes() {
                     SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON
             )
     );
+    public static final BlockSetType SULFUR = MDBlockSetTypes.register(
+            new BlockSetType("sulfur", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, SoundType.SULFUR,
+                    SoundEvents.COPPER_DOOR_CLOSE, SoundEvents.COPPER_DOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE, SoundEvents.COPPER_TRAPDOOR_OPEN,
+                    SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON
+            )
+    );
+    public static final BlockSetType CINNABAR = MDBlockSetTypes.register(
+            new BlockSetType("cinnabar", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS, SoundType.CINNABAR,
+                    SoundEvents.COPPER_DOOR_CLOSE, SoundEvents.COPPER_DOOR_OPEN, SoundEvents.COPPER_TRAPDOOR_CLOSE, SoundEvents.COPPER_TRAPDOOR_OPEN,
+                    SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON
+            )
+    );
     public static final BlockSetType RESIN = MDBlockSetTypes.register(
             new BlockSetType(
                     "resin_", true, false, false, BlockSetType.PressurePlateSensitivity.MOBS, SoundType.RESIN_BRICKS,

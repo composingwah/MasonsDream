@@ -3,9 +3,11 @@ package masons_dream.registry;
 import com.google.common.collect.Maps;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -24,7 +26,51 @@ public class MDBlockFamilies { // Basically only used for Datagen
     }
 
     public static Stream<BlockFamily> getAllFamilies() {
+        addColoredFamilies();
         return BLOCK_BLOCK_FAMILY_MAP.values().stream();
+    }
+
+    private static void addColoredFamilies() {
+        for(DyeColor dyeColor : DyeColor.values()) {
+            if (!BLOCK_BLOCK_FAMILY_MAP.containsKey(Blocks.CONCRETE.pick(dyeColor))) {
+                BLOCK_BLOCK_FAMILY_MAP.put(
+                        Blocks.CONCRETE.pick(dyeColor),
+                        familyBuilder(Blocks.CONCRETE.pick(dyeColor))
+                                .stairs(MDBlocks.CONCRETE_STAIRS.pick(dyeColor).block().get())
+                                .slab(MDBlocks.CONCRETE_SLAB.pick(dyeColor).block().get())
+                                .wall(MDBlocks.CONCRETE_WALLS.pick(dyeColor).block().get())
+                                .generateStonecutterRecipe().getFamily()
+                );
+            }
+            if (!BLOCK_BLOCK_FAMILY_MAP.containsKey(Blocks.DYED_TERRACOTTA.pick(dyeColor))) {
+                BLOCK_BLOCK_FAMILY_MAP.put(
+                        Blocks.DYED_TERRACOTTA.pick(dyeColor),
+                        familyBuilder(Blocks.DYED_TERRACOTTA.pick(dyeColor))
+                                .stairs(MDBlocks.DYED_TERRACOTTA_STAIRS.pick(dyeColor).block().get())
+                                .slab(MDBlocks.DYED_TERRACOTTA_SLAB.pick(dyeColor).block().get())
+                                .wall(MDBlocks.DYED_TERRACOTTA_WALLS.pick(dyeColor).block().get())
+                                .generateStonecutterRecipe().getFamily()
+                );
+            }
+            if (!BLOCK_BLOCK_FAMILY_MAP.containsKey(Blocks.WOOL.pick(dyeColor))) {
+                BLOCK_BLOCK_FAMILY_MAP.put(
+                        Blocks.WOOL.pick(dyeColor),
+                        familyBuilder(Blocks.WOOL.pick(dyeColor))
+                                .stairs(MDBlocks.WOOL_STAIRS.pick(dyeColor).block().get())
+                                .slab(MDBlocks.WOOL_SLAB.pick(dyeColor).block().get())
+                                .getFamily()
+                );
+            }
+            if (!BLOCK_BLOCK_FAMILY_MAP.containsKey(MDBlocks.DYED_LAMPS.pick(dyeColor).block().get())) {
+                BLOCK_BLOCK_FAMILY_MAP.put(
+                        MDBlocks.DYED_LAMPS.pick(dyeColor).block().get(),
+                        familyBuilder(MDBlocks.DYED_LAMPS.pick(dyeColor).block().get())
+                                .stairs(MDBlocks.DYED_LAMP_STAIRS.pick(dyeColor).block().get())
+                                .slab(MDBlocks.DYED_LAMP_SLAB.pick(dyeColor).block().get())
+                                .generateStonecutterRecipe().getFamily()
+                );
+            }
+        }
     }
 
     public static final BlockFamily STONE = familyBuilder(Blocks.STONE)
@@ -708,6 +754,28 @@ public class MDBlockFamilies { // Basically only used for Datagen
     public static final BlockFamily DARK_PRISMARINE = familyBuilder(Blocks.DARK_PRISMARINE)
             .wall(MDBlocks.DARK_PRISMARINE_WALL.block().get())
             .generateStonecutterRecipe().getFamily();
+    public static final BlockFamily POLISHED_SULFUR = familyBuilder(Blocks.POLISHED_SULFUR)
+            .button(MDBlocks.POLISHED_SULFUR_BUTTON.block().get())
+            .pressurePlate(MDBlocks.POLISHED_SULFUR_PRESSURE_PLATE.block().get())
+            .generateStonecutterRecipe().getFamily();
+    public static final BlockFamily SULFUR_TILES = familyBuilder(MDBlocks.SULFUR_TILES.block().get())
+            .stairs(MDBlocks.SULFUR_TILE_STAIRS.block().get())
+            .slab(MDBlocks.SULFUR_TILE_SLAB.block().get())
+            .wall(MDBlocks.SULFUR_TILE_WALL.block().get())
+            .fence(MDBlocks.SULFUR_TILE_FENCE.block().get())
+            .fenceGate(MDBlocks.SULFUR_TILE_FENCE_GATE.block().get())
+            .generateStonecutterRecipe().getFamily();
+    public static final BlockFamily POLISHED_CINNABAR = familyBuilder(Blocks.POLISHED_CINNABAR)
+            .button(MDBlocks.POLISHED_CINNABAR_BUTTON.block().get())
+            .pressurePlate(MDBlocks.POLISHED_CINNABAR_PRESSURE_PLATE.block().get())
+            .generateStonecutterRecipe().getFamily();
+    public static final BlockFamily CINNABAR_TILES = familyBuilder(MDBlocks.CINNABAR_TILES.block().get())
+            .stairs(MDBlocks.CINNABAR_TILE_STAIRS.block().get())
+            .slab(MDBlocks.CINNABAR_TILE_SLAB.block().get())
+            .wall(MDBlocks.CINNABAR_TILE_WALL.block().get())
+            .fence(MDBlocks.CINNABAR_TILE_FENCE.block().get())
+            .fenceGate(MDBlocks.CINNABAR_TILE_FENCE_GATE.block().get())
+            .generateStonecutterRecipe().getFamily();
     public static final BlockFamily GLOWSTONE = familyBuilder(Blocks.GLOWSTONE)
             .slab(MDBlocks.GLOWSTONE_SLAB.block().get())
             .stairs(MDBlocks.GLOWSTONE_STAIRS.block().get())
@@ -1161,205 +1229,13 @@ public class MDBlockFamilies { // Basically only used for Datagen
             .stairs(MDBlocks.RAW_GOLD_STAIRS.block().get())
             .wall(MDBlocks.RAW_GOLD_WALL.block().get())
             .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily WHITE_CONCRETE = familyBuilder(Blocks.WHITE_CONCRETE)
-            .wall(MDBlocks.WHITE_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily LIGHT_GRAY_CONCRETE = familyBuilder(Blocks.LIGHT_GRAY_CONCRETE)
-            .wall(MDBlocks.LIGHT_GRAY_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily GRAY_CONCRETE = familyBuilder(Blocks.GRAY_CONCRETE)
-            .wall(MDBlocks.GRAY_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily BLACK_CONCRETE = familyBuilder(Blocks.BLACK_CONCRETE)
-            .wall(MDBlocks.BLACK_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily BROWN_CONCRETE = familyBuilder(Blocks.BROWN_CONCRETE)
-            .wall(MDBlocks.BROWN_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily RED_CONCRETE = familyBuilder(Blocks.RED_CONCRETE)
-            .wall(MDBlocks.RED_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily ORANGE_CONCRETE = familyBuilder(Blocks.ORANGE_CONCRETE)
-            .wall(MDBlocks.ORANGE_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily YELLOW_CONCRETE = familyBuilder(Blocks.YELLOW_CONCRETE)
-            .wall(MDBlocks.YELLOW_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily LIME_CONCRETE = familyBuilder(Blocks.LIME_CONCRETE)
-            .wall(MDBlocks.LIME_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily GREEN_CONCRETE = familyBuilder(Blocks.GREEN_CONCRETE)
-            .wall(MDBlocks.GREEN_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily CYAN_CONCRETE = familyBuilder(Blocks.CYAN_CONCRETE)
-            .wall(MDBlocks.CYAN_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily LIGHT_BLUE_CONCRETE = familyBuilder(Blocks.LIGHT_BLUE_CONCRETE)
-            .wall(MDBlocks.LIGHT_BLUE_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily BLUE_CONCRETE = familyBuilder(Blocks.BLUE_CONCRETE)
-            .wall(MDBlocks.BLUE_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily PURPLE_CONCRETE = familyBuilder(Blocks.PURPLE_CONCRETE)
-            .wall(MDBlocks.PURPLE_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily MAGENTA_CONCRETE = familyBuilder(Blocks.MAGENTA_CONCRETE)
-            .wall(MDBlocks.MAGENTA_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily PINK_CONCRETE = familyBuilder(Blocks.PINK_CONCRETE)
-            .wall(MDBlocks.PINK_CONCRETE_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
     public static final BlockFamily TERRACOTTA = familyBuilder(Blocks.TERRACOTTA)
             .slab(MDBlocks.TERRACOTTA_SLAB.block().get())
             .stairs(MDBlocks.TERRACOTTA_STAIRS.block().get())
             .wall(MDBlocks.TERRACOTTA_WALL.block().get())
             .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily WHITE_TERRACOTTA = familyBuilder(Blocks.WHITE_TERRACOTTA)
-            .slab(MDBlocks.WHITE_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.WHITE_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.WHITE_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily LIGHT_GRAY_TERRACOTTA = familyBuilder(Blocks.LIGHT_GRAY_TERRACOTTA)
-            .slab(MDBlocks.LIGHT_GRAY_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.LIGHT_GRAY_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.LIGHT_GRAY_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily GRAY_TERRACOTTA = familyBuilder(Blocks.GRAY_TERRACOTTA)
-            .slab(MDBlocks.GRAY_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.GRAY_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.GRAY_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily BLACK_TERRACOTTA = familyBuilder(Blocks.BLACK_TERRACOTTA)
-            .slab(MDBlocks.BLACK_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.BLACK_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.BLACK_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily BROWN_TERRACOTTA = familyBuilder(Blocks.BROWN_TERRACOTTA)
-            .slab(MDBlocks.BROWN_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.BROWN_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.BROWN_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily RED_TERRACOTTA = familyBuilder(Blocks.RED_TERRACOTTA)
-            .slab(MDBlocks.RED_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.RED_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.RED_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily ORANGE_TERRACOTTA = familyBuilder(Blocks.ORANGE_TERRACOTTA)
-            .slab(MDBlocks.ORANGE_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.ORANGE_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.ORANGE_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily YELLOW_TERRACOTTA = familyBuilder(Blocks.YELLOW_TERRACOTTA)
-            .slab(MDBlocks.YELLOW_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.YELLOW_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.YELLOW_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily LIME_TERRACOTTA = familyBuilder(Blocks.LIME_TERRACOTTA)
-            .slab(MDBlocks.LIME_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.LIME_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.LIME_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily GREEN_TERRACOTTA = familyBuilder(Blocks.GREEN_TERRACOTTA)
-            .slab(MDBlocks.GREEN_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.GREEN_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.GREEN_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily CYAN_TERRACOTTA = familyBuilder(Blocks.CYAN_TERRACOTTA)
-            .slab(MDBlocks.CYAN_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.CYAN_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.CYAN_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily LIGHT_BLUE_TERRACOTTA = familyBuilder(Blocks.LIGHT_BLUE_TERRACOTTA)
-            .slab(MDBlocks.LIGHT_BLUE_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.LIGHT_BLUE_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.LIGHT_BLUE_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily BLUE_TERRACOTTA = familyBuilder(Blocks.BLUE_TERRACOTTA)
-            .slab(MDBlocks.BLUE_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.BLUE_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.BLUE_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily PURPLE_TERRACOTTA = familyBuilder(Blocks.PURPLE_TERRACOTTA)
-            .slab(MDBlocks.PURPLE_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.PURPLE_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.PURPLE_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily MAGENTA_TERRACOTTA = familyBuilder(Blocks.MAGENTA_TERRACOTTA)
-            .slab(MDBlocks.MAGENTA_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.MAGENTA_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.MAGENTA_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
-    public static final BlockFamily PINK_TERRACOTTA = familyBuilder(Blocks.PINK_TERRACOTTA)
-            .slab(MDBlocks.PINK_TERRACOTTA_SLAB.block().get())
-            .stairs(MDBlocks.PINK_TERRACOTTA_STAIRS.block().get())
-            .wall(MDBlocks.PINK_TERRACOTTA_WALL.block().get())
-            .generateStonecutterRecipe().getFamily();
     public static final BlockFamily REDSTONE_LAMP = familyBuilder(Blocks.REDSTONE_LAMP)
             .slab(MDBlocks.REDSTONE_LAMP_SLAB.block().get())
             .stairs(MDBlocks.REDSTONE_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily WHITE_LAMP = familyBuilder(MDBlocks.WHITE_LAMP.block().get())
-            .slab(MDBlocks.WHITE_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.WHITE_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily LIGHT_GRAY_LAMP = familyBuilder(MDBlocks.LIGHT_GRAY_LAMP.block().get())
-            .slab(MDBlocks.LIGHT_GRAY_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.LIGHT_GRAY_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily GRAY_LAMP = familyBuilder(MDBlocks.GRAY_LAMP.block().get())
-            .slab(MDBlocks.GRAY_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.GRAY_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily BLACK_LAMP = familyBuilder(MDBlocks.BLACK_LAMP.block().get())
-            .slab(MDBlocks.BLACK_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.BLACK_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily BROWN_LAMP = familyBuilder(MDBlocks.BROWN_LAMP.block().get())
-            .slab(MDBlocks.BROWN_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.BROWN_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily RED_LAMP = familyBuilder(MDBlocks.RED_LAMP.block().get())
-            .slab(MDBlocks.RED_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.RED_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily ORANGE_LAMP = familyBuilder(MDBlocks.ORANGE_LAMP.block().get())
-            .slab(MDBlocks.ORANGE_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.ORANGE_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily YELLOW_LAMP = familyBuilder(MDBlocks.YELLOW_LAMP.block().get())
-            .slab(MDBlocks.YELLOW_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.YELLOW_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily LIME_LAMP = familyBuilder(MDBlocks.LIME_LAMP.block().get())
-            .slab(MDBlocks.LIME_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.LIME_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily GREEN_LAMP = familyBuilder(MDBlocks.GREEN_LAMP.block().get())
-            .slab(MDBlocks.GREEN_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.GREEN_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily CYAN_LAMP = familyBuilder(MDBlocks.CYAN_LAMP.block().get())
-            .slab(MDBlocks.CYAN_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.CYAN_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily LIGHT_BLUE_LAMP = familyBuilder(MDBlocks.LIGHT_BLUE_LAMP.block().get())
-            .slab(MDBlocks.LIGHT_BLUE_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.LIGHT_BLUE_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily BLUE_LAMP = familyBuilder(MDBlocks.BLUE_LAMP.block().get())
-            .slab(MDBlocks.BLUE_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.BLUE_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily PURPLE_LAMP = familyBuilder(MDBlocks.PURPLE_LAMP.block().get())
-            .slab(MDBlocks.PURPLE_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.PURPLE_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily MAGENTA_LAMP = familyBuilder(MDBlocks.MAGENTA_LAMP.block().get())
-            .slab(MDBlocks.MAGENTA_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.MAGENTA_LAMP_STAIRS.block().get())
-            .getFamily();
-    public static final BlockFamily PINK_LAMP = familyBuilder(MDBlocks.PINK_LAMP.block().get())
-            .slab(MDBlocks.PINK_LAMP_SLAB.block().get())
-            .stairs(MDBlocks.PINK_LAMP_STAIRS.block().get())
             .getFamily();
 }

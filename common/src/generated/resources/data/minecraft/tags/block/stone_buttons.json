@@ -113,31 +113,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:smooth_brimstone_button",
-      "required": false
-    },
-    {
       "id": "masons_dream:polished_rose_quartz_button",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_chalk_button",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_argillite_button",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_travertine_button",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_chert_button",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_pink_sandstone_button",
       "required": false
     }
   ]

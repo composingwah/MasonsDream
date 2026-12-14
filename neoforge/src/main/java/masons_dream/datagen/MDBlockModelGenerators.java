@@ -1,8 +1,6 @@
 package masons_dream.datagen;
 
 import biomesoplenty.api.block.BOPBlocks;
-import masons_dream.registry.compat.DropsBackport.MDCompatDBBlocks;
-import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.MultiVariant;
@@ -13,10 +11,10 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NonNull;
-import masons_dream.CommonClass;
 import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.MDBlockFamilies;
 import masons_dream.blocks.MDHorizontalPaneBlock;
@@ -24,12 +22,6 @@ import masons_dream.blocks.gem.MDGemClusterBlock;
 import masons_dream.registry.MDBlocks;
 import masons_dream.registry.compat.BiomesOPlenty.MDCompatBOPBlockFamilies;
 import masons_dream.registry.compat.BiomesOPlenty.MDCompatBOPBlocks;
-import masons_dream.registry.compat.DropsBackport.MDCompatDBBlockFamilies;
-import masons_dream.registry.compat.DropsBackport.MDReplacedBlockFamilies;
-import masons_dream.registry.compat.NaturesSpirit.MDCompatNSBlockFamilies;
-import masons_dream.registry.compat.NaturesSpirit.MDCompatNSBlocks;
-import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUBlockFamilies;
-import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUBlocks;
 import masons_dream.services.util.BlockWithItemRegistryHandle;
 
 import java.lang.reflect.Field;
@@ -59,9 +51,8 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
     );
 
     private static final Set<Block> BOP_COMPAT_BLOCKS = collectBlocks(MDCompatBOPBlocks.class);
-    private static final Set<Block> DB_COMPAT_BLOCKS = collectBlocks(MDCompatDBBlocks.class);
-    private static final Set<Block> NS_COMPAT_BLOCKS = collectBlocks(MDCompatNSBlocks.class);
-    private static final Set<Block> RU_COMPAT_BLOCKS = collectBlocks(MDCompatRUBlocks.class);
+//    private static final Set<Block> NS_COMPAT_BLOCKS = collectBlocks(MDCompatNSBlocks.class);
+//    private static final Set<Block> RU_COMPAT_BLOCKS = collectBlocks(MDCompatRUBlocks.class);
 
     private static Set<Block> collectBlocks(Class<?> registryClass) {
         Set<Block> blocks = new HashSet<>();
@@ -83,9 +74,8 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
         Identifier id = BuiltInRegistries.BLOCK.getKey(block);
         String path = id.getPath();
         String correctFolder = BOP_COMPAT_BLOCKS.contains(block) ? "bop_compat/"
-                : DB_COMPAT_BLOCKS.contains(block) ? "drop_backport_compat/"
-                  : NS_COMPAT_BLOCKS.contains(block) ? "natures_spirit_compat/"
-                    : RU_COMPAT_BLOCKS.contains(block) ? "ru_compat/"
+//                  : NS_COMPAT_BLOCKS.contains(block) ? "natures_spirit_compat/"
+//                    : RU_COMPAT_BLOCKS.contains(block) ? "ru_compat/"
                       : path.endsWith("_lamp") ? "colored_lamps/"
                         : path.endsWith("_ore") ? "extra_ores/"
                           : "";
@@ -250,11 +240,11 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
 
             //NS Compat
 
-        } else if (fullBlock == NSBlocks.CUT_PINK_SANDSTONE.get()) {
-            mapping = TexturedModel.CUBE.get(NSBlocks.CUT_PINK_SANDSTONE.get()).getMapping();
-            mapping.put(TextureSlot.SIDE, texture(NSBlocks.CUT_PINK_SANDSTONE.get()));
-            mapping.put(TextureSlot.TOP, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
-            mapping.put(TextureSlot.BOTTOM, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
+//        } else if (fullBlock == NSBlocks.CUT_PINK_SANDSTONE.get()) {
+//            mapping = TexturedModel.CUBE.get(NSBlocks.CUT_PINK_SANDSTONE.get()).getMapping();
+//            mapping.put(TextureSlot.SIDE, texture(NSBlocks.CUT_PINK_SANDSTONE.get()));
+//            mapping.put(TextureSlot.TOP, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
+//            mapping.put(TextureSlot.BOTTOM, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
 
         } else {
             TexturedModel texturedModel = BlockModelGenerators.TEXTURED_MODELS.getOrDefault(fullBlock, TexturedModel.CUBE.get(fullBlock));
@@ -302,9 +292,9 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
 
             //NS Compat
 
-        } else if (fullBlock == NSBlocks.SMOOTH_PINK_SANDSTONE.get()) {
-            mapping.put(TextureSlot.WALL, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
-            mapping.put(TextureSlot.TEXTURE, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
+//        } else if (fullBlock == NSBlocks.SMOOTH_PINK_SANDSTONE.get()) {
+//            mapping.put(TextureSlot.WALL, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
+//            mapping.put(TextureSlot.TEXTURE, texture(NSBlocks.PINK_SANDSTONE.get(), "_top"));
 
         } else {
             mapping.put(TextureSlot.WALL, texture(fullBlock, ""));
@@ -437,6 +427,9 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
 
         this.folderedCubeModel(MDBlocks.POLISHED_PRISMARINE.block().get());
         this.folderedCubeModel(MDBlocks.PRISMARINE_TILES.block().get());
+
+        this.folderedCubeModel(MDBlocks.SULFUR_TILES.block().get());
+        this.folderedCubeModel(MDBlocks.CINNABAR_TILES.block().get());
 
         this.folderedCubeModel(MDBlocks.POLISHED_GLOWSTONE.block().get());
 
@@ -574,107 +567,79 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
         this.folderedCubeModel(MDBlocks.CALCITE_MALACHITE_ORE.block().get());
         this.folderedCubeModel(MDBlocks.BASALT_MALACHITE_ORE.block().get());
 
-        this.createHorizontalGlassPane(MDBlocks.HORIZONTAL_GLASS_PANE.block().get(), Blocks.GLASS);
-        this.createHorizontalGlassPane(MDBlocks.WHITE_HORIZONTAL_GLASS_PANE.block().get(), Blocks.WHITE_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.LIGHT_GRAY_HORIZONTAL_GLASS_PANE.block().get(), Blocks.LIGHT_GRAY_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.GRAY_HORIZONTAL_GLASS_PANE.block().get(), Blocks.GRAY_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.BLACK_HORIZONTAL_GLASS_PANE.block().get(), Blocks.BLACK_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.BROWN_HORIZONTAL_GLASS_PANE.block().get(), Blocks.BROWN_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.RED_HORIZONTAL_GLASS_PANE.block().get(), Blocks.RED_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.ORANGE_HORIZONTAL_GLASS_PANE.block().get(), Blocks.ORANGE_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.YELLOW_HORIZONTAL_GLASS_PANE.block().get(), Blocks.YELLOW_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.LIME_HORIZONTAL_GLASS_PANE.block().get(), Blocks.LIME_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.GREEN_HORIZONTAL_GLASS_PANE.block().get(), Blocks.GREEN_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.CYAN_HORIZONTAL_GLASS_PANE.block().get(), Blocks.CYAN_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.LIGHT_BLUE_HORIZONTAL_GLASS_PANE.block().get(), Blocks.LIGHT_BLUE_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.BLUE_HORIZONTAL_GLASS_PANE.block().get(), Blocks.BLUE_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.PURPLE_HORIZONTAL_GLASS_PANE.block().get(), Blocks.PURPLE_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.MAGENTA_HORIZONTAL_GLASS_PANE.block().get(), Blocks.MAGENTA_STAINED_GLASS);
-        this.createHorizontalGlassPane(MDBlocks.PINK_HORIZONTAL_GLASS_PANE.block().get(), Blocks.PINK_STAINED_GLASS);
+        this.createHorizontalGlassPane(
+                MDBlocks.HORIZONTAL_GLASS_PANE.block().get(),
+                Blocks.GLASS);
 
-        this.folderedCubeModel(MDBlocks.WHITE_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.LIGHT_GRAY_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.GRAY_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.BLACK_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.BROWN_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.RED_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.ORANGE_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.YELLOW_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.LIME_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.GREEN_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.CYAN_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.LIGHT_BLUE_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.BLUE_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.PURPLE_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.MAGENTA_LAMP.block().get());
-        this.folderedCubeModel(MDBlocks.PINK_LAMP.block().get());
+        for (DyeColor color : DyeColor.values()) {
+            this.createHorizontalGlassPane(
+                    MDBlocks.DYED_HORIZONTAL_GLASS_PANE.pick(color).block().get(),
+                    Blocks.STAINED_GLASS.pick(color));
+            this.folderedCubeModel(MDBlocks.DYED_LAMPS.pick(color).block().get());
+
+        }
+
 
         //Compat
         //BOP
 
-        this.folderedCubeModel(MDCompatBOPBlocks.SMOOTH_BRIMSTONE.block().get());
-        this.folderedCubeModel(MDCompatBOPBlocks.BRIMSTONE_TILES.block().get());
+        this.folderedCubeModel(MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
 
         this.folderedCubeModel(MDCompatBOPBlocks.POLISHED_ROSE_QUARTZ_BLOCK.block().get());
         this.folderedCubeModel(MDCompatBOPBlocks.ROSE_QUARTZ_ADORNED_BRICKS.block().get());
 
         //RU
 
-        this.folderedCubeModel(MDCompatRUBlocks.COBBLED_CHALK.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_CHALK.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_COBBLED_CHALK.block().get());
-        this.folderedPillarModel(MDCompatRUBlocks.MOSSY_CHALK_PILLAR.block().get());
-
-        this.folderedCubeModel(MDCompatRUBlocks.COBBLED_ARGILLITE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_ARGILLITE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_COBBLED_ARGILLITE.block().get());
-
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_COAL_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_IRON_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_COPPER_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_GOLD_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_REDSTONE_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_EMERALD_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_LAPIS_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_DIAMOND_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.CHALK_MALACHITE_ORE.block().get());
-
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_COAL_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_IRON_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_COPPER_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_GOLD_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_REDSTONE_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_EMERALD_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_LAPIS_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_DIAMOND_ORE.block().get());
-        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_MALACHITE_ORE.block().get());
-
-        //DropsBackport
-
-        this.folderedCubeModel(MDCompatDBBlocks.SULFUR_TILES.block().get());
-        this.folderedCubeModel(MDCompatDBBlocks.CINNABAR_TILES.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.COBBLED_CHALK.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_CHALK.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_COBBLED_CHALK.block().get());
+//        this.folderedPillarModel(MDCompatRUBlocks.MOSSY_CHALK_PILLAR.block().get());
+//
+//        this.folderedCubeModel(MDCompatRUBlocks.COBBLED_ARGILLITE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_ARGILLITE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.MOSSY_COBBLED_ARGILLITE.block().get());
+//
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_COAL_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_IRON_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_COPPER_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_GOLD_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_REDSTONE_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_EMERALD_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_LAPIS_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_DIAMOND_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.CHALK_MALACHITE_ORE.block().get());
+//
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_COAL_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_IRON_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_COPPER_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_GOLD_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_REDSTONE_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_EMERALD_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_LAPIS_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_DIAMOND_ORE.block().get());
+//        this.folderedCubeModel(MDCompatRUBlocks.ARGILLITE_MALACHITE_ORE.block().get());
 
         //Natures Spirit
 
-        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_TRAVERTINE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_POLISHED_TRAVERTINE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_TRAVERTINE_TILES.block().get());
-
-        this.folderedCubeModel(MDCompatNSBlocks.COBBLED_CHERT.block().get());
-
-        this.folderedPillarModel(MDCompatNSBlocks.MOSSY_CHERT.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_COBBLED_CHERT.block().get());
-
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_COAL_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_IRON_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_COPPER_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_GOLD_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_REDSTONE_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_EMERALD_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_LAPIS_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_DIAMOND_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_MALACHITE_ORE.block().get());
-        this.folderedCubeModel(MDCompatNSBlocks.CHERT_MALACHITE_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_TRAVERTINE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_POLISHED_TRAVERTINE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_TRAVERTINE_TILES.block().get());
+//
+//        this.folderedCubeModel(MDCompatNSBlocks.COBBLED_CHERT.block().get());
+//
+//        this.folderedPillarModel(MDCompatNSBlocks.MOSSY_CHERT.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.MOSSY_COBBLED_CHERT.block().get());
+//
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_COAL_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_IRON_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_COPPER_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_GOLD_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_REDSTONE_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_EMERALD_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_LAPIS_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_DIAMOND_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.TRAVERTINE_MALACHITE_ORE.block().get());
+//        this.folderedCubeModel(MDCompatNSBlocks.CHERT_MALACHITE_ORE.block().get());
 
         // Creates Models for each Block in every BlockFamily
         MDBlockFamilies.getAllFamilies()
@@ -701,40 +666,6 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
                             provider.generateFor(family);
                         }
                 );
-        if (MDConfigAccess.dbpCompat()) {
-            MDCompatDBBlockFamilies.getAllFamilies()
-                    .filter(BlockFamily::shouldGenerateModel)
-                    .forEach(family -> {
-                                var provider = familyWithExistingFullBlock(family.getBaseBlock());
-                                family.getVariants().forEach(
-                                        (variant, block) -> {
-                                            if (OWN_TEXTURE_VARIANTS.contains(variant) && !folder(block).isBlank()) {
-                                                provider.skipGeneratingModelsFor.add(block);
-                                                folderedCubeModel(block);
-                                            }
-                                        }
-                                );
-                                provider.generateFor(family);
-                            }
-                    );
-        }
-        if (!MDConfigAccess.dbpCompat() || CommonClass.datagenRun()){
-            MDReplacedBlockFamilies.getAllFamilies()
-                    .filter(BlockFamily::shouldGenerateModel)
-                    .forEach(family -> {
-                                var provider = familyWithExistingFullBlock(family.getBaseBlock());
-                                family.getVariants().forEach(
-                                        (variant, block) -> {
-                                            if (OWN_TEXTURE_VARIANTS.contains(variant) && !folder(block).isBlank()) {
-                                                provider.skipGeneratingModelsFor.add(block);
-                                                folderedCubeModel(block);
-                                            }
-                                        }
-                                );
-                                provider.generateFor(family);
-                            }
-                    );
-        }
         if (MDConfigAccess.bopCompat()) {
             MDCompatBOPBlockFamilies.getAllFamilies()
                     .filter(BlockFamily::shouldGenerateModel)
@@ -752,39 +683,39 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
                             }
                     );
         }
-        if (MDConfigAccess.naturesSpiritCompat()) {
-            MDCompatNSBlockFamilies.getAllFamilies()
-                    .filter(BlockFamily::shouldGenerateModel)
-                    .forEach(family -> {
-                                var provider = familyWithExistingFullBlock(family.getBaseBlock());
-                                family.getVariants().forEach(
-                                        (variant, block) -> {
-                                            if (OWN_TEXTURE_VARIANTS.contains(variant) && !folder(block).isBlank()) {
-                                                provider.skipGeneratingModelsFor.add(block);
-                                                folderedCubeModel(block);
-                                            }
-                                        }
-                                );
-                                provider.generateFor(family);
-                            }
-                    );
-        }
-        if (MDConfigAccess.ruCompat()) {
-            MDCompatRUBlockFamilies.getAllFamilies()
-                    .filter(BlockFamily::shouldGenerateModel)
-                    .forEach(family -> {
-                                var provider = familyWithExistingFullBlock(family.getBaseBlock());
-                                family.getVariants().forEach(
-                                        (variant, block) -> {
-                                            if (OWN_TEXTURE_VARIANTS.contains(variant) && !folder(block).isBlank()) {
-                                                provider.skipGeneratingModelsFor.add(block);
-                                                folderedCubeModel(block);
-                                            }
-                                        }
-                                );
-                                provider.generateFor(family);
-                            }
-                    );
-        }
+//        if (MDConfigAccess.naturesSpiritCompat()) {
+//            MDCompatNSBlockFamilies.getAllFamilies()
+//                    .filter(BlockFamily::shouldGenerateModel)
+//                    .forEach(family -> {
+//                                var provider = familyWithExistingFullBlock(family.getBaseBlock());
+//                                family.getVariants().forEach(
+//                                        (variant, block) -> {
+//                                            if (OWN_TEXTURE_VARIANTS.contains(variant) && !folder(block).isBlank()) {
+//                                                provider.skipGeneratingModelsFor.add(block);
+//                                                folderedCubeModel(block);
+//                                            }
+//                                        }
+//                                );
+//                                provider.generateFor(family);
+//                            }
+//                    );
+//        }
+//        if (MDConfigAccess.ruCompat()) {
+//            MDCompatRUBlockFamilies.getAllFamilies()
+//                    .filter(BlockFamily::shouldGenerateModel)
+//                    .forEach(family -> {
+//                                var provider = familyWithExistingFullBlock(family.getBaseBlock());
+//                                family.getVariants().forEach(
+//                                        (variant, block) -> {
+//                                            if (OWN_TEXTURE_VARIANTS.contains(variant) && !folder(block).isBlank()) {
+//                                                provider.skipGeneratingModelsFor.add(block);
+//                                                folderedCubeModel(block);
+//                                            }
+//                                        }
+//                                );
+//                                provider.generateFor(family);
+//                            }
+//                    );
+//        }
     }
 }

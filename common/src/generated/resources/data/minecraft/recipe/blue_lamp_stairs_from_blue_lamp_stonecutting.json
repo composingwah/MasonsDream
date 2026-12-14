@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:blue_lamp_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:blue_lamp"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "masons_dream:blue_lamp",
+  "result": {
+    "id": "masons_dream:blue_lamp_stairs"
+  }
+}

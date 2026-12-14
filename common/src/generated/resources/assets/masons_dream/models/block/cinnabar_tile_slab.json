@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/slab",
   "textures": {
-    "bottom": "masons_dream:block/drop_backport_compat/cinnabar_tiles",
-    "side": "masons_dream:block/drop_backport_compat/cinnabar_tiles",
-    "top": "masons_dream:block/drop_backport_compat/cinnabar_tiles"
+    "bottom": "masons_dream:block/cinnabar_tiles",
+    "side": "masons_dream:block/cinnabar_tiles",
+    "top": "masons_dream:block/cinnabar_tiles"
   }
 }

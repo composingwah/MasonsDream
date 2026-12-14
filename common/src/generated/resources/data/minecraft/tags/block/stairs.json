@@ -397,6 +397,14 @@
       "required": false
     },
     {
+      "id": "masons_dream:sulfur_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cinnabar_tile_stairs",
+      "required": false
+    },
+    {
       "id": "masons_dream:obsidian_stairs",
       "required": false
     },
@@ -653,239 +661,19 @@
       "required": false
     },
     {
-      "id": "masons_dream:terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:white_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_gray_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:orange_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:yellow_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:lime_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:green_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cyan_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_blue_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:blue_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:purple_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:magenta_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_terracotta_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:redstone_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:white_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_gray_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:orange_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:yellow_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:lime_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:green_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cyan_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_blue_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:blue_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:purple_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:magenta_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:sulfur_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cinnabar_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:white_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_gray_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:orange_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:yellow_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:lime_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:green_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cyan_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_blue_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:blue_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:purple_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:magenta_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_wool_stairs",
-      "required": false
-    },
-    {
       "id": "masons_dream:white_concrete_stairs",
       "required": false
     },
     {
-      "id": "masons_dream:light_gray_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:black_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brown_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:red_concrete_stairs",
-      "required": false
-    },
-    {
       "id": "masons_dream:orange_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_concrete_stairs",
       "required": false
     },
     {
@@ -897,7 +685,15 @@
       "required": false
     },
     {
-      "id": "masons_dream:green_concrete_stairs",
+      "id": "masons_dream:pink_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_concrete_stairs",
       "required": false
     },
     {
@@ -905,7 +701,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:light_blue_concrete_stairs",
+      "id": "masons_dream:purple_concrete_stairs",
       "required": false
     },
     {
@@ -913,15 +709,219 @@
       "required": false
     },
     {
-      "id": "masons_dream:purple_concrete_stairs",
+      "id": "masons_dream:brown_concrete_stairs",
       "required": false
     },
     {
-      "id": "masons_dream:magenta_concrete_stairs",
+      "id": "masons_dream:green_concrete_stairs",
       "required": false
     },
     {
-      "id": "masons_dream:pink_concrete_stairs",
+      "id": "masons_dream:red_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:white_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:orange_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:yellow_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lime_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:pink_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cyan_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:purple_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:brown_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:green_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_terracotta_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:white_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:orange_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:yellow_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lime_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:pink_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cyan_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:purple_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:brown_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:green_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:white_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:orange_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:yellow_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lime_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:pink_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cyan_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:purple_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:brown_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:green_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_lamp_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_lamp_stairs",
       "required": false
     },
     {
@@ -961,15 +961,7 @@
       "required": false
     },
     {
-      "id": "masons_dream:brimstone_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:smooth_brimstone_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:brimstone_tile_stairs",
+      "id": "masons_dream:orpiment_tile_stairs",
       "required": false
     },
     {
@@ -986,138 +978,6 @@
     },
     {
       "id": "masons_dream:rose_quartz_adorned_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobbled_chalk_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_chalk_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_chalk_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chalk_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobbled_argillite_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_argillite_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_argillite_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_argillite_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_argillite_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobalt_obsidian_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:polished_cobalt_obsidian_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobalt_obsidian_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobalt_obsidian_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_travertine_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_travertine_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_travertine_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cobbled_chert_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chert_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_cobbled_chert_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_polished_chert_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chert_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:mossy_chert_tile_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_pink_sandstone_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_brick_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:pink_sandstone_tile_stairs",
       "required": false
     }
   ]

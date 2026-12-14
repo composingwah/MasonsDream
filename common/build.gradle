@@ -35,9 +35,6 @@ dependencies {
 
     compileOnly "maven.modrinth:regions-unexplored:$regionsUnexplored_version-neoforge-26.1"
 
-    compileOnly "maven.modrinth:drops-backport:$drops_backport_version-neoforge"
-    compileOnly "maven.modrinth:unified-api:$unified_api_version-neoforge"
-
     compileOnly "maven.modrinth:WBvnqHfV:fXzcxJN1"
 
     //compileOnly "maven.modrinth:supplementaries:$minecraft_version-$supplementaries_version-neoforge"

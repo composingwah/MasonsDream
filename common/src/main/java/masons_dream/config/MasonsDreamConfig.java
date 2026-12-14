@@ -144,15 +144,11 @@ public class MasonsDreamConfig extends Config {
         public ValidatedBoolean bopCompatibility = new ValidatedBoolean(true);
 
         @Name("Regions Unexplored compatibility")
-        @Desc("If false, disables additions to the RU-Blocksets. Does nothing if Regions Unexplored is not loaded")
+        @Desc("If false, disables additions to the RU-Blocksets. Does nothing if Regions Unexplored is not loaded. Currently unused, since Regions Unexplored is not updated for 26.2")
         public ValidatedBoolean ruCompatibility = new ValidatedBoolean(true);
 
-        @Name("DropsBackport compatibility")
-        @Desc("If false, disables additions to the backported Blocksets. Does nothing if DropsBackport is not loaded")
-        public ValidatedBoolean dbpCompatibility = new ValidatedBoolean(true);
-
         @Name("Natures Spirit compatibility")
-        @Desc("If false, disables additions to the Natures Spirit Blocksets. Does nothing if DropsBackport is not loaded")
+        @Desc("If false, disables additions to the Natures Spirit Blocksets. Does nothing if DropsBackport is not loaded. Currently unused, since Nature's Spirit is not updated for 26.2")
         public ValidatedBoolean naturesSpiritCompatibility = new ValidatedBoolean(true);
     }
 

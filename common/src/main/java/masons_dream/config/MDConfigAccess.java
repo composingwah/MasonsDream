@@ -130,21 +130,17 @@ public class MDConfigAccess {
         return true;
     }
     public static boolean ruCompat() {
-        if (!CommonClass.regionsUELoaded()) return false;
-        if (CommonClass.datagenRun()) return true;
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.masonsDreamConfig.compatibilitySection.ruCompatibility.get();
-        return true;
-    }
-    public static boolean dbpCompat() {
-        if (!CommonClass.dropsBackportLoaded()) return false;
-        if (CommonClass.datagenRun()) return true;
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.masonsDreamConfig.compatibilitySection.dbpCompatibility.get();
-        return true;
+        return false;
+//        if (!CommonClass.regionsUELoaded()) return false;
+//        if (CommonClass.datagenRun()) return true;
+//        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.masonsDreamConfig.compatibilitySection.ruCompatibility.get();
+//        return true;
     }
     public static boolean naturesSpiritCompat() {
-        if (!CommonClass.naturesSpiritLoaded()) return false;
-        if (CommonClass.datagenRun()) return true;
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.masonsDreamConfig.compatibilitySection.naturesSpiritCompatibility.get();
-        return true;
+        return false;
+//        if (!CommonClass.naturesSpiritLoaded()) return false;
+//        if (CommonClass.datagenRun()) return true;
+//        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.masonsDreamConfig.compatibilitySection.naturesSpiritCompatibility.get();
+//        return true;
     }
 }

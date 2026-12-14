@@ -1,6 +1,14 @@
 {
   "values": [
     {
+      "id": "masons_dream:gray_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_concrete_slab",
+      "required": false
+    },
+    {
       "id": "masons_dream:gray_concrete_wall",
       "required": false
     },
@@ -17,6 +25,14 @@
       "required": false
     },
     {
+      "id": "masons_dream:gray_wool_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_wool_slab",
+      "required": false
+    },
+    {
       "id": "masons_dream:gray_horizontal_glass_pane",
       "required": false
     },
@@ -30,22 +46,6 @@
     },
     {
       "id": "masons_dream:gray_lamp_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_wool_slab",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:gray_concrete_slab",
       "required": false
     }
   ]

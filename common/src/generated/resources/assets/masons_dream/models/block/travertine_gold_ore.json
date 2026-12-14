@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "masons_dream:block/natures_spirit_compat/travertine_gold_ore"
-  }
-}

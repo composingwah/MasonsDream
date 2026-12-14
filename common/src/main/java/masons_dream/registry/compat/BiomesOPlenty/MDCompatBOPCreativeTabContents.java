@@ -139,25 +139,18 @@ public final class MDCompatBOPCreativeTabContents {
                 MDCompatBOPBlocks.BLACK_SANDSTONE_TILE_FENCE_GATE.item()
         ));
 
-        addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.BRIMSTONE), List.of(
-                MDCompatBOPBlocks.BRIMSTONE_STAIRS.item(),
-                MDCompatBOPBlocks.BRIMSTONE_SLAB.item(),
-                MDCompatBOPBlocks.BRIMSTONE_WALL.item(),
-                MDCompatBOPBlocks.SMOOTH_BRIMSTONE.item(),
-                MDCompatBOPBlocks.SMOOTH_BRIMSTONE_STAIRS.item(),
-                MDCompatBOPBlocks.SMOOTH_BRIMSTONE_SLAB.item(),
-                MDCompatBOPBlocks.SMOOTH_BRIMSTONE_WALL.item(),
-                MDCompatBOPBlocks.SMOOTH_BRIMSTONE_PRESSURE_PLATE.item(),
-                MDCompatBOPBlocks.SMOOTH_BRIMSTONE_BUTTON.item()
+        addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.POLISHED_ORPIMENT_WALL), List.of(
+                MDCompatBOPBlocks.POLISHED_ORPIMENT_PRESSURE_PLATE.item(),
+                MDCompatBOPBlocks.POLISHED_ORPIMENT_BUTTON.item()
         ));
 
-        addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.CHISELED_BRIMSTONE_BRICKS), List.of(
-                MDCompatBOPBlocks.BRIMSTONE_TILES.item(),
-                MDCompatBOPBlocks.BRIMSTONE_TILE_STAIRS.item(),
-                MDCompatBOPBlocks.BRIMSTONE_TILE_SLAB.item(),
-                MDCompatBOPBlocks.BRIMSTONE_TILE_WALL.item(),
-                MDCompatBOPBlocks.BRIMSTONE_TILE_FENCE.item(),
-                MDCompatBOPBlocks.BRIMSTONE_TILE_FENCE_GATE.item()
+        addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.CHISELED_ORPIMENT), List.of(
+                MDCompatBOPBlocks.ORPIMENT_TILES.item(),
+                MDCompatBOPBlocks.ORPIMENT_TILE_STAIRS.item(),
+                MDCompatBOPBlocks.ORPIMENT_TILE_SLAB.item(),
+                MDCompatBOPBlocks.ORPIMENT_TILE_WALL.item(),
+                MDCompatBOPBlocks.ORPIMENT_TILE_FENCE.item(),
+                MDCompatBOPBlocks.ORPIMENT_TILE_FENCE_GATE.item()
         ));
 
         addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.ROSE_QUARTZ_BLOCK), List.of(

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:red_concrete_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:red_concrete"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:red_concrete",
+  "result": {
+    "count": 2,
+    "id": "masons_dream:red_concrete_slab"
+  }
+}

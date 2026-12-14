@@ -2,7 +2,7 @@ package masons_dream.worldgen;
 
 import com.google.common.collect.ImmutableList;
 import net.hibiscus.naturespirit.registration.NSBlocks;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -174,61 +174,62 @@ public class MasonsDreamOreGenUtils { // Basically a class of helper methods use
 
     private static List<OreConfiguration.TargetBlockState> getRUTargetsByBlock(Block block) {
         // Extra list for when Chalk and Argillite from Regions Unexplored also should generate Ore inside them
+        // Currently always returns null
 
         if (!MDConfigAccess.ruCompat()) return null;
 
         final RuleTest CHALK_ORE_GENERATE = new TagMatchTest(MDBlockTags.CHALK_ORE_REPLACEABLE);
         final RuleTest ARGILLITE_ORE_GENERATE = new TagMatchTest(MDBlockTags.ARGILLITE_ORE_REPLACEABLE);
 
-        if (block == Blocks.COAL_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.COAL_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_COAL_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_COAL_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.IRON_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.IRON_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_IRON_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_IRON_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.GOLD_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.GOLD_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_GOLD_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_GOLD_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.COPPER_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.COPPER_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_COPPER_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_COPPER_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.REDSTONE_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.REDSTONE_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_REDSTONE_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_REDSTONE_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.LAPIS_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.LAPIS_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_LAPIS_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_LAPIS_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.DIAMOND_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.DIAMOND_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_DIAMOND_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_DIAMOND_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.EMERALD_ORE && MDConfigAccess.ruCompat()) {
+        if (block == Blocks.EMERALD_ORE) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_EMERALD_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_EMERALD_ORE.defaultBlockState())
             );
         }
-        if (block == MDBlocks.MALACHITE_ORE.block().get() && MDConfigAccess.ruCompat()) {
+        if (block == MDBlocks.MALACHITE_ORE.block().get()) {
             return List.of(
                     OreConfiguration.target(CHALK_ORE_GENERATE, MDCompatRUBlocks.CHALK_MALACHITE_ORE.defaultBlockState()),
                     OreConfiguration.target(ARGILLITE_ORE_GENERATE, MDCompatRUBlocks.ARGILLITE_MALACHITE_ORE.defaultBlockState())
@@ -239,53 +240,54 @@ public class MasonsDreamOreGenUtils { // Basically a class of helper methods use
 
     private static List<OreConfiguration.TargetBlockState> getNSTargetsByBlock(Block block) {
         // Extra list for when Travertine (and Chert) from Natures Spirit also should generate Ore inside them
+        // Currently always returns null
 
         if (!MDConfigAccess.naturesSpiritCompat()) return null;
 
         final RuleTest TRAVERTINE_ORE_GENERATE = new TagMatchTest(MDBlockTags.TRAVERTINE_ORE_REPLACEABLE);
         final RuleTest CHERT_ORE_GENERATE = new TagMatchTest(MDBlockTags.CHERT_ORE_REPLACEABLE);
 
-        if (block == Blocks.COAL_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.COAL_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_COAL_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.IRON_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.IRON_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_IRON_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.GOLD_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.GOLD_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_GOLD_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.COPPER_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.COPPER_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_COPPER_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.REDSTONE_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.REDSTONE_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_REDSTONE_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.LAPIS_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.LAPIS_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_LAPIS_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.DIAMOND_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.DIAMOND_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_DIAMOND_ORE.defaultBlockState())
             );
         }
-        if (block == Blocks.EMERALD_ORE && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == Blocks.EMERALD_ORE) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_EMERALD_ORE.defaultBlockState())
             );
         }
-        if (block == MDBlocks.MALACHITE_ORE.block().get() && MDConfigAccess.naturesSpiritCompat()) {
+        if (block == MDBlocks.MALACHITE_ORE.block().get()) {
             return List.of(
                     OreConfiguration.target(TRAVERTINE_ORE_GENERATE, MDCompatNSBlocks.TRAVERTINE_MALACHITE_ORE.defaultBlockState()),
                     OreConfiguration.target(CHERT_ORE_GENERATE, MDCompatNSBlocks.CHERT_MALACHITE_ORE.defaultBlockState())
@@ -312,25 +314,25 @@ public class MasonsDreamOreGenUtils { // Basically a class of helper methods use
         if (ore.is(MDBlockTags.ORES_IN_GROUND_CALCITE)) return Blocks.CALCITE.defaultBlockState();
         if (ore.is(MDBlockTags.ORES_IN_GROUND_BASALT)) return Blocks.SMOOTH_BASALT.defaultBlockState();
         if (ore.is(MDBlockTags.ORES_IN_GROUND_ANDESITE) || ore.is(MDBlockTags.ORES_IN_GROUND_DIORITE) || ore.is(MDBlockTags.ORES_IN_GROUND_GRANITE)) {
-            if (ore.is(BlockTags.COAL_ORES)) return Blocks.COAL_ORE.defaultBlockState();
-            if (ore.is(BlockTags.IRON_ORES)) return Blocks.IRON_ORE.defaultBlockState();
-            if (ore.is(BlockTags.COPPER_ORES)) return Blocks.COPPER_ORE.defaultBlockState();
-            if (ore.is(BlockTags.GOLD_ORES)) return Blocks.GOLD_ORE.defaultBlockState();
-            if (ore.is(BlockTags.REDSTONE_ORES)) return Blocks.REDSTONE_ORE.defaultBlockState();
-            if (ore.is(BlockTags.EMERALD_ORES)) return Blocks.EMERALD_ORE.defaultBlockState();
-            if (ore.is(BlockTags.LAPIS_ORES)) return Blocks.LAPIS_ORE.defaultBlockState();
-            if (ore.is(BlockTags.DIAMOND_ORES)) return Blocks.DIAMOND_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.COAL_ORES.block())) return Blocks.COAL_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.IRON_ORES.block())) return Blocks.IRON_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.COPPER_ORES.block())) return Blocks.COPPER_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.GOLD_ORES.block())) return Blocks.GOLD_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.REDSTONE_ORES.block())) return Blocks.REDSTONE_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.EMERALD_ORES.block())) return Blocks.EMERALD_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.LAPIS_ORES.block())) return Blocks.LAPIS_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.DIAMOND_ORES.block())) return Blocks.DIAMOND_ORE.defaultBlockState();
             if (ore.is(MDBlockTags.MALACHITE_ORES)) return MDBlocks.MALACHITE_ORE.defaultBlockState();
         }
         if (ore.is(MDBlockTags.ORES_IN_GROUND_TUFF)) {
-            if (ore.is(BlockTags.COAL_ORES)) return Blocks.DEEPSLATE_COAL_ORE.defaultBlockState();
-            if (ore.is(BlockTags.IRON_ORES)) return Blocks.DEEPSLATE_IRON_ORE.defaultBlockState();
-            if (ore.is(BlockTags.COPPER_ORES)) return Blocks.DEEPSLATE_COPPER_ORE.defaultBlockState();
-            if (ore.is(BlockTags.GOLD_ORES)) return Blocks.DEEPSLATE_GOLD_ORE.defaultBlockState();
-            if (ore.is(BlockTags.REDSTONE_ORES)) return Blocks.DEEPSLATE_REDSTONE_ORE.defaultBlockState();
-            if (ore.is(BlockTags.EMERALD_ORES)) return Blocks.DEEPSLATE_EMERALD_ORE.defaultBlockState();
-            if (ore.is(BlockTags.LAPIS_ORES)) return Blocks.DEEPSLATE_LAPIS_ORE.defaultBlockState();
-            if (ore.is(BlockTags.DIAMOND_ORES)) return Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.COAL_ORES.block())) return Blocks.DEEPSLATE_COAL_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.IRON_ORES.block())) return Blocks.DEEPSLATE_IRON_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.COPPER_ORES.block())) return Blocks.DEEPSLATE_COPPER_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.GOLD_ORES.block())) return Blocks.DEEPSLATE_GOLD_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.REDSTONE_ORES.block())) return Blocks.DEEPSLATE_REDSTONE_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.EMERALD_ORES.block())) return Blocks.DEEPSLATE_EMERALD_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.LAPIS_ORES.block())) return Blocks.DEEPSLATE_LAPIS_ORE.defaultBlockState();
+            if (ore.is(BlockItemTags.DIAMOND_ORES.block())) return Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState();
             if (ore.is(MDBlockTags.MALACHITE_ORES)) return MDBlocks.DEEPSLATE_MALACHITE_ORE.defaultBlockState();
         }
         if (MDConfigAccess.ruCompat()) {

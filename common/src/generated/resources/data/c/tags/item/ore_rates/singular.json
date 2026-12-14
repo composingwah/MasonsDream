@@ -139,66 +139,6 @@
     {
       "id": "masons_dream:basalt_diamond_ore",
       "required": false
-    },
-    {
-      "id": "masons_dream:chalk_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_iron_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_iron_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_gold_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_gold_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_diamond_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_diamond_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_iron_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_gold_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_diamond_ore",
-      "required": false
     }
   ]
 }

@@ -23,10 +23,6 @@
     {
       "id": "#c:is_beach",
       "required": false
-    },
-    {
-      "id": "regions_unexplored:prismachasm",
-      "required": false
     }
   ]
 }

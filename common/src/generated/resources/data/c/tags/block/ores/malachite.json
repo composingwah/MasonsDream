@@ -35,22 +35,6 @@
     {
       "id": "masons_dream:basalt_malachite_ore",
       "required": false
-    },
-    {
-      "id": "masons_dream:chalk_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chert_malachite_ore",
-      "required": false
     }
   ]
 }
