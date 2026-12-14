@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:mossy_cobbled_chalk_from_mossy_polished_chalk_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:mossy_cobbled_chalk"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:mossy_polished_chalk"
-      ]
-    }
-  ]
+  }
 }

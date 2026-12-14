@@ -14,14 +14,5 @@
   ],
   "result": {
     "id": "masons_dream:red_lamp_stairs"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:red_lamp_stairs"
-      ]
-    }
-  ]
+  }
 }

@@ -70,9 +70,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
         String fixed = "";
 
         if (replaced.contains("item")) {
-            reformatted = replaced.replace("item.masons_dream.", "");
+            reformatted = replaced.replace("item.masons dream.", "");
         } else if (replaced.contains("block")) {
-            reformatted = replaced.replace("block.masons_dream.", "");
+            reformatted = replaced.replace("block.masons dream.", "");
         } else {
             reformatted = replaced;
         }

@@ -24,14 +24,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/mossy_dripstone_tile_wall",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:mossy_dripstone_tile_wall"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/mossy_dripstone_tile_wall"
 }

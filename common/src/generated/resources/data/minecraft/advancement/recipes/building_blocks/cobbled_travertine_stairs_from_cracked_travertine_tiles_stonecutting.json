@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:cobbled_travertine_stairs_from_cracked_travertine_tiles_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "natures_spirit:cobbled_travertine_stairs"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "natures_spirit:cracked_travertine_tiles"
-      ]
-    }
-  ]
+  }
 }

@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:mossy_chalk_tiles_from_mossy_chalk_bricks_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:mossy_chalk_tiles"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:mossy_chalk_bricks"
-      ]
-    }
-  ]
+  }
 }

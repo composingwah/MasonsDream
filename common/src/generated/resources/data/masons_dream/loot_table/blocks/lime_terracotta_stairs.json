@@ -24,14 +24,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/lime_terracotta_stairs",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:lime_terracotta_stairs"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/lime_terracotta_stairs"
 }

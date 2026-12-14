@@ -17,21 +17,5 @@
   "ingredient": "masons_dream:diorite_diamond_ore",
   "result": {
     "id": "minecraft:diamond"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "minecraft:diamond"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:diorite_diamond_ore"
-      ]
-    }
-  ]
+  }
 }

@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:pink_sandstone_tile_wall_from_pink_sandstone_tiles_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:pink_sandstone_tile_wall"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:pink_sandstone_tiles"
-      ]
-    }
-  ]
+  }
 }

@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:sulfur_tile_stairs_from_sulfur_bricks_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:sulfur_tile_stairs"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "minecraft:sulfur_bricks"
-      ]
-    }
-  ]
+  }
 }

@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:cinnabar_tile_slab_from_polished_cinnabar_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:cinnabar_tile_slab"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "minecraft:polished_cinnabar"
-      ]
-    }
-  ]
+  }
 }

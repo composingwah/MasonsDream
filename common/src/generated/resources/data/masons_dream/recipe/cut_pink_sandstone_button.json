@@ -12,14 +12,5 @@
   ],
   "result": {
     "id": "masons_dream:cut_pink_sandstone_button"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:cut_pink_sandstone_button"
-      ]
-    }
-  ]
+  }
 }

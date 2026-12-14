@@ -38,14 +38,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/mossy_cobbled_granite_slab",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:mossy_cobbled_granite_slab"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/mossy_cobbled_granite_slab"
 }

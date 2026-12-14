@@ -38,14 +38,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/raw_gold_slab",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:raw_gold_slab"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/raw_gold_slab"
 }

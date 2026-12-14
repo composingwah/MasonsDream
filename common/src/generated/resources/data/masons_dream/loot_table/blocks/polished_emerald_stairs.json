@@ -24,14 +24,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/polished_emerald_stairs",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:block",
-      "values": [
-        "masons_dream:polished_emerald_stairs"
-      ]
-    }
-  ]
+  "random_sequence": "masons_dream:blocks/polished_emerald_stairs"
 }

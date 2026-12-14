@@ -38,21 +38,5 @@
     "recipes": [
       "minecraft:smooth_pink_sandstone_wall_from_smooth_pink_sandstone_stonecutting"
     ]
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "masons_dream:smooth_pink_sandstone_wall"
-      ]
-    },
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "natures_spirit:smooth_pink_sandstone"
-      ]
-    }
-  ]
+  }
 }
