@@ -35,50 +35,6 @@
     {
       "id": "masons_dream:polished_redstone_brick_wall",
       "required": false
-    },
-    {
-      "id": "masons_dream:tuff_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:granite_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:diorite_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:andesite_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:dripstone_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:calcite_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:basalt_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:redstone_lamp_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_redstone_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_redstone_ore",
-      "required": false
     }
   ]
 }

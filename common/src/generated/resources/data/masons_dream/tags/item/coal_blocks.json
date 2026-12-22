@@ -35,46 +35,6 @@
     {
       "id": "masons_dream:polished_coal_brick_wall",
       "required": false
-    },
-    {
-      "id": "masons_dream:tuff_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:granite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:diorite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:andesite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:dripstone_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:calcite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:basalt_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:chalk_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:argillite_coal_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:travertine_coal_ore",
-      "required": false
     }
   ]
 }

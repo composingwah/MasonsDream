@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "buttons_and_pressure_plates_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:polished_chert_pressure_plate"
     }
@@ -36,6 +40,10 @@
     ]
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "buttons_and_pressure_plates_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

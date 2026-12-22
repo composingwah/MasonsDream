@@ -25,6 +25,7 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.NeoForgeConditions;
 import net.rebel459.drops_backport.registry.DBBlocks;
 import net.regions_unexplored.registry.RUBlocks;
@@ -43,8 +44,10 @@ import masons_dream.registry.compat.NaturesSpirit.MDCompatNSBlocks;
 import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUBlockFamilies;
 import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUBlocks;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @SuppressWarnings({"RedundantCast", "SameParameterValue", "NullableProblems"})
@@ -59,15 +62,40 @@ public class MDRecipeProvider extends RecipeProvider {
     }
 
     protected RecipeOutput outputIfRegistered(ItemLike result) {
-        return this.output.withConditions(
+        return this.outputIfNotHidden(result).withConditions(
                 NeoForgeConditions.itemRegistered(BuiltInRegistries.ITEM.getKey(result.asItem()))
         );
     }
     protected RecipeOutput outputIfRegistered(ItemLike result, ItemLike resource) {
-        return this.output.withConditions(
+        return this.outputIfBothNotHidden(result, resource).withConditions(
                 NeoForgeConditions.itemRegistered(BuiltInRegistries.ITEM.getKey(result.asItem())),
                 NeoForgeConditions.itemRegistered(BuiltInRegistries.ITEM.getKey(resource.asItem()))
         );
+    }
+    protected RecipeOutput outputIfNotHidden(ItemLike result) {
+        return this.outputIfBothNotHidden(result, Items.AIR);
+    }
+    protected RecipeOutput outputIfBothNotHidden(ItemLike result, ItemLike resource) {
+        Set<ICondition> conditions = new HashSet<>();
+        if (MDItemTagProvider.isColoredBlock(result) || MDItemTagProvider.isColoredBlock(resource)) {
+            conditions.add(new ModuleEnabledCondition("colored_blocks_enabled"));
+        }
+        if (MDItemTagProvider.isGemOrResourcesBlock(result) || MDItemTagProvider.isGemOrResourcesBlock(resource)) {
+            conditions.add(new ModuleEnabledCondition("gem_and_resource_blocks_enabled"));
+        }
+        if (MDItemTagProvider.isSnowOrIceBlock(result) || MDItemTagProvider.isSnowOrIceBlock(resource)) {
+            conditions.add(new ModuleEnabledCondition("snow_and_ice_blocks_enabled"));
+        }
+        if (MDItemTagProvider.isMossyBlock(result) || MDItemTagProvider.isMossyBlock(resource)) {
+            conditions.add(new ModuleEnabledCondition("mossy_blocks_enabled"));
+        }
+        if (MDItemTagProvider.isFenceOrFenceGate(result) || MDItemTagProvider.isFenceOrFenceGate(resource)) {
+            conditions.add(new ModuleEnabledCondition("fences_enabled"));
+        }
+        if (MDItemTagProvider.isButtonOrPressurePlate(result) || MDItemTagProvider.isButtonOrPressurePlate(resource)) {
+            conditions.add(new ModuleEnabledCondition("buttons_and_pressure_plates_enabled"));
+        }
+        return this.output.withConditions(conditions.toArray(ICondition[]::new));
     }
 
     protected static String getItemName(ItemLike itemLike) {
@@ -845,11 +873,15 @@ public class MDRecipeProvider extends RecipeProvider {
         this.shapeless(RecipeCategory.MISC, product, fullCount)
                 .requires(fullBlocks)
                 .unlockedBy(getHasName(base), this.has(fullBlocks))
-                .save(this.outputIfRegistered(product, base), getItemResource(product, "_from_decrafting_blocks"));
+                .save(this.outputIfRegistered(product, base).withConditions(
+                        new ModuleEnabledCondition("resource_block_recycling")
+                ), getItemResource(product, "_from_decrafting_blocks"));
         this.shapeless(RecipeCategory.MISC, product, slabCount)
                 .requires(slabs)
                 .unlockedBy(getHasName(base), this.has(slabs))
-                .save(this.outputIfRegistered(product, base), getItemResource(product, "_from_decrafting_slabs"));
+                .save(this.outputIfRegistered(product, base).withConditions(
+                        new ModuleEnabledCondition("resource_block_recycling")
+                ), getItemResource(product, "_from_decrafting_slabs"));
     }
 
     protected void stonecutterResultFromBase(RecipeCategory category, ItemLike result, ItemLike material, int count) {

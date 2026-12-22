@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "snow_and_ice_blocks_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:cut_packed_snow_wall"
     }
@@ -36,6 +40,10 @@
     ]
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "snow_and_ice_blocks_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

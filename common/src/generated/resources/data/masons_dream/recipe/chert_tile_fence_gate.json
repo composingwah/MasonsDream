@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "fences_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:chert_tile_fence_gate"
     },
@@ -25,6 +29,10 @@
     "id": "masons_dream:chert_tile_fence_gate"
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "fences_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

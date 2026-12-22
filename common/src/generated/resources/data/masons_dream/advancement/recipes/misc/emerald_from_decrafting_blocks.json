@@ -1,12 +1,20 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "gem_and_resource_blocks_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "minecraft:emerald"
     },
     {
       "type": "neoforge:registered",
       "value": "masons_dream:polished_emerald"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "resource_block_recycling"
     }
   ],
   "parent": "minecraft:recipes/root",
@@ -41,6 +49,10 @@
   },
   "fabric:load_conditions": [
     {
+      "condition": "masons_dream:module_enabled",
+      "module": "gem_and_resource_blocks_enabled"
+    },
+    {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",
       "values": [
@@ -53,6 +65,10 @@
       "values": [
         "masons_dream:polished_emerald"
       ]
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "resource_block_recycling"
     }
   ]
 }

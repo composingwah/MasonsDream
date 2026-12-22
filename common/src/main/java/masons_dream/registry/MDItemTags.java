@@ -33,6 +33,7 @@ public class MDItemTags {
     public static final TagKey<Item> RED_SANDSTONE_WALLS = createCommon("sandstone/red_walls");
 
     public static final TagKey<Item> MOSSY = create("mossy");
+    public static final TagKey<Item> MOSSY_BASE_STONE = create("mossy_base_stone");
 
     public static final TagKey<Item> SOUL_SANDSTONE_BLOCKS = createCommon("sandstone/soul_blocks");
     public static final TagKey<Item> SOUL_SANDSTONE_STAIRS = createCommon("sandstone/soul_stairs");
@@ -95,6 +96,13 @@ public class MDItemTags {
 
     public static final TagKey<Item> BIOME_STAFF_ITEM = create("biome_staff_item");
     public static final TagKey<Item> BIOME_CATALYST_ITEM = create("biome_catalyst_item");
+
+    public static final TagKey<Item> COLORED_BLOCK_ADDITIONS = create("colored_block_additions");
+    public static final TagKey<Item> GEM_AND_RESOURCE_BLOCK_ADDITIONS = create("gem_and_resource_block_additions");
+    public static final TagKey<Item> SNOW_AND_ICE_BLOCK_ADDITIONS = create("snow_and_ice_block_additions");
+    public static final TagKey<Item> MOSSY_BLOCK_ADDITIONS = create("mossy_block_additions");
+    public static final TagKey<Item> FENCE_AND_FENCE_GATE_ADDITIONS = create("fence_and_fence_gate_additions");
+    public static final TagKey<Item> BUTTON_AND_PRESSURE_PLATE_ADDITIONS = create("button_and_pressure_plate_additions");
 
     public static TagKey<Item> create(String name) {
         TagKey<Item> key = TagKey.create(Registries.ITEM, Constants.id(name));

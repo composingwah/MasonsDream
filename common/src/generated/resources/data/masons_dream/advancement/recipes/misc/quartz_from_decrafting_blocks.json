@@ -7,6 +7,10 @@
     {
       "type": "neoforge:registered",
       "value": "masons_dream:quartz_wall"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "resource_block_recycling"
     }
   ],
   "parent": "minecraft:recipes/root",
@@ -53,6 +57,10 @@
       "values": [
         "masons_dream:quartz_wall"
       ]
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "resource_block_recycling"
     }
   ]
 }

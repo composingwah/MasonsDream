@@ -1,12 +1,17 @@
 package masons_dream.datagen;
 
 import biomesoplenty.api.block.BOPBlocks;
+import com.google.common.collect.Sets;
+import masons_dream.registry.MDBlocks;
+import masons_dream.registry.compat.NaturesSpirit.MDCompatNSBlocks;
+import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUBlocks;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -17,6 +22,7 @@ import masons_dream.registry.MDItemTags;
 import masons_dream.registry.MDItems;
 import masons_dream.services.NeoForgeRegistryHelper;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class MDItemTagProvider extends ItemTagsProvider {
@@ -29,6 +35,32 @@ public class MDItemTagProvider extends ItemTagsProvider {
                 .stream()
                 .map(entry ->(Item) entry.value())
                 .toList();
+    }
+
+    private static final Set<Item> coloredBlocksHidden = Sets.newHashSet();
+    private static final Set<Item> gemAndResourceBlocksHidden = Sets.newHashSet();
+    private static final Set<Item> snowAndIceBlocksHidden = Sets.newHashSet();
+    private static final Set<Item> mossyBlocksHidden = Sets.newHashSet();
+    private static final Set<Item> fencesAndFenceGates = Sets.newHashSet();
+    private static final Set<Item> buttonsAndPressurePlates = Sets.newHashSet();
+
+    public static boolean isColoredBlock(ItemLike itemLike) {
+        return coloredBlocksHidden.contains(itemLike.asItem());
+    }
+    public static boolean isGemOrResourcesBlock(ItemLike itemLike) {
+        return gemAndResourceBlocksHidden.contains(itemLike.asItem());
+    }
+    public static boolean isSnowOrIceBlock(ItemLike itemLike) {
+        return snowAndIceBlocksHidden.contains(itemLike.asItem());
+    }
+    public static boolean isMossyBlock(ItemLike itemLike) {
+        return mossyBlocksHidden.contains(itemLike.asItem());
+    }
+    public static boolean isFenceOrFenceGate(ItemLike itemLike) {
+        return fencesAndFenceGates.contains(itemLike.asItem());
+    }
+    public static boolean isButtonOrPressurePlate(ItemLike itemLike) {
+        return buttonsAndPressurePlates.contains(itemLike.asItem());
     }
 
     protected Boolean isStone(String itemName) { // Checks if the item is from a stonelike material
@@ -121,6 +153,8 @@ public class MDItemTagProvider extends ItemTagsProvider {
                                 && !itemName.contains("budding")
                                 && !itemName.contains("cluster")
                                 && !itemName.contains("_bud")
+                                && !itemName.contains("_ore")
+                                && !itemName.contains("lamp")
                                 && !itemName.contains("button")
                                 && !itemName.contains("pressure_plate")
                                 && !itemName.contains("fence")) {
@@ -149,6 +183,50 @@ public class MDItemTagProvider extends ItemTagsProvider {
                             }
 
                         }
+
+                        if (itemName.contains("amethyst")) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("malachite") && !(item.equals(MDItems.MALACHITE)
+                                || item.equals(MDBlocks.MALACHITE_BLOCK.item().get())
+                                || itemName.contains("ore"))) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("coal") && !itemName.contains("_ore")) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("redstone") && !itemName.contains("_ore") && !itemName.contains("lamp")) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("lapis") && !itemName.contains("_ore")) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("rose_quartz")) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("citrone") && !(item.equals(MDItems.CITRINE_SHARD)
+                                || item.equals(MDBlocks.CITRINE_BLOCK.item().get())
+                                || item.equals(MDBlocks.BUDDING_CITRINE.item().get())
+                                || item.equals(MDBlocks.CITRINE_CLUSTER.item().get())
+                                || itemName.contains("citrine_bud"))) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("emerald") && !(itemName.contains("ore")
+                                || itemName.contains("emerald_bud")
+                        || item.equals(MDBlocks.EMERALD_CLUSTER.item().get())
+                        || item.equals(MDBlocks.BUDDING_EMERALD.item().get())
+                        || item.equals(MDBlocks.RAW_EMERALD.item().get()))) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("prismarine_crystal") && !(itemName.contains("prismarine_crystal_bud")
+                        || item.equals(MDBlocks.PRISMARINE_CRYSTAL_CLUSTER.item().get())
+                        || item.equals(MDBlocks.PRISMARINE_CRYSTAL_BLOCK.item().get())
+                        || item.equals(MDBlocks.BUDDING_PRISMARINE_CRYSTAL.item().get()))) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
+                        if (itemName.contains("raw_copper") || itemName.contains("raw_iron") || itemName.contains("raw_gold")) {
+                            gemAndResourceBlocksHidden.add(item);
+                        }
                     }
 
                     if (itemName.contains("wool")
@@ -159,38 +237,77 @@ public class MDItemTagProvider extends ItemTagsProvider {
                             || itemName.contains("lamp")) {
                         if (itemName.contains("wool"))
                             tag(ItemTags.DAMPENS_VIBRATIONS).addOptional(item);
-                        if (itemName.contains("white"))
+                        if (itemName.contains("white")) {
                             tag(Tags.Items.DYED_WHITE).addOptional(item);
-                        else if (itemName.contains("light_gray"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("light_gray")) {
                             tag(Tags.Items.DYED_LIGHT_GRAY).addOptional(item);
-                        else if (itemName.contains("gray"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("gray")) {
                             tag(Tags.Items.DYED_GRAY).addOptional(item);
-                        else if (itemName.contains("black"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("black")) {
                             tag(Tags.Items.DYED_BLACK).addOptional(item);
-                        else if (itemName.contains("brown"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("brown")) {
                             tag(Tags.Items.DYED_BROWN).addOptional(item);
-                        else if (itemName.contains("red"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("red")) {
                             tag(Tags.Items.DYED_RED).addOptional(item);
-                        else if (itemName.contains("orange"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("orange")) {
                             tag(Tags.Items.DYED_ORANGE).addOptional(item);
-                        else if (itemName.contains("yellow"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("yellow")) {
                             tag(Tags.Items.DYED_YELLOW).addOptional(item);
-                        else if (itemName.contains("lime"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("lime")) {
                             tag(Tags.Items.DYED_LIME).addOptional(item);
-                        else if (itemName.contains("green"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("green")) {
                             tag(Tags.Items.DYED_GREEN).addOptional(item);
-                        else if (itemName.contains("cyan"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("cyan")) {
                             tag(Tags.Items.DYED_CYAN).addOptional(item);
-                        else if (itemName.contains("light_blue"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("light_blue")) {
                             tag(Tags.Items.DYED_LIGHT_BLUE).addOptional(item);
-                        else if (itemName.contains("blue"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("blue")) {
                             tag(Tags.Items.DYED_BLUE).addOptional(item);
-                        else if (itemName.contains("purple"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("purple")) {
                             tag(Tags.Items.DYED_PURPLE).addOptional(item);
-                        else if (itemName.contains("magenta"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("magenta")) {
                             tag(Tags.Items.DYED_MAGENTA).addOptional(item);
-                        else if (itemName.contains("pink"))
+                            coloredBlocksHidden.add(item);
+                        }
+                        else if (itemName.contains("pink")) {
                             tag(Tags.Items.DYED_PINK).addOptional(item);
+                            coloredBlocksHidden.add(item);
+                        }
+                    }
+
+                    if (itemName.contains("moss")) {
+                        mossyBlocksHidden.add(item);
+                    }
+                    if (itemName.contains("snow") || itemName.contains("ice")) {
+                        snowAndIceBlocksHidden.add(item);
                     }
 
                     if (itemName.contains("slab")) {
@@ -240,15 +357,22 @@ public class MDItemTagProvider extends ItemTagsProvider {
                             else tag(MDItemTags.UNCOLORED_SANDSTONE_WALLS).addOptional(item);
                         }
                     } else if (itemName.contains("trapdoor")) {
+                        fencesAndFenceGates.add(item);
                         tag(ItemTags.TRAPDOORS).addOptional(item);
                     } else if (itemName.contains("door")) {
+                        fencesAndFenceGates.add(item);
                         tag(ItemTags.DOORS).addOptional(item);
                     } else if (itemName.contains("fence_gate")) {
+                        fencesAndFenceGates.add(item);
                         tag(ItemTags.FENCE_GATES).addOptional(item);
                     } else if (itemName.contains("fence")) {
+                        fencesAndFenceGates.add(item);
                         tag(ItemTags.FENCES).addOptional(item);
                     } else if (itemName.contains("button")) {
+                        buttonsAndPressurePlates.add(item);
                         tag(ItemTags.BUTTONS).addOptional(item);
+                    } else if (itemName.contains("pressure_plate")) {
+                        buttonsAndPressurePlates.add(item);
                     } else if (itemName.contains("ore")) {
                         tag(Tags.Items.ORES).addOptional(item);
                         if (itemName.contains("coal")) {
@@ -413,5 +537,26 @@ public class MDItemTagProvider extends ItemTagsProvider {
         tag(MDItemTags.BIOME_CATALYST_ITEM)
                 .addOptional(MDItems.POWDERED_BIOME_CATALYST.get())
                 .addOptional(MDItems.BIOME_CATALYST.get());
+        tag(MDItemTags.MOSSY_BASE_STONE)
+                .addOptional(MDBlocks.MOSSY_STONE.item().get())
+                .addOptional(MDBlocks.MOSSY_DEEPSLATE.item().get())
+                .addOptional(MDBlocks.MOSSY_TUFF.item().get())
+                .addOptional(MDBlocks.MOSSY_GRANITE.item().get())
+                .addOptional(MDBlocks.MOSSY_DIORITE.item().get())
+                .addOptional(MDBlocks.MOSSY_ANDESITE.item().get())
+                .addOptional(MDBlocks.MOSSY_DRIPSTONE_BLOCK.item().get())
+                .addOptional(MDBlocks.MOSSY_CALCITE.item().get())
+                .addOptional(MDCompatNSBlocks.MOSSY_TRAVERTINE.item().get())
+                .addOptional(MDCompatNSBlocks.MOSSY_CHERT.item().get())
+                .addOptional(MDCompatRUBlocks.MOSSY_ARGILLITE.item().get())
+                .addOptional(MDCompatRUBlocks.MOSSY_CHALK.item().get());
+
+
+        for (Item item : coloredBlocksHidden) tag(MDItemTags.COLORED_BLOCK_ADDITIONS).addOptional(item);
+        for (Item item : gemAndResourceBlocksHidden) tag(MDItemTags.GEM_AND_RESOURCE_BLOCK_ADDITIONS).addOptional(item);
+        for (Item item : snowAndIceBlocksHidden) tag(MDItemTags.SNOW_AND_ICE_BLOCK_ADDITIONS).addOptional(item);
+        for (Item item : mossyBlocksHidden) tag(MDItemTags.MOSSY_BLOCK_ADDITIONS).addOptional(item);
+        for (Item item : fencesAndFenceGates) tag(MDItemTags.FENCE_AND_FENCE_GATE_ADDITIONS).addOptional(item);
+        for (Item item : buttonsAndPressurePlates) tag(MDItemTags.BUTTON_AND_PRESSURE_PLATE_ADDITIONS).addOptional(item);
     }
 }

@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "colored_blocks_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:cyan_wool_slab"
     }
@@ -16,6 +20,10 @@
     "id": "masons_dream:cyan_wool_slab"
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "colored_blocks_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:soul_sandstone_from_sand"
+        "recipe": "masons_dream:soul_sandstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -32,7 +32,7 @@
   ],
   "rewards": {
     "recipes": [
-      "masons_dream:soul_sandstone_from_sand"
+      "masons_dream:soul_sandstone"
     ]
   },
   "fabric:load_conditions": [
