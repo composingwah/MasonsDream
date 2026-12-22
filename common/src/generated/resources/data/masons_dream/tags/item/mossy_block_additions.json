@@ -1,0 +1,676 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:mossy_cobbled_granite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_granite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_tuff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_granite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_granite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_tuff_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_diorite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_andesite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_granite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_smooth_stone",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_calcite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_tuff_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_diorite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_diorite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_calcite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_dripstone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_dripstone",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_dripstone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_calcite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_diorite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_calcite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_diorite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_deepslate_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_dripstone",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_tuff_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_deepslate_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_deepslate_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_andesite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_andesite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_dripstone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_smooth_stone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_dripstone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_smooth_stone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_deepslate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_tile_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_deepslate_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_granite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_dripstone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_andesite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_calcite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_smooth_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_granite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_calcite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_tuff_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_diorite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_andesite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_tuff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_tuff_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_stone",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_deepslate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_calcite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_calcite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_andesite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_tuff_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_dripstone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_cobbled_andesite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite_tiles",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_tile_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate_tile_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_diorite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_polished_andesite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite_tile_fence",
+      "required": false
+    }
+  ]
+}

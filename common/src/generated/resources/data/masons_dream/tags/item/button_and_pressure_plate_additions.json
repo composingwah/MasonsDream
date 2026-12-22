@@ -1,0 +1,308 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:cut_white_sandstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_obsidian_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_tuff_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_basalt_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_dripstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:smooth_end_stone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:hardened_resin_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_granite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_orange_sandstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_andesite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:fired_mud_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_black_sandstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:hardened_resin_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_sulfur_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_orange_sandstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_netherrack_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:bone_mosaic_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:quartz_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_sandstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_sulfur_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_deepslate_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_sphalerite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_orpiment_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_diorite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:fired_mud_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_red_sandstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_obsidian_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_orpiment_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_calcite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_white_sandstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_black_sandstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:smooth_stone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:smooth_end_stone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_citrine_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_tuff_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:smooth_stone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_basalt_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_netherrack_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_soul_sandstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_andesite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_citrine_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_calcite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:quartz_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_deepslate_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_cinnabar_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_soul_sandstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_sphalerite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_diorite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_granite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_dripstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_cinnabar_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_sandstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_red_sandstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_glowstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_glowstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:bone_mosaic_pressure_plate",
+      "required": false
+    }
+  ]
+}

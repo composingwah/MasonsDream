@@ -1,10 +1,6 @@
 {
   "values": [
     {
-      "id": "masons_dream:cut_sandstone_pressure_plate",
-      "required": false
-    },
-    {
       "id": "masons_dream:sandstone_bricks",
       "required": false
     },
@@ -18,10 +14,6 @@
     },
     {
       "id": "masons_dream:cracked_sandstone_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_red_sandstone_pressure_plate",
       "required": false
     },
     {
@@ -57,10 +49,6 @@
       "required": false
     },
     {
-      "id": "masons_dream:cut_soul_sandstone_pressure_plate",
-      "required": false
-    },
-    {
       "id": "masons_dream:soul_sandstone_bricks",
       "required": false
     },
@@ -74,10 +62,6 @@
     },
     {
       "id": "masons_dream:cracked_soul_sandstone_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_white_sandstone_pressure_plate",
       "required": false
     },
     {
@@ -97,10 +81,6 @@
       "required": false
     },
     {
-      "id": "masons_dream:cut_orange_sandstone_pressure_plate",
-      "required": false
-    },
-    {
       "id": "masons_dream:orange_sandstone_bricks",
       "required": false
     },
@@ -114,10 +94,6 @@
     },
     {
       "id": "masons_dream:cracked_orange_sandstone_tiles",
-      "required": false
-    },
-    {
-      "id": "masons_dream:cut_black_sandstone_pressure_plate",
       "required": false
     },
     {

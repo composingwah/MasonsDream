@@ -1,6 +1,14 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "buttons_and_pressure_plates_enabled"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "gem_and_resource_blocks_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:redstone_button"
     }
@@ -14,6 +22,14 @@
     "id": "masons_dream:redstone_button"
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "buttons_and_pressure_plates_enabled"
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "gem_and_resource_blocks_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

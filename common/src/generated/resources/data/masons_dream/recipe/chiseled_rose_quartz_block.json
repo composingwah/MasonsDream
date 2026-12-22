@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "gem_and_resource_blocks_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:chiseled_rose_quartz_block"
     }
@@ -18,6 +22,10 @@
     "id": "masons_dream:chiseled_rose_quartz_block"
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "gem_and_resource_blocks_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

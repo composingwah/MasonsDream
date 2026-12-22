@@ -35,8 +35,55 @@ public final class MDCreativeTabContents {
 
     @SuppressWarnings("RedundantIfStatement")
     public static boolean itemDisabled(ItemStack itemStack) {
-        if (MDConfigAccess.biomeStaffDisabled() && itemStack.is(MDItemTags.BIOME_STAFF_ITEM)) return true;
-        else if (!MDConfigAccess.biomeStaffRequiresCatalyst() && itemStack.is(MDItemTags.BIOME_CATALYST_ITEM)) return true;
+        if (MDConfigAccess.biomeStaffDisabled() && (
+                itemStack.is(MDItemTags.BIOME_STAFF_ITEM)
+        )) return true;
+        else if (!MDConfigAccess.biomeStaffRequiresCatalyst() && (
+                itemStack.is(MDItemTags.BIOME_CATALYST_ITEM)
+        )) return true;
+        else if (!MDConfigAccess.generateNSOreVariants() && (
+                itemStack.is(MDItemTags.ORES_IN_GROUND_TRAVERTINE))
+                || (itemStack.is(MDItemTags.ORES_IN_GROUND_CHERT) && itemStack.getItem().getDescriptionId().contains("masons_dream")
+        )) return true;
+        else if (!MDConfigAccess.generateRUOreVariants() && (
+                itemStack.is(MDItemTags.ORES_IN_GROUND_ARGILLITE)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_CHALK)
+        )) return true;
+        else if (!MDConfigAccess.generateMoreOreVariants() && (
+                itemStack.is(MDItemTags.ORES_IN_GROUND_ANDESITE)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_DIORITE)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_GRANITE)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_TUFF)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_BASALT)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_DRIPSTONE)
+                        || itemStack.is(MDItemTags.ORES_IN_GROUND_CALCITE)
+        )) return true;
+        else if (MDConfigAccess.hideColoredBlocks() && (
+                itemStack.is(MDItemTags.COLORED_BLOCK_ADDITIONS)
+        )) return true;
+        else if (MDConfigAccess.hideGemAndResourceBlocks() && (
+                itemStack.is(MDItemTags.GEM_AND_RESOURCE_BLOCK_ADDITIONS)
+        )) return true;
+        else if (MDConfigAccess.hideSnowAndIceBlocks() && !MDConfigAccess.packedSnowGeneration() && (
+                itemStack.is(MDItemTags.SNOW_AND_ICE_BLOCK_ADDITIONS)
+        )) return true;
+        else if (MDConfigAccess.hideSnowAndIceBlocks() && (
+                itemStack.is(MDItemTags.SNOW_AND_ICE_BLOCK_ADDITIONS)
+                        && !itemStack.is(MDBlocks.PACKED_SNOW.item().get())
+        )) return true;
+        else if (MDConfigAccess.hideMossyBlocks() && !MDConfigAccess.mossyStoneGeneration() && (
+                itemStack.is(MDItemTags.MOSSY_BLOCK_ADDITIONS)
+        )) return true;
+        else if (MDConfigAccess.hideMossyBlocks() && (
+                itemStack.is(MDItemTags.MOSSY_BLOCK_ADDITIONS)
+                        && !itemStack.is(MDItemTags.MOSSY_BASE_STONE)
+        )) return true;
+        else if (MDConfigAccess.hideFences() && (
+                itemStack.is(MDItemTags.FENCE_AND_FENCE_GATE_ADDITIONS)
+        )) return true;
+        else if (MDConfigAccess.hideButtonsAndPressurePlates() && (
+                itemStack.is(MDItemTags.BUTTON_AND_PRESSURE_PLATE_ADDITIONS)
+        )) return true;
         return false;
     }
 

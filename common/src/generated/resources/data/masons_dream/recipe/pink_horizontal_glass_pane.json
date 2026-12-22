@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "masons_dream:module_enabled",
+      "module": "colored_blocks_enabled"
+    },
+    {
       "type": "neoforge:registered",
       "value": "masons_dream:pink_horizontal_glass_pane"
     },
@@ -22,6 +26,10 @@
     "id": "masons_dream:pink_horizontal_glass_pane"
   },
   "fabric:load_conditions": [
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "colored_blocks_enabled"
+    },
     {
       "condition": "fabric:registry_contains",
       "registry": "minecraft:item",

@@ -1,0 +1,152 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:packed_ice_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_ice_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_ice_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:snow_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_ice_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_ice_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_ice_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_snow",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_ice_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_snow_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:snow_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_snow_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_ice",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_blue_ice_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_blue_ice_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_blue_ice_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:snow_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_blue_ice",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_ice_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_snow_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_ice_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:packed_snow_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cut_packed_ice_stairs",
+      "required": false
+    }
+  ]
+}

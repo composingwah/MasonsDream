@@ -33,42 +33,6 @@
       "required": false
     },
     {
-      "id": "masons_dream:malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:deepslate_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:tuff_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:granite_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:diorite_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:andesite_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:dripstone_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:calcite_malachite_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:basalt_malachite_ore",
-      "required": false
-    },
-    {
       "id": "masons_dream:malachite",
       "required": false
     }

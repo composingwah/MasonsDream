@@ -1,10 +1,6 @@
 {
   "values": [
     {
-      "id": "masons_dream:cut_sandstone_pressure_plate",
-      "required": false
-    },
-    {
       "id": "masons_dream:sandstone_bricks",
       "required": false
     },

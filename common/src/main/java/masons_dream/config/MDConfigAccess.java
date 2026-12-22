@@ -4,6 +4,7 @@ import masons_dream.CommonClass;
 import masons_dream.Constants;
 import masons_dream.registry.MDConfigs;
 
+@SuppressWarnings("BooleanMethodIsAlwaysInverted")
 public class MDConfigAccess {
     public static boolean biomeStaffDisabled() {
         if (CommonClass.fzzyConfigLoaded()) return !MDConfigs.CONFIG.biomeStaffEnabled.get();
@@ -26,13 +27,48 @@ public class MDConfigAccess {
     }
 
     public static boolean extraCobblestoneDrops() {
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.extraCobblestoneDrops.get();
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.extraCobblestoneDrops.get();
         return true;
     }
 
     public static boolean modifyCreativeModeTabs() {
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.modifyExistingTabs.get();
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.modifyExistingTabs.get();
         return true;
+    }
+
+    public static boolean resourceBlockRecycling() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.resourceBlockRecycling.get();
+        return true;
+    }
+
+    public static boolean hideColoredBlocks() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.hideColoredBlocks.get();
+        return false;
+    }
+
+    public static boolean hideGemAndResourceBlocks() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.hideGemAndResourceBlocks.get();
+        return false;
+    }
+
+    public static boolean hideSnowAndIceBlocks() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.hideSnowAndIceBlocks.get();
+        return false;
+    }
+
+    public static boolean hideMossyBlocks() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.hideMossyBlocks.get();
+        return false;
+    }
+
+    public static boolean hideFences() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.hideFencesAndFenceGates.get();
+        return false;
+    }
+
+    public static boolean hideButtonsAndPressurePlates() {
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.hideButtonsAndPressurePlates.get();
+        return false;
     }
 
     public static boolean worldgenChangesDisabled() {
@@ -113,7 +149,7 @@ public class MDConfigAccess {
     }
 
     public static int citrineGrowth() {
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.citrineGrowth.get();
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.citrineGrowth.get();
         return 5;
     }
 
@@ -125,7 +161,7 @@ public class MDConfigAccess {
     }
 
     public static int emeraldGrowth() {
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.emeraldGrowth.get();
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.emeraldGrowth.get();
         return 5;
     }
 
@@ -136,7 +172,7 @@ public class MDConfigAccess {
     }
 
     public static int prismarineCrystalGrowth() {
-        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.prismarineCrystalGrowth.get();
+        if (CommonClass.fzzyConfigLoaded()) return MDConfigs.CONFIG.blocksSection.prismarineCrystalGrowth.get();
         return 5;
     }
 
@@ -165,6 +201,13 @@ public class MDConfigAccess {
         return switch (moduleName) {
             case "biome_staff_enabled" -> !MDConfigAccess.biomeStaffDisabled();
             case "biome_catalyst_required" -> MDConfigAccess.biomeStaffRequiresCatalyst();
+            case "colored_blocks_enabled" -> !MDConfigAccess.hideColoredBlocks();
+            case "gem_and_resource_blocks_enabled" -> !MDConfigAccess.hideGemAndResourceBlocks();
+            case "snow_and_ice_blocks_enabled"  -> !MDConfigAccess.hideSnowAndIceBlocks();
+            case "mossy_blocks_enabled" -> !MDConfigAccess.hideMossyBlocks();
+            case "fences_enabled" -> !MDConfigAccess.hideFences();
+            case "buttons_and_pressure_plates_enabled" -> !MDConfigAccess.hideButtonsAndPressurePlates();
+            case "resource_block_recycling" -> MDConfigAccess.resourceBlockRecycling();
             default -> {
                 Constants.LOG.warn("Unknown module '{}' in resource condition", moduleName);
                 yield true;

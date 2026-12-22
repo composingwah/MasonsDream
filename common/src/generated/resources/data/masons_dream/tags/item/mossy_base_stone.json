@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:mossy_stone",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_deepslate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_tuff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_granite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_diorite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_andesite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_dripstone_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:mossy_calcite",
+      "required": false
+    }
+  ]
+}

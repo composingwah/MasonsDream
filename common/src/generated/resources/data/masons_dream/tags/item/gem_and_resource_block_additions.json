@@ -1,0 +1,708 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:raw_gold_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_emerald_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_gold_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:prismarine_crystal_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_malachite_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_door",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:emerald_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_copper_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_iron_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_prismarine_crystal_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_rose_quartz_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:prismarine_crystal_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:emerald_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:prismarine_crystal_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:emerald_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_redstone_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_amethyst_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_emerald_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_iron_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_copper_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_lapis_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_trapdoor",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:emerald_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_gold_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_amethyst_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_coal_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_emerald_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:emerald_adorned_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:coal_adorned_brick_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_emerald_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_rose_quartz_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:emerald_adorned_brick_fence",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_adorned_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_emerald",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lapis_adorned_brick_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:raw_iron_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_button",
+      "required": false
+    },
+    {
+      "id": "masons_dream:chiseled_coal_block",
+      "required": false
+    },
+    {
+      "id": "masons_dream:malachite_adorned_brick_wall",
+      "required": false
+    },
+    {
+      "id": "masons_dream:redstone_slab",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_prismarine_crystal_bricks",
+      "required": false
+    },
+    {
+      "id": "masons_dream:polished_redstone_fence_gate",
+      "required": false
+    },
+    {
+      "id": "masons_dream:amethyst_stairs",
+      "required": false
+    },
+    {
+      "id": "masons_dream:rose_quartz_slab",
+      "required": false
+    }
+  ]
+}

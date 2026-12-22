@@ -83,26 +83,68 @@ public class MasonsDreamConfig extends Config {
         public ValidatedBoolean biomeStaffRequiresCatalyst = new ValidatedBoolean(true);
     }
 
-    @Name("Extra cobblestone drops")
-    @Desc("If active, stone variants will drop their cobblestone variants if mined without Silktouch, like vanilla stone")
-    public ValidatedBoolean extraCobblestoneDrops = new ValidatedBoolean(true);
+    @Name("Block and Item Settings")
+    @Desc("Settings related to the block additions")
+    public DecorativeBlocks blocksSection = new DecorativeBlocks();
 
-    @Name("Modify existing Creative Mode Tabs")
-    @Desc("If true, should add Mason's Dream blocks and items to existing creative mode tabs in addition to its own tab")
-    @RequiresAction(action = Action.RELOAD_DATA)
-    public ValidatedBoolean modifyExistingTabs = new ValidatedBoolean(true);
+    public static class DecorativeBlocks extends ConfigSection {
 
-    @Name("Citrine growth")
-    @Desc("Controls citrine growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
-    public ValidatedInt citrineGrowth = new ValidatedInt(5, 50, -1);
+        @Name("Add to existing Creative Mode Tabs")
+        @Desc("If true, should add Mason's Dream blocks and items to existing creative mode tabs in addition to its own tab")
+        public ValidatedBoolean modifyExistingTabs = new ValidatedBoolean(true);
 
-    @Name("Emerald growth")
-    @Desc("Controls emerald growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
-    public ValidatedInt emeraldGrowth = new ValidatedInt(5, 50, -1);
+        @Name("Extra cobblestone drops")
+        @Desc("If active, stone variants will drop their cobblestone variants if mined without Silktouch, like vanilla stone")
+        public ValidatedBoolean extraCobblestoneDrops = new ValidatedBoolean(true);
 
-    @Name("Prismarine crystal growth")
-    @Desc("Controls prismarine growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
-    public ValidatedInt prismarineCrystalGrowth = new ValidatedInt(5, 50, -1);
+        @Name("Resource block recycling")
+        @Desc("Allows to recycle decorative resource blocks back to their raw material, e.g. to get redstone from redstone brick slabs")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean resourceBlockRecycling = new ValidatedBoolean(true);
+
+        @Name("Hide colored blocks")
+        @Desc("Controls if added colored blocks should be hidden in the creative menu and not be craftable, won't disable registration")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean hideColoredBlocks = new ValidatedBoolean(false);
+
+        @Name("Hide gem and resource blocks")
+        @Desc("Controls if added gem and resource blocks should be hidden in the creative menu and not be craftable, won't disable registration")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean hideGemAndResourceBlocks = new ValidatedBoolean(false);
+
+        @Name("Hide snow and ice blocks")
+        @Desc("Controls if added snow and ice blocks should be hidden in the creative menu and not be craftable, won't disable registration")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean hideSnowAndIceBlocks = new ValidatedBoolean(false);
+
+        @Name("Hide mossy blocks")
+        @Desc("Controls if added mossy blocks should be hidden in the creative menu and not be craftable, won't disable registration")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean hideMossyBlocks = new ValidatedBoolean(false);
+
+        @Name("Hide fences and fence gates")
+        @Desc("Controls if added fences and fence gates should be hidden in the creative menu and not be craftable, won't disable registration")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean hideFencesAndFenceGates = new ValidatedBoolean(false);
+
+        @Name("Hide buttons and pressure plates")
+        @Desc("Controls if added buttons and pressure plates should be hidden in the creative menu and not be craftable, won't disable registration")
+        @RequiresAction(action = Action.RELOAD_DATA)
+        public ValidatedBoolean hideButtonsAndPressurePlates = new ValidatedBoolean(false);
+
+        @Name("Citrine growth")
+        @Desc("Controls citrine growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
+        public ValidatedInt citrineGrowth = new ValidatedInt(5, 50, -1);
+
+        @Name("Emerald growth")
+        @Desc("Controls emerald growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
+        public ValidatedInt emeraldGrowth = new ValidatedInt(5, 50, -1);
+
+        @Name("Prismarine crystal growth")
+        @Desc("Controls prismarine growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
+        public ValidatedInt prismarineCrystalGrowth = new ValidatedInt(5, 50, -1);
+
+    }
 
     @Name("Worldgen changes enabled")
     @Desc("If stone_walls should change the worldgen in any way, only affects newly generated Chunks. On Fabric a complete restart is necessary for changes to take effect!")
@@ -116,15 +158,15 @@ public class MasonsDreamConfig extends Config {
     public static class WorldgenSection extends ConfigSection {
 
         @Name("More ore variants")
-        @Desc("Whether other variants of vanilla ores in different stones should generate:")
+        @Desc("Whether other variants of vanilla ores in different stones should generate. If disabled, extra ore variants are removed from creative inventory tabs")
         public ValidatedBoolean generateMoreOreVariants = new ValidatedBoolean(true);
 
         @Name("Regions unexplored ore variants")
-        @Desc("If regions unexplored is installed, should chalk and argillite ores generate")
+        @Desc("Currently unused")
         public ValidatedBoolean generateRegionsUnexploredOreVariants = new ValidatedBoolean(true);
 
         @Name("Nature's Spirit ore variants")
-        @Desc("If nature's spirit is installed, should travertine ores generate (vanilla chert ores are provided through nature's spirit itself)")
+        @Desc("Currently unused")
         public ValidatedBoolean generateNaturesSpiritOreVariants = new ValidatedBoolean(true);
 
         @Name("Custom ore veins")

@@ -6,15 +6,11 @@
       "terms": [
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_diorite"
+          "loot_table_id": "masons_dream:blocks/mossy_calcite"
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_andesite"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:blocks/andesite"
+          "loot_table_id": "masons_dream:blocks/mossy_deepslate"
         },
         {
           "condition": "neoforge:loot_table_id",
@@ -22,15 +18,19 @@
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_granite"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_calcite"
+          "loot_table_id": "minecraft:blocks/andesite"
         },
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "minecraft:blocks/granite"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "masons_dream:blocks/mossy_dripstone_block"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "masons_dream:blocks/mossy_diorite"
         },
         {
           "condition": "neoforge:loot_table_id",
@@ -46,19 +46,19 @@
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_deepslate"
+          "loot_table_id": "masons_dream:blocks/mossy_stone"
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_dripstone_block"
+          "loot_table_id": "masons_dream:blocks/mossy_andesite"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "masons_dream:blocks/mossy_granite"
         },
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "masons_dream:blocks/mossy_tuff"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "masons_dream:blocks/mossy_stone"
         }
       ]
     }

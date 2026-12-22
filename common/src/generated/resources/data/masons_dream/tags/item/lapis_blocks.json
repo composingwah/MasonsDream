@@ -23,34 +23,6 @@
     {
       "id": "masons_dream:lapis_brick_wall",
       "required": false
-    },
-    {
-      "id": "masons_dream:tuff_lapis_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:granite_lapis_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:diorite_lapis_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:andesite_lapis_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:dripstone_lapis_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:calcite_lapis_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:basalt_lapis_ore",
-      "required": false
     }
   ]
 }

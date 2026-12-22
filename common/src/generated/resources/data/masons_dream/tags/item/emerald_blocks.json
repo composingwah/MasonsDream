@@ -39,34 +39,6 @@
     {
       "id": "masons_dream:polished_emerald_brick_wall",
       "required": false
-    },
-    {
-      "id": "masons_dream:tuff_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:granite_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:diorite_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:andesite_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:dripstone_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:calcite_emerald_ore",
-      "required": false
-    },
-    {
-      "id": "masons_dream:basalt_emerald_ore",
-      "required": false
     }
   ]
 }
