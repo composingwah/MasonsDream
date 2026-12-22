@@ -23,5 +23,14 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/pink_lamp"
+  "random_sequence": "masons_dream:blocks/pink_lamp",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:block",
+      "values": [
+        "masons_dream:pink_lamp"
+      ]
+    }
+  ]
 }

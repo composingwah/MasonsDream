@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/slab",
   "textures": {
-    "bottom": "masons_dream:block/colored_lamps/purple_lamp",
-    "side": "masons_dream:block/colored_lamps/purple_lamp",
-    "top": "masons_dream:block/colored_lamps/purple_lamp"
+    "bottom": "masons_dream:block/colored_blocks/purple_lamp",
+    "side": "masons_dream:block/colored_blocks/purple_lamp",
+    "top": "masons_dream:block/colored_blocks/purple_lamp"
   }
 }

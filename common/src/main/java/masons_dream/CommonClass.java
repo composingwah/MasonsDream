@@ -63,8 +63,6 @@ public class CommonClass {
         MDFeatureTypes.load();
         MDWorldGenFeatures.load();
         MDDataComponents.load();
-        if (MDConfigAccess.modifyCreativeModeTabs()) {
-            MDCreativeTabContents.modifyTabs();
-        }
+        MDCreativeTabContents.modifyTabs();
     }
 }

@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:calcite_bricks"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_calcite"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_calcite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:polished_calcite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:calcite_bricks_from_polishing_polished_calcite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_calcite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:calcite_bricks_from_polishing_polished_calcite"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:calcite_bricks"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:polished_calcite"
+      ]
+    }
+  ]
+}

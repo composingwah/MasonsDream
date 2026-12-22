@@ -1,6 +1,8 @@
 package masons_dream;
 
+import masons_dream.registry.MDCreativeTabContents;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import masons_dream.data.MDCobbledVariantDrops;
 import masons_dream.lootModifiers.CobbledVariantsModifier;
@@ -22,5 +24,14 @@ public class MasonsDreamFabric implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STARTING.register(server -> MDCobbledVariantDrops.init());
         CobbledVariantsModifier.apply();
+
+        CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register(
+                (_, output) -> {
+                    if (MDCreativeTabContents.removeItemsFromTabs()) {
+                        output.getDisplayStacks().removeIf(MDCreativeTabContents::itemDisabled);
+                        output.getSearchTabStacks().removeIf(MDCreativeTabContents::itemDisabled);
+                    }
+                }
+        );
     }
 }

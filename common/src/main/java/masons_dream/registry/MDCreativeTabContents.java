@@ -16,6 +16,7 @@ import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUCreativeTabConte
 import masons_dream.services.Services;
 import masons_dream.services.types.IRegistryHelper;
 import masons_dream.services.util.RegistryHandle;
+import net.minecraft.world.level.block.ColorCollection;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -23,6 +24,20 @@ import java.util.function.Supplier;
 @SuppressWarnings("unused")
 public final class MDCreativeTabContents {
     private MDCreativeTabContents() {
+    }
+
+    @SuppressWarnings({"RedundantIfStatement"})
+    public static boolean removeItemsFromTabs() {
+        if (MDConfigAccess.biomeStaffDisabled()) return true;
+        if (!MDConfigAccess.biomeStaffRequiresCatalyst()) return true;
+        return false;
+    }
+
+    @SuppressWarnings("RedundantIfStatement")
+    public static boolean itemDisabled(ItemStack itemStack) {
+        if (MDConfigAccess.biomeStaffDisabled() && itemStack.is(MDItemTags.BIOME_STAFF_ITEM)) return true;
+        else if (!MDConfigAccess.biomeStaffRequiresCatalyst() && itemStack.is(MDItemTags.BIOME_CATALYST_ITEM)) return true;
+        return false;
     }
 
     static ResourceKey<CreativeModeTab> vanillaTab(String name) {
@@ -53,6 +68,27 @@ public final class MDCreativeTabContents {
     }
     private static void addToEndOfTab(ResourceKey<CreativeModeTab> tab, List<? extends RegistryHandle<? extends ItemLike>> entries) {
         Services.REGISTRY.addHandlesToCreativeTab(tab, IRegistryHelper.TabInsertion.APPEND, () -> new ItemStack(Items.STONE), entries);
+    }
+
+    private static List<? extends RegistryHandle<? extends ItemLike>> colorSorted(ColorCollection<? extends RegistryHandle<? extends ItemLike>> collection) {
+        return List.of(
+                collection.white(),
+                collection.lightGray(),
+                collection.gray(),
+                collection.black(),
+                collection.brown(),
+                collection.red(),
+                collection.orange(),
+                collection.yellow(),
+                collection.lime(),
+                collection.green(),
+                collection.cyan(),
+                collection.lightBlue(),
+                collection.blue(),
+                collection.purple(),
+                collection.magenta(),
+                collection.pink()
+        );
     }
 
     public static void modifyTabs() {
@@ -1079,26 +1115,23 @@ public final class MDCreativeTabContents {
 
         //Colored Blocks
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WOOL.pink()),
-                MDBlocks.WOOL_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.WOOL_SLABS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WOOL.pink()),
-                MDBlocks.WOOL_STAIRS.map(BlockWithItemRegistryHandle::item).asList()
-        );
+                colorSorted(MDBlocks.WOOL_STAIRS.map(BlockWithItemRegistryHandle::item)));
 
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
-                MDBlocks.CONCRETE_WALLS.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.CONCRETE_WALLS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
-                MDBlocks.CONCRETE_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.CONCRETE_SLABS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
-                MDBlocks.CONCRETE_STAIRS.map(BlockWithItemRegistryHandle::item).asList()
-        );
+                colorSorted(MDBlocks.CONCRETE_STAIRS.map(BlockWithItemRegistryHandle::item)));
 
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
-                MDBlocks.DYED_TERRACOTTA_WALLS.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.DYED_TERRACOTTA_WALLS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
-                MDBlocks.DYED_TERRACOTTA_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.DYED_TERRACOTTA_SLAB.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
-                MDBlocks.DYED_TERRACOTTA_STAIRS.map(BlockWithItemRegistryHandle::item).asList()
-        );
+                colorSorted(MDBlocks.DYED_TERRACOTTA_STAIRS.map(BlockWithItemRegistryHandle::item)));
 
         Services.REGISTRY.addToCreativeTab(COLORED_BLOCKS, IRegistryHelper.TabInsertion.AFTER, () -> new ItemStack(Items.DYED_SHULKER_BOX.pink()), List.of(
                 () -> new ItemStack(Items.REDSTONE_LAMP)
@@ -1109,11 +1142,18 @@ public final class MDCreativeTabContents {
                 MDBlocks.REDSTONE_LAMP_SLAB.item()
         ));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.REDSTONE_LAMP),
-                MDBlocks.DYED_LAMPS.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.DYED_LAMPS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(MDBlocks.REDSTONE_LAMP_STAIRS.item().get()),
-                MDBlocks.DYED_LAMP_STAIRS.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.DYED_LAMP_STAIRS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(MDBlocks.REDSTONE_LAMP_SLAB.item().get()),
-                MDBlocks.DYED_LAMP_SLAB.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.DYED_LAMP_SLABS.map(BlockWithItemRegistryHandle::item)));
+
+        Services.REGISTRY.addToCreativeTab(COLORED_BLOCKS, IRegistryHelper.TabInsertion.AFTER, () -> new ItemStack(MDBlocks.DYED_LAMP_SLABS.pink().item().get()), List.of(
+                () -> new ItemStack(Items.END_ROD)
+        ));
+
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(MDBlocks.DYED_LAMP_SLABS.pink().item().get()),
+                colorSorted(MDBlocks.DYED_GLOWING_RODS.map(BlockWithItemRegistryHandle::item)));
 
         //Natural Blocks
 
@@ -1236,7 +1276,7 @@ public final class MDCreativeTabContents {
 
         //Functional Blocks
         addAfterToTab(FUNCTIONAL_BLOCKS, () -> new ItemStack(Items.REDSTONE_LAMP),
-                MDBlocks.DYED_LAMPS.map(BlockWithItemRegistryHandle::item).asList());
+                colorSorted(MDBlocks.DYED_LAMPS.map(BlockWithItemRegistryHandle::item)));
         addAfterToTab(FUNCTIONAL_BLOCKS, () -> new ItemStack(Items.GLOWSTONE), List.of(
                 MDBlocks.POLISHED_GLOWSTONE.item(),
                 MDBlocks.GLOWSTONE_BRICKS.item(),

@@ -7,7 +7,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -37,7 +36,7 @@ public class MDBlockFamilies { // Basically only used for Datagen
                         Blocks.CONCRETE.pick(dyeColor),
                         familyBuilder(Blocks.CONCRETE.pick(dyeColor))
                                 .stairs(MDBlocks.CONCRETE_STAIRS.pick(dyeColor).block().get())
-                                .slab(MDBlocks.CONCRETE_SLAB.pick(dyeColor).block().get())
+                                .slab(MDBlocks.CONCRETE_SLABS.pick(dyeColor).block().get())
                                 .wall(MDBlocks.CONCRETE_WALLS.pick(dyeColor).block().get())
                                 .generateStonecutterRecipe().getFamily()
                 );
@@ -57,7 +56,7 @@ public class MDBlockFamilies { // Basically only used for Datagen
                         Blocks.WOOL.pick(dyeColor),
                         familyBuilder(Blocks.WOOL.pick(dyeColor))
                                 .stairs(MDBlocks.WOOL_STAIRS.pick(dyeColor).block().get())
-                                .slab(MDBlocks.WOOL_SLAB.pick(dyeColor).block().get())
+                                .slab(MDBlocks.WOOL_SLABS.pick(dyeColor).block().get())
                                 .getFamily()
                 );
             }
@@ -66,7 +65,7 @@ public class MDBlockFamilies { // Basically only used for Datagen
                         MDBlocks.DYED_LAMPS.pick(dyeColor).block().get(),
                         familyBuilder(MDBlocks.DYED_LAMPS.pick(dyeColor).block().get())
                                 .stairs(MDBlocks.DYED_LAMP_STAIRS.pick(dyeColor).block().get())
-                                .slab(MDBlocks.DYED_LAMP_SLAB.pick(dyeColor).block().get())
+                                .slab(MDBlocks.DYED_LAMP_SLABS.pick(dyeColor).block().get())
                                 .generateStonecutterRecipe().getFamily()
                 );
             }

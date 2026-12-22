@@ -4457,6 +4457,10 @@
       "required": false
     },
     {
+      "id": "masons_dream:sphalerite_tiles",
+      "required": false
+    },
+    {
       "id": "masons_dream:orpiment_tiles",
       "required": false
     },

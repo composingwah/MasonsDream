@@ -9,10 +9,21 @@ import me.fzzyhmstrs.fzzy_config.config.ConfigSection;
 import me.fzzyhmstrs.fzzy_config.util.Translatable;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedBoolean;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedFloat;
+import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedNumber;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.SessionSearchTrees;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
-import org.jspecify.annotations.NonNull;
 import masons_dream.Constants;
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.NonNull;
+
+import java.util.List;
 
 @Translatable.Name("Mason's Dream - Configuration")
 @RootConfig
@@ -20,6 +31,33 @@ public class MasonsDreamConfig extends Config {
 
     public MasonsDreamConfig() {
         super(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "masons_dream_config"));
+    }
+
+    @Override
+    public void onUpdateClient() {
+        Minecraft mc = Minecraft.getInstance();
+        ClientPacketListener conn = mc.getConnection();
+        if (conn == null || mc.player == null) return;
+
+        boolean hasPermissions = mc.options.operatorItemsTab().get()
+                && mc.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+
+        var params = new CreativeModeTab.ItemDisplayParameters(
+                conn.enabledFeatures(),
+                hasPermissions,
+                conn.registryAccess()
+        );
+
+        for (CreativeModeTab tab : CreativeModeTabs.allTabs()) {
+            if (tab.getType() != CreativeModeTab.Type.SEARCH) tab.buildContents(params);
+        }
+        CreativeModeTabs.searchTab().buildContents(params);
+
+        SessionSearchTrees searchTrees = conn.searchTrees();
+        HolderLookup.Provider holders = conn.registryAccess();
+        List<ItemStack> list = List.copyOf(CreativeModeTabs.searchTab().getDisplayItems());
+        searchTrees.updateCreativeTooltips(holders, list);
+        searchTrees.updateCreativeTags(list);
     }
 
     @Name("Biome Staff enabled")
@@ -51,7 +89,20 @@ public class MasonsDreamConfig extends Config {
 
     @Name("Modify existing Creative Mode Tabs")
     @Desc("If true, should add Mason's Dream blocks and items to existing creative mode tabs in addition to its own tab")
+    @RequiresAction(action = Action.RELOAD_DATA)
     public ValidatedBoolean modifyExistingTabs = new ValidatedBoolean(true);
+
+    @Name("Citrine growth")
+    @Desc("Controls citrine growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
+    public ValidatedInt citrineGrowth = new ValidatedInt(5, 50, -1);
+
+    @Name("Emerald growth")
+    @Desc("Controls emerald growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
+    public ValidatedInt emeraldGrowth = new ValidatedInt(5, 50, -1);
+
+    @Name("Prismarine crystal growth")
+    @Desc("Controls prismarine growth chance, higher values -> lower growth chance, -1 disables growth, 0 forces growth with every random tick")
+    public ValidatedInt prismarineCrystalGrowth = new ValidatedInt(5, 50, -1);
 
     @Name("Worldgen changes enabled")
     @Desc("If stone_walls should change the worldgen in any way, only affects newly generated Chunks. On Fabric a complete restart is necessary for changes to take effect!")
@@ -132,29 +183,8 @@ public class MasonsDreamConfig extends Config {
         public ValidatedBoolean prismarineGeodes = new ValidatedBoolean(true);
     }
 
-    @Name("Compatibility Settings")
-    @Desc("Warning! Touches the registry, not advised to do in existing worlds, blocks can go missing!")
-    @RequiresAction(action = Action.RESTART)
-    public CompatibilitySection compatibilitySection = new CompatibilitySection();
-
-    public static class CompatibilitySection extends ConfigSection {
-
-        @Name("Biomes O'Plenty compatibility")
-        @Desc("If false, disables additions to the BOP-Blocksets. Does nothing if Biomes O'Plenty is not loaded")
-        public ValidatedBoolean bopCompatibility = new ValidatedBoolean(true);
-
-        @Name("Regions Unexplored compatibility")
-        @Desc("If false, disables additions to the RU-Blocksets. Does nothing if Regions Unexplored is not loaded. Currently unused, since Regions Unexplored is not updated for 26.2")
-        public ValidatedBoolean ruCompatibility = new ValidatedBoolean(true);
-
-        @Name("Natures Spirit compatibility")
-        @Desc("If false, disables additions to the Natures Spirit Blocksets. Does nothing if DropsBackport is not loaded. Currently unused, since Nature's Spirit is not updated for 26.2")
-        public ValidatedBoolean naturesSpiritCompatibility = new ValidatedBoolean(true);
-    }
-
     @Override
     public @NonNull SaveType saveType() {
         return SaveType.SEPARATE;
     }
-
 }

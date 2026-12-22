@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:magenta_concrete_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:magenta_concrete"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magenta_concrete": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:magenta_concrete"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:magenta_concrete_slab_from_stonecutting_magenta_concrete"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magenta_concrete"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:magenta_concrete_slab_from_stonecutting_magenta_concrete"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:magenta_concrete_slab"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:magenta_concrete"
+      ]
+    }
+  ]
+}

@@ -141,6 +141,10 @@
       "required": false
     },
     {
+      "id": "masons_dream:polished_sphalerite_button",
+      "required": false
+    },
+    {
       "id": "masons_dream:polished_orpiment_button",
       "required": false
     },

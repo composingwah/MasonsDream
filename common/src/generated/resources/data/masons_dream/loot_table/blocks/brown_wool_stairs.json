@@ -23,5 +23,14 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/brown_wool_stairs"
+  "random_sequence": "masons_dream:blocks/brown_wool_stairs",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:block",
+      "values": [
+        "masons_dream:brown_wool_stairs"
+      ]
+    }
+  ]
 }

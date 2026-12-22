@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "masons_dream:block/bop_compat/sphalerite_tiles"
+  }
+}

@@ -332,10 +332,12 @@ public class MDItemTagProvider extends ItemTagsProvider {
                         else if (itemName.contains("black_sandstone")) ;
                         else if (itemName.contains("pink_sandstone")) ;
                         else tag(Tags.Items.SANDSTONE_UNCOLORED_BLOCKS).addOptional(key(item));
-                    } else if (itemName.contains("lamp"))
+                    } else if (itemName.contains("lamp")) {
                         tag(MDItemTags.LAMPS).addOptional(key(item));
-                    else if (itemName.contains("mossy_")) {
+                    } else if (itemName.contains("mossy_")) {
                         tag(MDItemTags.MOSSY).addOptional(key(item));
+                    } else if (itemName.contains("glowing_rod")) {
+                        tag(MDItemTags.GLOWING_RODS).addOptional(key(item));
                     }
                 }
         );
@@ -406,5 +408,21 @@ public class MDItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.TRIM_MATERIALS)
                 .addOptional(key(MDItems.MALACHITE.get()))
                 .addOptional(key(MDItems.CITRINE_SHARD.get()));
+        tag(MDItemTags.GLOWING_RODS)
+                .addOptional(key(Items.END_ROD));
+
+        tag(MDItemTags.BIOME_STAFF_ITEM)
+                .addOptional(key(MDItems.BIOME_CRYSTAL.get()))
+                .addOptional(key(MDItems.BASIC_BIOME_STAFF_BASE.get()))
+                .addOptional(key(MDItems.BASIC_BIOME_STAFF.get()))
+                .addOptional(key(MDItems.ADVANCED_BIOME_STAFF_BASE.get()))
+                .addOptional(key(MDItems.ADVANCED_BIOME_STAFF.get()))
+                .addOptional(key(MDItems.GREATER_BIOME_STAFF_BASE.get()))
+                .addOptional(key(MDItems.GREATER_BIOME_STAFF.get()))
+                .addOptional(key(MDItems.LEGENDARY_BIOME_STAFF.get()))
+                .addOptionalTag(MDItemTags.BIOME_CATALYST_ITEM);
+        tag(MDItemTags.BIOME_CATALYST_ITEM)
+                .addOptional(key(MDItems.POWDERED_BIOME_CATALYST.get()))
+                .addOptional(key(MDItems.BIOME_CATALYST.get()));
     }
 }

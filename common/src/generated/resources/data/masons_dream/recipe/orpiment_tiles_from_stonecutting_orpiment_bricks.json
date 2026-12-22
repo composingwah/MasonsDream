@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tiles"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "biomesoplenty:orpiment_bricks"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "biomesoplenty:orpiment_bricks",
+  "result": {
+    "id": "masons_dream:orpiment_tiles"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:orpiment_tiles"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "biomesoplenty:orpiment_bricks"
+      ]
+    }
+  ]
+}

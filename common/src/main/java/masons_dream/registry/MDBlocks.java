@@ -2986,7 +2986,7 @@ public final class MDBlocks {
                                     .strength(1.8F)
                     )
             );
-    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> CONCRETE_SLAB =
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> CONCRETE_SLABS =
             registerDyedBlockWithItem(
                     "{color}_concrete_slab",
                     (color, properties) -> new MDSlabBlock(
@@ -3065,7 +3065,7 @@ public final class MDBlocks {
                                     .ignitedByLava()
                     )
             );
-    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> WOOL_SLAB =
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> WOOL_SLABS =
             registerDyedBlockWithItem(
                     "{color}_wool_slab",
                     (color, properties) -> new MDSlabBlock(
@@ -3083,7 +3083,7 @@ public final class MDBlocks {
     public static BlockWithItemRegistryHandle<MDHorizontalPaneBlock> HORIZONTAL_GLASS_PANE =
             horizontalPane("horizontal_glass_pane", () -> Blocks.GLASS);
 
-    public static ColorCollection<BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock>> DYED_HORIZONTAL_GLASS_PANE =
+    public static ColorCollection<BlockWithItemRegistryHandle<MDStainedHorizontalPaneBlock>> DYED_HORIZONTAL_GLASS_PANES =
             registerDyedBlockWithItem(
                     "{color}_horizontal_glass_pane",
                     (color, properties) -> new MDStainedHorizontalPaneBlock(
@@ -3137,7 +3137,7 @@ public final class MDBlocks {
     public static BlockWithItemRegistryHandle<MDSlabBlock> REDSTONE_LAMP_SLAB =
             slab("redstone_lamp_slab", () -> MDBlocks.REDSTONE_LAMP_STAIRS.block().get());
 
-    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> DYED_LAMP_SLAB =
+    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> DYED_LAMP_SLABS =
             registerDyedBlockWithItem(
                     "{color}_lamp_slab",
                     (color, properties) -> new MDSlabBlock(
@@ -3146,6 +3146,20 @@ public final class MDBlocks {
                                     .strength(0.3F)
                                     .lightLevel((_) -> 15)
                                     .sound(SoundType.GLASS)
+                    )
+            );
+
+    @SuppressWarnings("deprecation")
+    public static ColorCollection<BlockWithItemRegistryHandle<MDRodBlock>> DYED_GLOWING_RODS =
+            registerDyedBlockWithItem(
+                    "{color}_glowing_rod",
+                    (_, properties) -> new MDRodBlock(
+                            properties
+                                    .forceSolidOff()
+                                    .instabreak()
+                                    .lightLevel((_) -> 14)
+                                    .sound(SoundType.WOOD)
+                                    .noOcclusion()
                     )
             );
 

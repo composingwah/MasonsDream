@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:yellow_concrete_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:yellow_concrete"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:yellow_concrete",
+  "result": {
+    "id": "masons_dream:yellow_concrete_stairs"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:yellow_concrete_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:yellow_concrete"
+      ]
+    }
+  ]
+}

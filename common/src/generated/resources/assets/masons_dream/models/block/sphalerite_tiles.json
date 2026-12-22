@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "masons_dream:block/bop_compat/sphalerite_tiles"
+  }
+}

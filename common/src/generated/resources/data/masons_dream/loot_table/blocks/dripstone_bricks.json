@@ -23,5 +23,14 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/dripstone_bricks"
+  "random_sequence": "masons_dream:blocks/dripstone_bricks",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:block",
+      "values": [
+        "masons_dream:dripstone_bricks"
+      ]
+    }
+  ]
 }

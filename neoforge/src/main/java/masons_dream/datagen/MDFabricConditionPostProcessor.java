@@ -83,6 +83,15 @@ public class MDFabricConditionPostProcessor {
                 yield o;
             }
 
+            case "masons_dream:module_enabled" -> {
+                JsonElement module = cond.get("module");
+                if (module == null) yield null;
+                JsonObject o = new JsonObject();
+                o.addProperty("condition", "masons_dream:module_enabled");
+                o.add("module", module);
+                yield o;
+            }
+
             case "neoforge:tag_empty" -> {
                 // No direct equivalent; fabric:tags_populated is the inverse, so wrap in not
                 JsonElement tag = cond.get("tag");

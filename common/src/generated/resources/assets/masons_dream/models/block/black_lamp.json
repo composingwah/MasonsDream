@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "masons_dream:block/colored_lamps/black_lamp"
+    "all": "masons_dream:block/colored_blocks/black_lamp"
   }
 }

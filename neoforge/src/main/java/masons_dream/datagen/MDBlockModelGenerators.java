@@ -1,6 +1,7 @@
 package masons_dream.datagen;
 
 import biomesoplenty.api.block.BOPBlocks;
+import masons_dream.blocks.MDRodBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.MultiVariant;
@@ -76,7 +77,7 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
         String correctFolder = BOP_COMPAT_BLOCKS.contains(block) ? "bop_compat/"
 //                  : NS_COMPAT_BLOCKS.contains(block) ? "natures_spirit_compat/"
 //                    : RU_COMPAT_BLOCKS.contains(block) ? "ru_compat/"
-                      : path.endsWith("_lamp") ? "colored_lamps/"
+                      : path.endsWith("_lamp") || path.endsWith("_glowing_rod") ? "colored_blocks/"
                         : path.endsWith("_ore") ? "extra_ores/"
                           : "";
         return TEXTURE_FOLDERS.getOrDefault(block, correctFolder);
@@ -149,6 +150,66 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
                 TextureMapping.layer0(texture),
                 modelOutput);
         registerSimpleItemModel(clusterBlock, itemModel);
+    }
+
+    public static final TextureSlot END_ROD = TextureSlot.create("end_rod", TextureSlot.ALL);
+
+    public static final ModelTemplate ROD = new ModelTemplate(
+            Optional.of(ModelLocationUtils.getModelLocation(Blocks.END_ROD)),
+            Optional.of(""),
+            END_ROD,
+            TextureSlot.PARTICLE
+    );
+
+    public void createRod(MDRodBlock rod) {
+        Material texture = texture(rod);
+        MultiVariant model = plainVariant(
+                ROD.create(
+                        rod,
+                        new TextureMapping().put(END_ROD, texture).put(TextureSlot.PARTICLE, texture),
+                        this.modelOutput
+                )
+        );
+        this.blockStateOutput.accept(
+                MultiVariantGenerator
+                        .dispatch(rod,model)
+                        .with(ROTATIONS_COLUMN_WITH_FACING)
+        );
+    }
+
+    public void createSmoothSlab(Block base, Block slab) { // Creates a Slab similar to the vanilla smooth stone slab
+        TextureMapping textureMappingBase = TextureMapping.cube(base);
+        TextureMapping textureMappingSlab = TextureMapping.column(texture(slab, "_side"), textureMappingBase.get(TextureSlot.TOP));
+        MultiVariant multiVariantBottom = plainVariant(ModelTemplates.SLAB_BOTTOM.create(slab, textureMappingSlab, this.modelOutput));
+        MultiVariant multiVariantTop = plainVariant(ModelTemplates.SLAB_TOP.create(slab, textureMappingSlab, this.modelOutput));
+        MultiVariant multiVariantDouble = plainVariant(ModelTemplates.CUBE_COLUMN.createWithOverride(slab, "_double", textureMappingSlab, this.modelOutput));
+        this.blockStateOutput.accept(createSlab(slab, multiVariantBottom, multiVariantTop, multiVariantDouble));
+    }
+
+    @SuppressWarnings("deprecation")
+    public static final ModelTemplate HORIZONTAL_GLASS_PANE = new ModelTemplate(
+            Optional.of(ModelLocationUtils.decorateBlockModelLocation("masons_dream:horizontal_glass_pane_template")),
+            Optional.of(""),
+            TextureSlot.EDGE,
+            TextureSlot.PANE
+    );
+
+    public void createHorizontalGlassPane(MDHorizontalPaneBlock pane, Block base) { // Creates the Model of Horizontal Glass Panes
+
+        this.blockStateOutput.accept(
+                createSimpleBlock(
+                        pane,
+                        plainVariant(
+                                HORIZONTAL_GLASS_PANE.create(
+                                        pane,
+                                        new TextureMapping().forceAllTranslucent()
+                                                .put(TextureSlot.PANE, texture(base))
+                                                .put(TextureSlot.EDGE, texture(base, "_pane_top")),
+                                        modelOutput
+                                )
+                        )
+                )
+        );
     }
 
 
@@ -311,41 +372,6 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
             throw new RuntimeException(e);
         }
         return provider;
-    }
-
-    public void createSmoothSlab(Block base, Block slab) { // Creates a Slab similar to the vanilla smooth stone slab
-        TextureMapping textureMappingBase = TextureMapping.cube(base);
-        TextureMapping textureMappingSlab = TextureMapping.column(texture(slab, "_side"), textureMappingBase.get(TextureSlot.TOP));
-        MultiVariant multiVariantBottom = plainVariant(ModelTemplates.SLAB_BOTTOM.create(slab, textureMappingSlab, this.modelOutput));
-        MultiVariant multiVariantTop = plainVariant(ModelTemplates.SLAB_TOP.create(slab, textureMappingSlab, this.modelOutput));
-        MultiVariant multiVariantDouble = plainVariant(ModelTemplates.CUBE_COLUMN.createWithOverride(slab, "_double", textureMappingSlab, this.modelOutput));
-        this.blockStateOutput.accept(createSlab(slab, multiVariantBottom, multiVariantTop, multiVariantDouble));
-    }
-
-    @SuppressWarnings("deprecation")
-    public static final ModelTemplate HORIZONTAL_GLASS_PANE = new ModelTemplate(
-            Optional.of(ModelLocationUtils.decorateBlockModelLocation("masons_dream:horizontal_glass_pane_template")),
-            Optional.of(""),
-            TextureSlot.EDGE,
-            TextureSlot.PANE
-    );
-
-    public void createHorizontalGlassPane(MDHorizontalPaneBlock pane, Block base) { // Creates the Model of Horizontal Glass Panes
-
-        this.blockStateOutput.accept(
-                createSimpleBlock(
-                pane,
-                        plainVariant(
-                                HORIZONTAL_GLASS_PANE.create(
-                                        pane,
-                                        new TextureMapping().forceAllTranslucent()
-                                                .put(TextureSlot.PANE, texture(base))
-                                                .put(TextureSlot.EDGE, texture(base, "_pane_top")),
-                                        modelOutput
-                                )
-                        )
-                )
-        );
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -573,9 +599,10 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
 
         for (DyeColor color : DyeColor.values()) {
             this.createHorizontalGlassPane(
-                    MDBlocks.DYED_HORIZONTAL_GLASS_PANE.pick(color).block().get(),
+                    MDBlocks.DYED_HORIZONTAL_GLASS_PANES.pick(color).block().get(),
                     Blocks.STAINED_GLASS.pick(color));
             this.folderedCubeModel(MDBlocks.DYED_LAMPS.pick(color).block().get());
+            this.createRod(MDBlocks.DYED_GLOWING_RODS.pick(color).block().get());
 
         }
 
@@ -584,6 +611,7 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
         //BOP
 
         this.folderedCubeModel(MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
+        this.folderedCubeModel(MDCompatBOPBlocks.SPHALERITE_TILES.block().get());
 
         this.folderedCubeModel(MDCompatBOPBlocks.POLISHED_ROSE_QUARTZ_BLOCK.block().get());
         this.folderedCubeModel(MDCompatBOPBlocks.ROSE_QUARTZ_ADORNED_BRICKS.block().get());

@@ -15,6 +15,9 @@ public class ConfigConditionRegistrar {
     public static DeferredRegister<MapCodec<? extends ICondition>> CONDITION_CODECS =
             DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, Constants.MOD_ID);
 
+    public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<ModuleEnabledCondition>> MODULE_ENABLED_CONDITION =
+            CONDITION_CODECS.register("module_enabled", () -> ModuleEnabledCondition.CODEC);
+
     public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<DisableVanillaDirtBlobsCondition>> VANILLA_DIRT_BLOBS_DISABLE =
             CONDITION_CODECS.register("remove_dirt_and_gravel", () -> DisableVanillaDirtBlobsCondition.CODEC);
 

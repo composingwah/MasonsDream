@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:calcite"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cobbled_calcite"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 0.5,
+  "group": "misc",
+  "ingredient": "masons_dream:cobbled_calcite",
+  "result": {
+    "id": "minecraft:calcite"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:calcite"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cobbled_calcite"
+      ]
+    }
+  ]
+}

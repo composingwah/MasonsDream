@@ -34,5 +34,14 @@
     "recipes": [
       "masons_dream:orpiment_tile_stairs"
     ]
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:orpiment_tile_stairs"
+      ]
+    }
+  ]
 }

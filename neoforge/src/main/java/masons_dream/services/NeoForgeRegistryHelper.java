@@ -1,6 +1,8 @@
 package masons_dream.services;
 
 import com.mojang.serialization.MapCodec;
+import masons_dream.config.MDConfigAccess;
+import masons_dream.registry.MDCreativeTabContents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -52,6 +54,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
         ITEMS.register(eventBus);
         CREATIVE_MODE_TABS.register(eventBus);
         eventBus.addListener(NeoForgeRegistryHelper::onBuildTabContents);
+        eventBus.addListener(NeoForgeRegistryHelper::removeTabContents);
         DATA_COMPONENTS.register(eventBus);
         FEATURES.register(eventBus);
         LOOT_MODIFIERS.register(eventBus);
@@ -135,6 +138,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     }
 
     private static void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
+        if (!MDConfigAccess.modifyCreativeModeTabs()) return;
         var vis = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS;
         for (TabEntry e : PENDING) {
             if (!event.getTabKey().equals(e.tab())) continue;
@@ -156,6 +160,12 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
                 }
             }
         }
+    }
+
+    private static void removeTabContents(BuildCreativeModeTabContentsEvent event) {
+        if (!MDCreativeTabContents.removeItemsFromTabs()) return;
+        event.removeIf(MDCreativeTabContents::itemDisabled,
+                CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 
     @Override

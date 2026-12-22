@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tile_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orpiment_tiles"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orpiment_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:orpiment_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:orpiment_tile_stairs_from_stonecutting_orpiment_tiles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orpiment_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:orpiment_tile_stairs_from_stonecutting_orpiment_tiles"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:orpiment_tile_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:orpiment_tiles"
+      ]
+    }
+  ]
+}

@@ -885,6 +885,10 @@
       "required": false
     },
     {
+      "id": "masons_dream:sphalerite_tile_wall",
+      "required": false
+    },
+    {
       "id": "masons_dream:orpiment_tile_wall",
       "required": false
     },

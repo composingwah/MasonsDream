@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/end_rod",
+  "textures": {
+    "end_rod": "masons_dream:block/colored_blocks/magenta_glowing_rod",
+    "particle": "masons_dream:block/colored_blocks/magenta_glowing_rod"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:amethyst_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:amethyst_block"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_amethyst_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:amethyst_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:amethyst_stairs_from_stonecutting_amethyst_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_amethyst_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:amethyst_stairs_from_stonecutting_amethyst_block"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:amethyst_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:amethyst_block"
+      ]
+    }
+  ]
+}

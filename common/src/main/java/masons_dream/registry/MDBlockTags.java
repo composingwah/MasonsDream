@@ -70,6 +70,7 @@ public class MDBlockTags {
             Identifier.fromNamespaceAndPath("natures_spirit", "chert_ore_replaceables")
     );
 
+    public static final TagKey<Block> STONE_VARIANTS_REPLACEABLE = create("stone_variants_replaceable");
     public static final TagKey<Block> STONES_OVERWORLD = create("stones_overworld");
     public static final TagKey<Block> NATURAL_UNDERGROUND_BLOCKS = create("natural_underground_block");
 

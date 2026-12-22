@@ -141,6 +141,10 @@
       "required": false
     },
     {
+      "id": "masons_dream:polished_sphalerite_pressure_plate",
+      "required": false
+    },
+    {
       "id": "masons_dream:polished_orpiment_pressure_plate",
       "required": false
     },

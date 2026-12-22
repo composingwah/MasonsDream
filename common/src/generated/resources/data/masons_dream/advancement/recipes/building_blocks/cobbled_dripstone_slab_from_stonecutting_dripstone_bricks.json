@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cobbled_dripstone_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:dripstone_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dripstone_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:dripstone_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:cobbled_dripstone_slab_from_stonecutting_dripstone_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dripstone_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:cobbled_dripstone_slab_from_stonecutting_dripstone_bricks"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cobbled_dripstone_slab"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:dripstone_bricks"
+      ]
+    }
+  ]
+}

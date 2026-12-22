@@ -3,6 +3,7 @@ package masons_dream.datagen;
 import biomesoplenty.api.block.BOPBlocks;
 import biomesoplenty.api.item.BOPItems;
 import com.google.common.collect.ImmutableMap;
+import masons_dream.configConditions.ModuleEnabledCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.NeoForgeConditions;
 import org.jspecify.annotations.NonNull;
@@ -59,6 +61,19 @@ public class MDRecipeProvider extends RecipeProvider {
                 NeoForgeConditions.itemRegistered(BuiltInRegistries.ITEM.getKey(result.asItem())),
                 NeoForgeConditions.itemRegistered(BuiltInRegistries.ITEM.getKey(resource.asItem()))
         );
+    }
+
+    protected static String getItemName(ItemLike itemLike) {
+        return BuiltInRegistries.ITEM.getKey(itemLike.asItem()).getPath();
+    }
+
+    protected static ResourceKey<Recipe<?>> getItemResource(ItemLike itemLike, String suffix) {
+        return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(
+                Constants.MOD_ID, getItemName(itemLike) + suffix)
+        );
+    }
+    protected static ResourceKey<Recipe<?>> getItemResource(ItemLike itemLike) {
+        return getItemResource(itemLike, "");
     }
 
     private static final Map<Variant, ModFamilyRecipeProvider> SHAPE_BUILDERS = ImmutableMap.<Variant, ModFamilyRecipeProvider>builder()
@@ -513,6 +528,10 @@ public class MDRecipeProvider extends RecipeProvider {
                                         this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.CUT_BLACK_SANDSTONE, count);
                                         this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.SMOOTH_BLACK_SANDSTONE, count);
                                         this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, MDCompatBOPBlocks.BLACK_SANDSTONE_BRICKS.item().get(), count);
+                                    } else if (family == MDCompatBOPBlockFamilies.SPHALERITE_TILES) {
+                                        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.SPHALERITE, count);
+                                        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.POLISHED_SPHALERITE, count);
+                                        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.SPHALERITE_BRICKS, count);
                                     } else if (family == MDCompatBOPBlockFamilies.ORPIMENT_TILES) {
                                         this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.ORPIMENT, count);
                                         this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, result, BOPBlocks.POLISHED_ORPIMENT, count);
@@ -632,10 +651,10 @@ public class MDRecipeProvider extends RecipeProvider {
 
     protected void mossy(ItemLike result, ItemLike base) { // Crafting recipe for mossy blocks like mossy cobblestone
         this.shapeless(RecipeCategory.BUILDING_BLOCKS, result)
-                .requires(Items.STONE).requires(Ingredient.of(Items.MOSS_BLOCK, Items.VINE))
+                .requires(Blocks.STONE).requires(Ingredient.of(Blocks.MOSS_BLOCK, Blocks.VINE))
                 .group("making_mossy")
                 .unlockedBy(getHasName(base), this.has(base))
-                .save(this.outputIfRegistered(result, base), result.asItem().getDescriptionId() + "_from_moss");
+                .save(this.outputIfRegistered(result, base), getItemResource(result, "_from_moss"));
     }
 
     protected void adornedBricks(ItemLike result, ItemLike material) {
@@ -643,7 +662,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('b', Tags.Items.BRICKS_NORMAL).define('m', material)
                 .pattern("bm").pattern("mb").group("adorned_bricks")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result));
     }
 
     @SuppressWarnings("UnnecessaryToStringCall")
@@ -652,7 +671,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('b', Tags.Items.BRICKS_NORMAL).define('m', material)
                 .pattern("bm").pattern("mb").group("adorned_bricks")
                 .unlockedBy("has" + material.toString(), this.has(material))
-                .save(this.outputIfRegistered(result));
+                .save(this.outputIfRegistered(result), getItemResource(result));
     }
 
     protected void fence(ItemLike result, ItemLike material, ItemLike stick, int count) {
@@ -660,7 +679,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('s', stick).define('m', material)
                 .pattern("msm").pattern("msm").group("fences")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result));
     }
 
     protected void fence(ItemLike result, ItemLike material, TagKey<Item> stick, int count) {
@@ -668,7 +687,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('s', stick).define('m', material)
                 .pattern("msm").pattern("msm").group("fences")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result));
     }
 
     protected void fenceGate(ItemLike result, ItemLike material, ItemLike stick, int count) {
@@ -676,7 +695,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('s', stick).define('m', material)
                 .pattern("sms").pattern("sms").group("fences")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result));
     }
 
     protected void fenceGate(ItemLike result, ItemLike material, TagKey<Item> stick, int count) {
@@ -684,21 +703,21 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('s', stick).define('m', material)
                 .pattern("sms").pattern("sms").group("fences")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result));
     }
 
     protected void smelting(ItemLike result, ItemLike material, RecipeCategory category, CookingBookCategory cookingCategory, float experience, int cookingTime) {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(material), category, cookingCategory, result, experience, cookingTime)
                 .group("misc")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result, "_from_smelting"));
     }
 
     protected void smelting(ItemLike result, ItemLike material, RecipeCategory category, CookingBookCategory cookingCategory, float experience, int cookingTime, ItemLike unlockedBy) {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(material), category, cookingCategory, result, experience, cookingTime)
                 .group("misc")
                 .unlockedBy(getHasName(unlockedBy), this.has(unlockedBy))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result, "_from_smelting"));
     }
 
     @SuppressWarnings("unused")
@@ -706,7 +725,7 @@ public class MDRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(material), category, cookingCategory, result, experience, cookingTime)
                 .group("misc")
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material));
+                .save(this.outputIfRegistered(result, material), getItemResource(result, "_from_blasting"));
     }
 
     protected void horizontalPane(ItemLike result, ItemLike pane, ItemLike unlockedBy) {
@@ -714,35 +733,32 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('p', pane)
                 .pattern("ppp").group("horizontal_panes")
                 .unlockedBy(getHasName(unlockedBy), this.has(unlockedBy))
-                .save(this.outputIfRegistered(result, pane));
+                .save(this.outputIfRegistered(result, pane), getItemResource(result));
         this.shaped(RecipeCategory.DECORATIONS, pane, 3)
                 .define('p', result)
                 .pattern("p").pattern("p").pattern("p").group("horizontal_panes_reverse")
                 .unlockedBy(getHasName(unlockedBy), this.has(unlockedBy))
-                .save(this.outputIfRegistered(result, pane));
+                .save(this.outputIfRegistered(result, pane), getItemResource(pane, "_from_horizontal_pane"));
     }
 
-    @SuppressWarnings("UnnecessaryToStringCall")
     protected void coloredLamps(ItemLike result, TagKey<Item> itemTag, ItemLike dye) {
         this.shapeless(RecipeCategory.DECORATIONS, result)
                 .requires(dye)
                 .requires(itemTag)
                 .group("lamp_dyeing")
-                .unlockedBy(getHasName(Items.REDSTONE_LAMP), this.has(MDItemTags.LAMPS))
-                .save(this.outputIfRegistered(result), result.toString() + "_from_dyeing");
+                .unlockedBy(getHasName(Blocks.REDSTONE_LAMP), this.has(MDItemTags.LAMPS))
+                .save(this.outputIfRegistered(result), getItemResource(result, "_from_dyeing"));
     }
 
-    @SuppressWarnings("UnnecessaryToStringCall")
     protected void coloredWool(ItemLike result, TagKey<Item> itemTag, ItemLike dye) {
         this.shapeless(RecipeCategory.DECORATIONS, result)
                 .requires(dye)
                 .requires(itemTag)
                 .group("wool_dyeing")
-                .unlockedBy(getHasName(Items.WOOL.white()), this.has(ItemTags.WOOL))
-                .save(this.outputIfRegistered(result), result.toString() + "_from_dyeing");
+                .unlockedBy(getHasName(Blocks.WOOL.white()), this.has(ItemTags.WOOL))
+                .save(this.outputIfRegistered(result), getItemResource(result, "_from_dyeing"));
     }
 
-    @SuppressWarnings("UnnecessaryToStringCall")
     protected void prideColor(ItemLike result, ItemLike uncolored) { // Custom crafting Recipe for blocks like pride bricks
         this.shaped(RecipeCategory.DECORATIONS, result)
                 .define('p', Items.DYE.pink())
@@ -757,8 +773,8 @@ public class MDRecipeProvider extends RecipeProvider {
                 .pattern("roy")
                 .pattern("pag")
                 .pattern("vbc")
-                .unlockedBy(getHasName(Items.BRICKS), this.has(Items.BRICKS))
-                .save(this.outputIfRegistered(result, uncolored), result.toString() + "_from_coloring");
+                .unlockedBy(getHasName(Blocks.BRICKS), this.has(Blocks.BRICKS))
+                .save(this.outputIfRegistered(result, uncolored), getItemResource(result, "_from_coloring"));
     }
 
     protected void pillar(ItemLike pillar, ItemLike base) {
@@ -768,19 +784,19 @@ public class MDRecipeProvider extends RecipeProvider {
                 .pattern("b")
                 .group("pillars")
                 .unlockedBy(getHasName(base), this.has(base))
-                .save(this.outputIfRegistered(pillar, base));
+                .save(this.outputIfRegistered(pillar, base), getItemResource(pillar));
     }
 
     protected void smeltingResultFromBase(ItemLike result, ItemLike base) {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, result, 0.1F, 200)
                 .unlockedBy(getHasName(base), this.has(base))
-                .save(this.outputIfRegistered(result, base));
+                .save(this.outputIfRegistered(result, base), getItemResource(result, "_from_smelting_" + getItemName(base)));
     }
 
     protected void polished(RecipeCategory category, ItemLike result, ItemLike base) {
         this.polishedBuilder(category, result, Ingredient.of(base))
                 .unlockedBy(getHasName(base), this.has(base))
-                .save(this.outputIfRegistered(result, base));
+                .save(this.outputIfRegistered(result, base), getItemResource(result, "_from_polishing_" + getItemName(base)));
     }
 
     protected void oreSmelting(List<ItemLike> smeltables, RecipeCategory craftingCategory, CookingBookCategory cookingCategory, ItemLike result, float experience, int cookingTime, String group) {
@@ -795,7 +811,7 @@ public class MDRecipeProvider extends RecipeProvider {
         for(ItemLike item : smeltables) {
             SimpleCookingRecipeBuilder.generic(Ingredient.of(item), craftingCategory, cookingCategory, result, experience, cookingTime, factory).group(group)
                     .unlockedBy(getHasName(item), this.has(item))
-                    .save(this.outputIfRegistered(result, item), getItemName(result) + fromDesc + "_" + getItemName(item));
+                    .save(this.outputIfRegistered(result, item), getItemResource(result, fromDesc + "_" + getItemName(item)));
         }
     }
 
@@ -806,25 +822,24 @@ public class MDRecipeProvider extends RecipeProvider {
     protected void oneToOneConversionRecipe(ItemLike product, ItemLike resource, @Nullable String group, int productCount) {
         this.shapeless(RecipeCategory.MISC, product, productCount).requires(resource).group(group)
                 .unlockedBy(getHasName(resource), this.has(resource))
-                .save(this.outputIfRegistered(product, resource), getConversionRecipeName(product, resource));
+                .save(this.outputIfRegistered(product, resource), getItemResource(product, "_from_one_to_one"));
     }
-    
+
     protected void resourceDecrafting(ItemLike product, TagKey<Item> fullBlocks, TagKey<Item> slabs, ItemLike base, int fullCount, int slabCount) {
         this.shapeless(RecipeCategory.MISC, product, fullCount)
                 .requires(fullBlocks)
                 .unlockedBy(getHasName(base), this.has(fullBlocks))
-                .save(this.outputIfRegistered(product, base), getItemName(product) + "_from_decrafting_blocks");
+                .save(this.outputIfRegistered(product, base), getItemResource(product, "_from_decrafting_blocks"));
         this.shapeless(RecipeCategory.MISC, product, slabCount)
                 .requires(slabs)
                 .unlockedBy(getHasName(base), this.has(slabs))
-                .save(this.outputIfRegistered(product, base), getItemName(product) + "_from_decrafting_slabs");
+                .save(this.outputIfRegistered(product, base), getItemResource(product, "_from_decrafting_slabs"));
     }
 
     protected void stonecutterResultFromBase(RecipeCategory category, ItemLike result, ItemLike material, int count) {
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), category, result, count)
                 .unlockedBy(getHasName(material), this.has(material))
-                .save(this.outputIfRegistered(result, material),
-                        getConversionRecipeName(result, material) + "_stonecutting");
+                .save(this.outputIfRegistered(result, material), getItemResource(result, "_from_stonecutting_" + getItemName(material)));
     }
 
     protected void stonecutterResultFromBase(RecipeCategory category, ItemLike result, ItemLike material) {
@@ -1086,7 +1101,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('s', Ingredient.of(Items.SOUL_SAND, Items.SOUL_SOIL))
                 .pattern("ss").pattern("ss")
                 .group("soul_sand").unlockedBy(getHasName(Items.SOUL_SAND), this.has(Items.SOUL_SAND))
-                .save(outputIfRegistered(MDBlocks.SOUL_SANDSTONE.item().get()));
+                .save(outputIfRegistered(MDBlocks.SOUL_SANDSTONE.item().get()), getItemResource(MDBlocks.SOUL_SANDSTONE.item().get()));
         smelting(MDBlocks.SMOOTH_SOUL_SANDSTONE.item().get(), MDBlocks.SOUL_SANDSTONE.item().get(), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS,
                 0.5F, 200);
         fence(MDBlocks.SOUL_SANDSTONE_TILE_FENCE.item().get(), MDBlocks.SOUL_SANDSTONE_TILES.item().get(), MDBlocks.SOUL_SANDSTONE.item().get(), 6);
@@ -1215,7 +1230,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('c', Ingredient.of(MDItems.CITRINE_SHARD.get()))
                 .pattern("cc").pattern("cc")
                 .group("citrine").unlockedBy(getHasName(MDItems.CITRINE_SHARD.get()), this.has(MDItems.CITRINE_SHARD.get()))
-                .save(outputIfRegistered(MDBlocks.CITRINE_BLOCK.item().get(), MDItems.CITRINE_SHARD.get()));
+                .save(outputIfRegistered(MDBlocks.CITRINE_BLOCK.item().get(), MDItems.CITRINE_SHARD.get()), getItemResource(MDBlocks.CITRINE_BLOCK.item().get()));
         smelting(MDItems.CITRINE_SHARD.get(), Items.AMETHYST_SHARD, RecipeCategory.MISC, CookingBookCategory.MISC, 0.05F, 200);
         polished(RecipeCategory.BUILDING_BLOCKS, MDBlocks.POLISHED_CITRINE_BLOCK.item().get(), MDBlocks.CITRINE_BLOCK.item().get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDBlocks.POLISHED_CITRINE_BLOCK.item().get(), MDBlocks.CITRINE_BLOCK.item().get());
@@ -1233,7 +1248,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('e', Tags.Items.GEMS_EMERALD)
                 .pattern("ee").pattern("ee")
                 .group("emerald").unlockedBy(getHasName(Items.EMERALD), this.has(Tags.Items.GEMS_EMERALD))
-                .save(outputIfRegistered(MDBlocks.RAW_EMERALD.item().get()));
+                .save(outputIfRegistered(MDBlocks.RAW_EMERALD.item().get()), getItemResource(MDBlocks.RAW_EMERALD.item().get()));
         polished(RecipeCategory.BUILDING_BLOCKS, MDBlocks.POLISHED_EMERALD.item().get(), MDBlocks.RAW_EMERALD.item().get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDBlocks.POLISHED_EMERALD.item().get(), MDBlocks.RAW_EMERALD.item().get());
         fence(MDBlocks.POLISHED_EMERALD_FENCE.item().get(), MDBlocks.POLISHED_EMERALD.item().get(), Tags.Items.GEMS_EMERALD, 6);
@@ -1250,7 +1265,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .define('c', Ingredient.of(Items.PRISMARINE_CRYSTALS))
                 .pattern("cc").pattern("cc")
                 .group("prismarine crystal").unlockedBy(getHasName(Items.PRISMARINE_CRYSTALS), this.has(Items.PRISMARINE_CRYSTALS))
-                .save(outputIfRegistered(MDBlocks.PRISMARINE_CRYSTAL_BLOCK.item().get()));
+                .save(outputIfRegistered(MDBlocks.PRISMARINE_CRYSTAL_BLOCK.item().get()), getItemResource(MDBlocks.PRISMARINE_CRYSTAL_BLOCK.item().get()));
         polished(RecipeCategory.BUILDING_BLOCKS, MDBlocks.POLISHED_PRISMARINE_CRYSTAL_BLOCK.item().get(), MDBlocks.PRISMARINE_CRYSTAL_BLOCK.item().get());
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDBlocks.POLISHED_PRISMARINE_CRYSTAL_BLOCK.item().get(), MDBlocks.PRISMARINE_CRYSTAL_BLOCK.item().get());
         fence(MDBlocks.POLISHED_PRISMARINE_CRYSTAL_FENCE.item().get(), MDBlocks.POLISHED_PRISMARINE_CRYSTAL_BLOCK.item().get(), Items.PRISMARINE_CRYSTALS, 6);
@@ -1275,7 +1290,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .requires(Ingredient.of(MDBlocks.BONE_BRICKS.item().get(), MDBlocks.BONE_MOSAIC.item().get()))
                 .group("bone_bricks")
                 .unlockedBy(getHasName(Items.BONE), this.has(Items.BONE))
-                .save(outputIfRegistered(MDBlocks.BONE_BRICKS.item().get()));
+                .save(outputIfRegistered(MDBlocks.BONE_BRICKS.item().get()), getItemResource(Items.BONE, "_from_bone_bricks"));
 
         //Ice and Snow Set
         polished(RecipeCategory.BUILDING_BLOCKS, MDBlocks.CUT_PACKED_ICE.item().get(), Items.PACKED_ICE);
@@ -1379,7 +1394,7 @@ public class MDRecipeProvider extends RecipeProvider {
                 .requires(MDItems.MALACHITE.get(), 9)
                 .group("malachite")
                 .unlockedBy(getHasName(MDItems.MALACHITE.get()), has(MDItems.MALACHITE.get()))
-                .save(outputIfRegistered(MDItems.MALACHITE.get(), MDBlocks.MALACHITE_BLOCK.item().get()));
+                .save(outputIfRegistered(MDItems.MALACHITE.get(), MDBlocks.MALACHITE_BLOCK.item().get()), getItemResource(MDItems.MALACHITE.get(), "_from_malachite_block"));
         oneToOneConversionRecipe(MDItems.MALACHITE.get(), MDBlocks.MALACHITE_BLOCK.item().get(), "malachite", 9);
 
         fence(MDBlocks.MALACHITE_FENCE.item().get(), MDBlocks.MALACHITE_BLOCK.item().get(), MDItemTags.C_MALACHITE, 6);
@@ -1395,14 +1410,14 @@ public class MDRecipeProvider extends RecipeProvider {
 
         for(DyeColor color : DyeColor.values()) {
             coloredWool(MDBlocks.WOOL_STAIRS.pick(color).item().get(), MDItemTags.WOOL_STAIRS, Items.DYE.pick(color));
-            coloredWool(MDBlocks.WOOL_SLAB.pick(color).item().get(), MDItemTags.WOOL_SLABS, Items.DYE.pick(color));
+            coloredWool(MDBlocks.WOOL_SLABS.pick(color).item().get(), MDItemTags.WOOL_SLABS, Items.DYE.pick(color));
         }
 
         //Horizontal Panes
 
         horizontalPane(MDBlocks.HORIZONTAL_GLASS_PANE.item().get(), Items.GLASS_PANE, Items.GLASS);
         for (DyeColor color : DyeColor.values()) {
-            horizontalPane(MDBlocks.DYED_HORIZONTAL_GLASS_PANE.pick(color).item().get(), Items.STAINED_GLASS_PANE.pick(color), Items.GLASS);
+            horizontalPane(MDBlocks.DYED_HORIZONTAL_GLASS_PANES.pick(color).item().get(), Items.STAINED_GLASS_PANE.pick(color), Items.GLASS);
         }
 
         //Colored Lamps
@@ -1410,7 +1425,21 @@ public class MDRecipeProvider extends RecipeProvider {
         for (DyeColor color : DyeColor.values()) {
             coloredLamps(MDBlocks.DYED_LAMPS.pick(color).item().get(), MDItemTags.LAMPS, Items.DYE.pick(color));
             coloredLamps(MDBlocks.DYED_LAMP_STAIRS.pick(color).item().get(), MDItemTags.LAMP_STAIRS, Items.DYE.pick(color));
-            coloredLamps(MDBlocks.DYED_LAMP_SLAB.pick(color).item().get(), MDItemTags.LAMP_SLABS, Items.DYE.pick(color));
+            coloredLamps(MDBlocks.DYED_LAMP_SLABS.pick(color).item().get(), MDItemTags.LAMP_SLABS, Items.DYE.pick(color));
+        }
+
+        for (DyeColor color : DyeColor.values()) {
+            shaped(RecipeCategory.DECORATIONS, MDBlocks.DYED_GLOWING_RODS.pick(color).item().get(), 4)
+                    .define('r', Items.BLAZE_ROD).define('c', Items.POPPED_CHORUS_FRUIT).define('d', Items.DYE.pick(color))
+                    .pattern("drd")
+                    .pattern("dcd")
+                    .unlockedBy(getHasName(Items.CHORUS_FRUIT), this.has(Items.POPPED_CHORUS_FRUIT))
+                    .save(outputIfRegistered(MDBlocks.DYED_GLOWING_RODS.pick(color).item().get()), getItemResource(MDBlocks.DYED_GLOWING_RODS.pick(color).item().get()));
+            shapeless(RecipeCategory.DECORATIONS, MDBlocks.DYED_GLOWING_RODS.pick(color).item().get())
+                    .requires(MDItemTags.GLOWING_RODS)
+                    .requires(Items.DYE.pick(color))
+                    .unlockedBy(getHasName(Items.END_ROD), this.has(MDItemTags.GLOWING_RODS))
+                    .save(outputIfRegistered(MDBlocks.DYED_GLOWING_RODS.pick(color).item().get()), getItemResource(MDBlocks.DYED_GLOWING_RODS.pick(color).item().get(), "_from_dyeing"));
         }
 
         //Biome Staff
@@ -1420,62 +1449,74 @@ public class MDRecipeProvider extends RecipeProvider {
                 .pattern("oeo")
                 .pattern("lol")
                 .unlockedBy(getHasName(Items.ENDER_PEARL), this.has(Items.ENDER_PEARL))
-                .save(outputIfRegistered(MDItems.BIOME_CRYSTAL.get()));
+                .save(outputIfRegistered(MDItems.BIOME_CRYSTAL.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.BIOME_CRYSTAL.get()));
         shaped(RecipeCategory.TOOLS, MDItems.BASIC_BIOME_STAFF_BASE.get())
                 .define('n', Tags.Items.INGOTS_IRON).define('a', Tags.Items.GEMS_LAPIS)
                 .pattern(" an")
                 .pattern(" na")
                 .pattern("n  ")
                 .unlockedBy(getHasName(Items.ENDER_PEARL), this.has(Items.ENDER_PEARL))
-                .save(outputIfRegistered(MDItems.BASIC_BIOME_STAFF_BASE.get()));
+                .save(outputIfRegistered(MDItems.BASIC_BIOME_STAFF_BASE.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.BASIC_BIOME_STAFF_BASE.get()));
         shaped(RecipeCategory.TOOLS, MDItems.BASIC_BIOME_STAFF.get())
                 .define('b', MDItems.BASIC_BIOME_STAFF_BASE.get()).define('c', MDItems.BIOME_CRYSTAL.get())
                 .pattern(" c")
                 .pattern("b ")
                 .unlockedBy(getHasName(Items.ENDER_PEARL), this.has(Items.ENDER_PEARL))
-                .save(outputIfRegistered(MDItems.ADVANCED_BIOME_STAFF.get()));
+                .save(outputIfRegistered(MDItems.ADVANCED_BIOME_STAFF.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.BASIC_BIOME_STAFF.get()));
         shaped(RecipeCategory.TOOLS, MDItems.ADVANCED_BIOME_STAFF_BASE.get())
                 .define('n', Tags.Items.INGOTS_GOLD).define('a', Tags.Items.GEMS_EMERALD)
                 .pattern(" an")
                 .pattern(" na")
                 .pattern("n  ")
                 .unlockedBy(getHasName(Items.ENDER_PEARL), this.has(Items.ENDER_PEARL))
-                .save(outputIfRegistered(MDItems.ADVANCED_BIOME_STAFF_BASE.get()));
+                .save(outputIfRegistered(MDItems.ADVANCED_BIOME_STAFF_BASE.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.ADVANCED_BIOME_STAFF_BASE.get()));
         shaped(RecipeCategory.TOOLS, MDItems.ADVANCED_BIOME_STAFF.get())
                 .define('b', MDItems.ADVANCED_BIOME_STAFF_BASE.get()).define('c', MDItems.BIOME_CRYSTAL.get())
                 .pattern(" c")
                 .pattern("b ")
                 .unlockedBy(getHasName(Items.ENDER_PEARL), this.has(Items.ENDER_PEARL))
-                .save(outputIfRegistered(MDItems.ADVANCED_BIOME_STAFF.get()));
+                .save(outputIfRegistered(MDItems.ADVANCED_BIOME_STAFF.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.ADVANCED_BIOME_STAFF.get()));
         shaped(RecipeCategory.TOOLS, MDItems.GREATER_BIOME_STAFF_BASE.get())
                 .define('n', Tags.Items.INGOTS_NETHERITE).define('a', Tags.Items.GEMS_AMETHYST)
                 .pattern(" an")
                 .pattern(" na")
                 .pattern("n  ")
                 .unlockedBy(getHasName(Items.ENDER_PEARL), this.has(Items.ENDER_PEARL))
-                .save(outputIfRegistered(MDItems.GREATER_BIOME_STAFF_BASE.get()));
+                .save(outputIfRegistered(MDItems.GREATER_BIOME_STAFF_BASE.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.GREATER_BIOME_STAFF_BASE.get()));
         shaped(RecipeCategory.TOOLS, MDItems.GREATER_BIOME_STAFF.get())
                 .define('b', MDItems.GREATER_BIOME_STAFF_BASE.get()).define('c', MDItems.BIOME_CRYSTAL.get())
                 .pattern(" c")
                 .pattern("b ")
                 .unlockedBy(getHasName(Items.NETHERITE_INGOT), this.has(Tags.Items.INGOTS_NETHERITE))
-                .save(outputIfRegistered(MDItems.GREATER_BIOME_STAFF.get()));
+                .save(outputIfRegistered(MDItems.GREATER_BIOME_STAFF.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.GREATER_BIOME_STAFF.get()));
         SmithingTransformRecipeBuilder.smithing(
-                Ingredient.of(Items.CRYING_OBSIDIAN.asItem()),
-                Ingredient.of(MDItems.GREATER_BIOME_STAFF.get()),
-                Ingredient.of(Items.AMETHYST_SHARD),
-                RecipeCategory.TOOLS,
-                MDItems.LEGENDARY_BIOME_STAFF.get())
+                        Ingredient.of(Blocks.CRYING_OBSIDIAN.asItem()),
+                        Ingredient.of(MDItems.GREATER_BIOME_STAFF.get()),
+                        Ingredient.of(Items.AMETHYST_SHARD),
+                        RecipeCategory.TOOLS,
+                        MDItems.LEGENDARY_BIOME_STAFF.get())
                 .unlocks(getHasName(MDItems.GREATER_BIOME_STAFF.get()), this.has(MDItems.GREATER_BIOME_STAFF.get()))
-                .save(outputIfRegistered(MDItems.LEGENDARY_BIOME_STAFF.get()), ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(
-                        Constants.MOD_ID, MDItems.GREATER_BIOME_STAFF.get().getDescriptionId() + "_from_smithing")));
+                .save(outputIfRegistered(MDItems.LEGENDARY_BIOME_STAFF.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled")),
+                        getItemResource(MDItems.LEGENDARY_BIOME_STAFF.get(), "_from_smithing"));
         shapeless(RecipeCategory.MISC, MDItems.POWDERED_BIOME_CATALYST.get())
                 .requires(Items.CLAY_BALL)
                 .requires(MDItems.MALACHITE.get(), 4)
                 .requires(Items.CHORUS_FRUIT, 4)
                 .unlockedBy(getHasName(Items.CHORUS_FRUIT), this.has(Items.CHORUS_FRUIT))
-                .save(outputIfRegistered(MDItems.POWDERED_BIOME_CATALYST.get()));
-        smelting(MDItems.BIOME_CATALYST.get(), MDItems.POWDERED_BIOME_CATALYST.get(), RecipeCategory.MISC, CookingBookCategory.MISC, 1.0F, 200, Items.NETHERITE_INGOT);
+                .save(outputIfRegistered(MDItems.POWDERED_BIOME_CATALYST.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled"), new ModuleEnabledCondition("biome_catalyst_required")),
+                        getItemResource(MDItems.POWDERED_BIOME_CATALYST.get()));
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(MDItems.POWDERED_BIOME_CATALYST.get()), RecipeCategory.MISC, CookingBookCategory.MISC, MDItems.BIOME_CATALYST.get(), 1.0F, 200)
+                .group("misc")
+                .unlockedBy(getHasName(Items.CHORUS_FRUIT), this.has(Items.CHORUS_FRUIT))
+                .save(this.outputIfRegistered(MDItems.BIOME_CATALYST.get(), MDItems.POWDERED_BIOME_CATALYST.get()).withConditions(new ModuleEnabledCondition("biome_staff_enabled"), new ModuleEnabledCondition("biome_catalyst_required")),
+                        getItemResource(MDItems.BIOME_CATALYST.get()));
 
         //BOPCompat
 
@@ -1490,6 +1531,14 @@ public class MDRecipeProvider extends RecipeProvider {
         //Black Sandstone Set
         fence(MDCompatBOPBlocks.BLACK_SANDSTONE_TILE_FENCE.item().get(), MDCompatBOPBlocks.BLACK_SANDSTONE_TILES.item().get(), BOPBlocks.BLACK_SANDSTONE, 6);
         fenceGate(MDCompatBOPBlocks.BLACK_SANDSTONE_TILE_FENCE_GATE.item().get(), MDCompatBOPBlocks.BLACK_SANDSTONE_TILES.item().get(), BOPBlocks.BLACK_SANDSTONE, 2);
+
+        //Sphalerite Set
+        polished(RecipeCategory.BUILDING_BLOCKS, MDCompatBOPBlocks.SPHALERITE_TILES.item().get(), BOPBlocks.SPHALERITE_BRICKS);
+        fence(MDCompatBOPBlocks.SPHALERITE_TILE_FENCE.item().get(), MDCompatBOPBlocks.SPHALERITE_TILES.item().get(), BOPBlocks.SPHALERITE, 6);
+        fenceGate(MDCompatBOPBlocks.SPHALERITE_TILE_FENCE_GATE.item().get(), MDCompatBOPBlocks.SPHALERITE_TILES.item().get(), BOPBlocks.SPHALERITE, 2);
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatBOPBlocks.SPHALERITE_TILES.item().get(), BOPBlocks.SPHALERITE);
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatBOPBlocks.SPHALERITE_TILES.item().get(), BOPBlocks.POLISHED_SPHALERITE);
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatBOPBlocks.SPHALERITE_TILES.item().get(), BOPBlocks.SPHALERITE_BRICKS);
 
         //Orpiment Set
         polished(RecipeCategory.BUILDING_BLOCKS, MDCompatBOPBlocks.ORPIMENT_TILES.item().get(), BOPBlocks.ORPIMENT_BRICKS);
@@ -1643,10 +1692,10 @@ public class MDRecipeProvider extends RecipeProvider {
 //        mossy(MDCompatNSBlocks.MOSSY_POLISHED_CHERT.item().get(), NSBlocks.CHERT.getPolished().asItem());
 //        mossy(MDCompatNSBlocks.MOSSY_CHERT_BRICKS.item().get(), NSBlocks.CHERT.getBricks().asItem());
 //        mossy(MDCompatNSBlocks.MOSSY_CHERT_TILES.item().get(), NSBlocks.CHERT.getTiles().asItem());
-//        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_CHERT.item().get());
-//        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_POLISHED_CHERT.item().get());
-//        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_CHERT_BRICKS.item().get());
-//        this.stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_CHERT_TILES.item().get());
+//        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_CHERT.item().get());
+//        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_POLISHED_CHERT.item().get());
+//        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_CHERT_BRICKS.item().get());
+//        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), MDCompatNSBlocks.MOSSY_CHERT_TILES.item().get());
 //        smelting(MDCompatNSBlocks.MOSSY_CHERT.item().get(), MDCompatNSBlocks.MOSSY_COBBLED_CHERT.item().get(), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, 0.5F, 200);
 //        fence(MDCompatNSBlocks.MOSSY_CHERT_TILE_FENCE.item().get(), MDCompatNSBlocks.MOSSY_CHERT_TILES.item().get(), MDCompatNSBlocks.MOSSY_CHERT.item().get(), 6);
 //        fenceGate(MDCompatNSBlocks.MOSSY_CHERT_TILE_FENCE_GATE.item().get(), MDCompatNSBlocks.MOSSY_CHERT_TILES.item().get(), MDCompatNSBlocks.MOSSY_CHERT.item().get(), 2);
@@ -1657,7 +1706,6 @@ public class MDRecipeProvider extends RecipeProvider {
 
     }
 
-    @SuppressWarnings("DataFlowIssue")
     @Override
     protected void generateForEnabledBlockFamilies(FeatureFlagSet enabledFeatures) {
         MDBlockFamilies.getAllFamilies()

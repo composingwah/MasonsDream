@@ -23,5 +23,14 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/quartz_pressure_plate"
+  "random_sequence": "masons_dream:blocks/quartz_pressure_plate",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:block",
+      "values": [
+        "masons_dream:quartz_pressure_plate"
+      ]
+    }
+  ]
 }

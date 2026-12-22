@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_sphalerite_pressure_plate"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "biomesoplenty:polished_sphalerite"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "masons_dream:polished_sphalerite_pressure_plate"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:polished_sphalerite_pressure_plate"
+      ]
+    }
+  ]
+}

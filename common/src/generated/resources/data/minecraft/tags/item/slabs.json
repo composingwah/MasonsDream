@@ -937,6 +937,10 @@
       "required": false
     },
     {
+      "id": "masons_dream:sphalerite_tile_slab",
+      "required": false
+    },
+    {
       "id": "masons_dream:orpiment_tile_slab",
       "required": false
     },

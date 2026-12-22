@@ -91,6 +91,10 @@ public class MDItemTags {
     public static final TagKey<Item> LAMPS = create("lamps");
     public static final TagKey<Item> LAMP_STAIRS = create("lamp_stairs");
     public static final TagKey<Item> LAMP_SLABS = create("lamp_slabs");
+    public static final TagKey<Item> GLOWING_RODS = create("glowing_rods");
+
+    public static final TagKey<Item> BIOME_STAFF_ITEM = create("biome_staff_item");
+    public static final TagKey<Item> BIOME_CATALYST_ITEM = create("biome_catalyst_item");
 
     public static TagKey<Item> create(String name) {
         TagKey<Item> key = TagKey.create(Registries.ITEM, Constants.id(name));

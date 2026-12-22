@@ -97,7 +97,7 @@ public final class MDFeatureProvider {
         context.register(MDWorldGenFeatures.STONE_VARIANTS, new ConfiguredFeature<>(
                 MDFeatureTypes.CUSTOM_STONE_GENERATION_FEATURE.get(),
            new MDCustomStoneGenerationConfig(
-                   blocks.getOrThrow(BlockTags.BASE_STONE_OVERWORLD),
+                   blocks.getOrThrow(MDBlockTags.STONE_VARIANTS_REPLACEABLE),
                    List.of(
                            new MDCustomStoneGenerationConfig.StoneTarget(
                                    Blocks.DRIPSTONE_BLOCK.defaultBlockState(),

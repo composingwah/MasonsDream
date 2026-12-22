@@ -399,15 +399,39 @@ public final class MDCompatBOPBlocks {
     public static final BlockWithItemRegistryHandle<MDFenceGateBlock> BLACK_SANDSTONE_TILE_FENCE_GATE =
             fenceGate("black_sandstone_tile_fence_gate", () -> MDCompatBOPBlocks.BLACK_SANDSTONE_TILES.block().get(), MDWoodTypes.STONE);
 
-    //orpiment Blocks
+    //Sphalerite Blocks
 
+    public static final BlockWithItemRegistryHandle<MDButtonBlock> POLISHED_SPHALERITE_BUTTON =
+            button("polished_sphalerite_button", () -> BOPBlocks.POLISHED_SPHALERITE, MDBlockSetTypes.CALCITE);
+    public static final BlockWithItemRegistryHandle<MDPressurePlateBlock> POLISHED_SPHALERITE_PRESSURE_PLATE =
+            pressurePlate("polished_sphalerite_pressure_plate", () -> BOPBlocks.POLISHED_SPHALERITE, MDBlockSetTypes.CALCITE);
+
+    public static final BlockWithItemRegistryHandle<MDBlock> SPHALERITE_TILES =
+            block("sphalerite_tiles", BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GLOW_LICHEN)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .sound(SoundType.CALCITE)
+                    .requiresCorrectToolForDrops()
+                    .strength(1.0F)
+            );
+    public static final BlockWithItemRegistryHandle<MDStairBlock> SPHALERITE_TILE_STAIRS =
+            stairs("sphalerite_tile_stairs", () -> MDCompatBOPBlocks.SPHALERITE_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDSlabBlock> SPHALERITE_TILE_SLAB =
+            slab("sphalerite_tile_slab", () -> MDCompatBOPBlocks.SPHALERITE_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDWallBlock> SPHALERITE_TILE_WALL =
+            wall("sphalerite_tile_wall", () -> MDCompatBOPBlocks.SPHALERITE_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceBlock> SPHALERITE_TILE_FENCE =
+            fence("sphalerite_tile_fence", () -> MDCompatBOPBlocks.SPHALERITE_TILES.block().get());
+    public static final BlockWithItemRegistryHandle<MDFenceGateBlock> SPHALERITE_TILE_FENCE_GATE =
+            fenceGate("sphalerite_tile_fence_gate", () -> MDCompatBOPBlocks.SPHALERITE_TILES.block().get(), MDWoodTypes.CALCITE);
+
+    //Orpiment Blocks
 
     public static final BlockWithItemRegistryHandle<MDButtonBlock> POLISHED_ORPIMENT_BUTTON =
             button("polished_orpiment_button", () -> BOPBlocks.POLISHED_ORPIMENT, MDBlockSetTypes.STONES);
     public static final BlockWithItemRegistryHandle<MDPressurePlateBlock> POLISHED_ORPIMENT_PRESSURE_PLATE =
             pressurePlate("polished_orpiment_pressure_plate", () -> BOPBlocks.POLISHED_ORPIMENT, MDBlockSetTypes.STONES);
 
-    //TODO: Change texture
     public static final BlockWithItemRegistryHandle<MDBlock> ORPIMENT_TILES =
             block("orpiment_tiles", BlockBehaviour.Properties.of()
                     .instrument(NoteBlockInstrument.BASEDRUM)
@@ -425,8 +449,6 @@ public final class MDCompatBOPBlocks {
             fence("orpiment_tile_fence", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get());
     public static final BlockWithItemRegistryHandle<MDFenceGateBlock> ORPIMENT_TILE_FENCE_GATE =
             fenceGate("orpiment_tile_fence_gate", () -> MDCompatBOPBlocks.ORPIMENT_TILES.block().get(), MDWoodTypes.STONE);
-
-    //TODO: ADD Sphalerite compat blocks
 
     //Rose Quartz Blocks
 

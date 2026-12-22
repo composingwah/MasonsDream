@@ -23,5 +23,14 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/citrine_block"
+  "random_sequence": "masons_dream:blocks/citrine_block",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:block",
+      "values": [
+        "masons_dream:citrine_block"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "masons_dream:block/light_gray_glowing_rod",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "masons_dream:block/light_gray_glowing_rod",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "masons_dream:block/light_gray_glowing_rod",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "masons_dream:block/light_gray_glowing_rod",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "masons_dream:block/light_gray_glowing_rod"
+    },
+    "facing=west": {
+      "model": "masons_dream:block/light_gray_glowing_rod",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

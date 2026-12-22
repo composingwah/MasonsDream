@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/inner_stairs",
   "textures": {
-    "bottom": "masons_dream:block/colored_lamps/yellow_lamp",
-    "side": "masons_dream:block/colored_lamps/yellow_lamp",
-    "top": "masons_dream:block/colored_lamps/yellow_lamp"
+    "bottom": "masons_dream:block/colored_blocks/yellow_lamp",
+    "side": "masons_dream:block/colored_blocks/yellow_lamp",
+    "top": "masons_dream:block/colored_blocks/yellow_lamp"
   }
 }

@@ -139,6 +139,20 @@ public final class MDCompatBOPCreativeTabContents {
                 MDCompatBOPBlocks.BLACK_SANDSTONE_TILE_FENCE_GATE.item()
         ));
 
+        addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.POLISHED_SPHALERITE_WALL), List.of(
+                MDCompatBOPBlocks.POLISHED_SPHALERITE_PRESSURE_PLATE.item(),
+                MDCompatBOPBlocks.POLISHED_SPHALERITE_BUTTON.item()
+        ));
+
+        addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.CHISELED_SPHALERITE), List.of(
+                MDCompatBOPBlocks.SPHALERITE_TILES.item(),
+                MDCompatBOPBlocks.SPHALERITE_TILE_STAIRS.item(),
+                MDCompatBOPBlocks.SPHALERITE_TILE_SLAB.item(),
+                MDCompatBOPBlocks.SPHALERITE_TILE_WALL.item(),
+                MDCompatBOPBlocks.SPHALERITE_TILE_FENCE.item(),
+                MDCompatBOPBlocks.SPHALERITE_TILE_FENCE_GATE.item()
+        ));
+
         addAfterToTab(BIOMES_O_PLENTY, () -> new ItemStack(BOPItems.POLISHED_ORPIMENT_WALL), List.of(
                 MDCompatBOPBlocks.POLISHED_ORPIMENT_PRESSURE_PLATE.item(),
                 MDCompatBOPBlocks.POLISHED_ORPIMENT_BUTTON.item()

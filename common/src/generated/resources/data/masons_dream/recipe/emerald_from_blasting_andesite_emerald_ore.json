@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:emerald"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:andesite_emerald_ore"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "experience": 1.0,
+  "group": "emerald_ores_blasting",
+  "ingredient": "masons_dream:andesite_emerald_ore",
+  "result": {
+    "id": "minecraft:emerald"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:emerald"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:andesite_emerald_ore"
+      ]
+    }
+  ]
+}

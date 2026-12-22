@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_granite_tiles"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:granite_tiles"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_granite_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:granite_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:mossy_granite_tiles_from_moss"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_granite_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:mossy_granite_tiles_from_moss"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_granite_tiles"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:granite_tiles"
+      ]
+    }
+  ]
+}

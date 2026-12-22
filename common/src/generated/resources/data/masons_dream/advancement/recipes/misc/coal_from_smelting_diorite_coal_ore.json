@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:coal"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:diorite_coal_ore"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_diorite_coal_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:diorite_coal_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:coal_from_smelting_diorite_coal_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_diorite_coal_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:coal_from_smelting_diorite_coal_ore"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:coal"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:diorite_coal_ore"
+      ]
+    }
+  ]
+}

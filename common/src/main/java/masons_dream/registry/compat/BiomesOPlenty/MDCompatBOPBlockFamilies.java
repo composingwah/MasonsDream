@@ -102,6 +102,17 @@ public class MDCompatBOPBlockFamilies {
             .fence(MDCompatBOPBlocks.BLACK_SANDSTONE_TILE_FENCE.block().get())
             .fenceGate(MDCompatBOPBlocks.BLACK_SANDSTONE_TILE_FENCE_GATE.block().get())
             .generateStonecutterRecipe().getFamily();
+    public static final BlockFamily POLISHED_SPHALERITE = familyBuilder(BOPBlocks.POLISHED_SPHALERITE)
+            .button(MDCompatBOPBlocks.POLISHED_SPHALERITE_BUTTON.block().get())
+            .pressurePlate(MDCompatBOPBlocks.POLISHED_SPHALERITE_PRESSURE_PLATE.block().get())
+            .generateStonecutterRecipe().getFamily();
+    public static final BlockFamily SPHALERITE_TILES = familyBuilder(MDCompatBOPBlocks.SPHALERITE_TILES.block().get())
+            .stairs(MDCompatBOPBlocks.SPHALERITE_TILE_STAIRS.block().get())
+            .slab(MDCompatBOPBlocks.SPHALERITE_TILE_SLAB.block().get())
+            .wall(MDCompatBOPBlocks.SPHALERITE_TILE_WALL.block().get())
+            .fence(MDCompatBOPBlocks.SPHALERITE_TILE_FENCE.block().get())
+            .fenceGate(MDCompatBOPBlocks.SPHALERITE_TILE_FENCE_GATE.block().get())
+            .generateStonecutterRecipe().getFamily();
     public static final BlockFamily POLISHED_ORPIMENT = familyBuilder(BOPBlocks.POLISHED_ORPIMENT)
             .button(MDCompatBOPBlocks.POLISHED_ORPIMENT_BUTTON.block().get())
             .pressurePlate(MDCompatBOPBlocks.POLISHED_ORPIMENT_PRESSURE_PLATE.block().get())

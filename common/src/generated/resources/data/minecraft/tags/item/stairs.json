@@ -961,6 +961,10 @@
       "required": false
     },
     {
+      "id": "masons_dream:sphalerite_tile_stairs",
+      "required": false
+    },
+    {
       "id": "masons_dream:orpiment_tile_stairs",
       "required": false
     },

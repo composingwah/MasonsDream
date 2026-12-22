@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "masons_dream:block/bop_compat/sphalerite_tiles"
+  }
+}

@@ -20,5 +20,21 @@
   "result": {
     "count": 3,
     "id": "masons_dream:orange_horizontal_glass_pane"
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:orange_horizontal_glass_pane"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:orange_stained_glass_pane"
+      ]
+    }
+  ]
 }

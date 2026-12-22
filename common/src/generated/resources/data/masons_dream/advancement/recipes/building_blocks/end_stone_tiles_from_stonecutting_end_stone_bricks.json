@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:end_stone_tiles"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:end_stone_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_end_stone_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:end_stone_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:end_stone_tiles_from_stonecutting_end_stone_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_end_stone_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:end_stone_tiles_from_stonecutting_end_stone_bricks"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:end_stone_tiles"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:end_stone_bricks"
+      ]
+    }
+  ]
+}
