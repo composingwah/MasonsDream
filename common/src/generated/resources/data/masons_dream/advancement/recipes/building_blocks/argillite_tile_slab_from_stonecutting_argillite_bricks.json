@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:argillite_tile_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:argillite_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_argillite_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:argillite_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:argillite_tile_slab_from_stonecutting_argillite_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_argillite_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:argillite_tile_slab_from_stonecutting_argillite_bricks"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:argillite_tile_slab"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:argillite_bricks"
+      ]
+    }
+  ]
+}

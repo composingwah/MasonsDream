@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cobalt_obsidian_tile_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "regions_unexplored:cobalt_obsidian"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "regions_unexplored:cobalt_obsidian",
+  "result": {
+    "id": "masons_dream:cobalt_obsidian_tile_stairs"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cobalt_obsidian_tile_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "regions_unexplored:cobalt_obsidian"
+      ]
+    }
+  ]
+}

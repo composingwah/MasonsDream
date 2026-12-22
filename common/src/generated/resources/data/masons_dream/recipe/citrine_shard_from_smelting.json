@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:citrine_shard"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:amethyst_shard"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.05,
+  "group": "misc",
+  "ingredient": "minecraft:amethyst_shard",
+  "result": {
+    "id": "masons_dream:citrine_shard"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:citrine_shard"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:amethyst_shard"
+      ]
+    }
+  ]
+}

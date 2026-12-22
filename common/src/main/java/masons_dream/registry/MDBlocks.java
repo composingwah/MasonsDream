@@ -156,6 +156,18 @@ public final class MDBlocks {
                         .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))), type)
         );
     }
+    @SuppressWarnings("deprecation")
+    static BlockWithItemRegistryHandle<MDRodBlock> rodBlock(String color) {
+        return Services.REGISTRY.registerBlockWithItem(color + "_glowing_rod", properties ->
+                        new MDRodBlock(properties
+                                .forceSolidOff()
+                                .instabreak()
+                                .lightLevel((_) -> 14)
+                                .sound(SoundType.WOOD)
+                                .noOcclusion()
+                        )
+                );
+    }
 
     static BlockWithItemRegistryHandle<MDExperienceBlock> ores(String name, IntProvider intProvider, float strength) {
         //Gives ores different properties depending on their source material
@@ -3217,4 +3229,37 @@ public final class MDBlocks {
             slab("magenta_lamp_slab", () -> MDBlocks.MAGENTA_LAMP.block().get());
     public static BlockWithItemRegistryHandle<MDSlabBlock> PINK_LAMP_SLAB =
             slab("pink_lamp_slab", () -> MDBlocks.PINK_LAMP.block().get());
+
+    public static BlockWithItemRegistryHandle<MDRodBlock> WHITE_GLOWING_ROD =
+            rodBlock("white");
+    public static BlockWithItemRegistryHandle<MDRodBlock> LIGHT_GRAY_GLOWING_ROD =
+            rodBlock("light_gray");
+    public static BlockWithItemRegistryHandle<MDRodBlock> GRAY_GLOWING_ROD =
+            rodBlock("gray");
+    public static BlockWithItemRegistryHandle<MDRodBlock> BLACK_GLOWING_ROD =
+            rodBlock("black");
+    public static BlockWithItemRegistryHandle<MDRodBlock> BROWN_GLOWING_ROD =
+            rodBlock("brown");
+    public static BlockWithItemRegistryHandle<MDRodBlock> RED_GLOWING_ROD =
+            rodBlock("red");
+    public static BlockWithItemRegistryHandle<MDRodBlock> ORANGE_GLOWING_ROD =
+            rodBlock("orange");
+    public static BlockWithItemRegistryHandle<MDRodBlock> YELLOW_GLOWING_ROD =
+            rodBlock("yellow");
+    public static BlockWithItemRegistryHandle<MDRodBlock> LIME_GLOWING_ROD =
+            rodBlock("lime");
+    public static BlockWithItemRegistryHandle<MDRodBlock> GREEN_GLOWING_ROD =
+            rodBlock("green");
+    public static BlockWithItemRegistryHandle<MDRodBlock> CYAN_GLOWING_ROD =
+            rodBlock("cyan");
+    public static BlockWithItemRegistryHandle<MDRodBlock> LIGHT_BLUE_GLOWING_ROD =
+            rodBlock("light_blue");
+    public static BlockWithItemRegistryHandle<MDRodBlock> BLUE_GLOWING_ROD =
+            rodBlock("blue");
+    public static BlockWithItemRegistryHandle<MDRodBlock> PURPLE_GLOWING_ROD =
+            rodBlock("purple");
+    public static BlockWithItemRegistryHandle<MDRodBlock> MAGENTA_GLOWING_ROD =
+            rodBlock("magenta");
+    public static BlockWithItemRegistryHandle<MDRodBlock> PINK_GLOWING_ROD =
+            rodBlock("pink");
 }

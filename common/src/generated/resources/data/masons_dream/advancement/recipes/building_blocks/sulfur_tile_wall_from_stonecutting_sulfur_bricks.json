@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:sulfur_tile_wall"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:sulfur_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sulfur_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sulfur_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:sulfur_tile_wall_from_stonecutting_sulfur_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sulfur_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:sulfur_tile_wall_from_stonecutting_sulfur_bricks"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:sulfur_tile_wall"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:sulfur_bricks"
+      ]
+    }
+  ]
+}

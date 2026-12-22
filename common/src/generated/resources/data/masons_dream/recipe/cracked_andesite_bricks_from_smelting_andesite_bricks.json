@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cracked_andesite_bricks"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:andesite_bricks"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "masons_dream:andesite_bricks",
+  "result": {
+    "id": "masons_dream:cracked_andesite_bricks"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cracked_andesite_bricks"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:andesite_bricks"
+      ]
+    }
+  ]
+}

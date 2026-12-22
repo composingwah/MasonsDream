@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cinnabar_tile_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:polished_cinnabar"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_cinnabar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:polished_cinnabar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:cinnabar_tile_stairs_from_stonecutting_polished_cinnabar"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_cinnabar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:cinnabar_tile_stairs_from_stonecutting_polished_cinnabar"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cinnabar_tile_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:polished_cinnabar"
+      ]
+    }
+  ]
+}

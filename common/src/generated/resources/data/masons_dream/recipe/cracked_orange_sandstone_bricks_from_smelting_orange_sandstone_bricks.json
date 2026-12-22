@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cracked_orange_sandstone_bricks"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:orange_sandstone_bricks"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "masons_dream:orange_sandstone_bricks",
+  "result": {
+    "id": "masons_dream:cracked_orange_sandstone_bricks"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cracked_orange_sandstone_bricks"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:orange_sandstone_bricks"
+      ]
+    }
+  ]
+}

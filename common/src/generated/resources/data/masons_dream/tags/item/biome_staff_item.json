@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:biome_crystal",
+      "required": false
+    },
+    {
+      "id": "masons_dream:basic_biome_staff_base",
+      "required": false
+    },
+    {
+      "id": "masons_dream:basic_biome_staff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:advanced_biome_staff_base",
+      "required": false
+    },
+    {
+      "id": "masons_dream:advanced_biome_staff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:greater_biome_staff_base",
+      "required": false
+    },
+    {
+      "id": "masons_dream:greater_biome_staff",
+      "required": false
+    },
+    {
+      "id": "masons_dream:legendary_biome_staff",
+      "required": false
+    },
+    {
+      "id": "#masons_dream:biome_catalyst_item",
+      "required": false
+    }
+  ]
+}

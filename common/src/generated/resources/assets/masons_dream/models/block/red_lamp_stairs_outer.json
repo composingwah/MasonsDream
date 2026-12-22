@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/outer_stairs",
   "textures": {
-    "bottom": "masons_dream:block/colored_lamps/red_lamp",
-    "side": "masons_dream:block/colored_lamps/red_lamp",
-    "top": "masons_dream:block/colored_lamps/red_lamp"
+    "bottom": "masons_dream:block/colored_blocks/red_lamp",
+    "side": "masons_dream:block/colored_blocks/red_lamp",
+    "top": "masons_dream:block/colored_blocks/red_lamp"
   }
 }

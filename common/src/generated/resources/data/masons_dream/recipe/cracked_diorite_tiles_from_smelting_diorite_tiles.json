@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cracked_diorite_tiles"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:diorite_tiles"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "masons_dream:diorite_tiles",
+  "result": {
+    "id": "masons_dream:cracked_diorite_tiles"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cracked_diorite_tiles"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:diorite_tiles"
+      ]
+    }
+  ]
+}

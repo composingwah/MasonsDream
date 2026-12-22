@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import masons_dream.blocks.MDWallBlock;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class MDCryingObsidianWallBlock extends MDWallBlock {
 
@@ -38,13 +40,50 @@ public class MDCryingObsidianWallBlock extends MDWallBlock {
             if (dir != Direction.UP) {
                 BlockPos relativePos = pos.relative(dir);
                 BlockState blockState = level.getBlockState(relativePos);
-                if (!state.canOcclude() || !blockState.isFaceSturdy(level, relativePos, dir.getOpposite())) {
+                if (!blockState.isFaceSturdy(level, relativePos, dir.getOpposite())) {
                     double xOffset = dir.getStepX() == 0 ? random.nextDouble() : (double) 0.5F + (double) dir.getStepX() * 0.6;
                     double yOffset = dir.getStepY() == 0 ? random.nextDouble() : (double) 0.5F + (double) dir.getStepY() * 0.6;
                     double zOffset = dir.getStepZ() == 0 ? random.nextDouble() : (double) 0.5F + (double) dir.getStepZ() * 0.6;
+
+                    VoxelShape shape = state.getShape(level, pos);
+
+                    if (dir == Direction.DOWN) {
+                        if (!insideVoxelShape(shape, xOffset, yOffset + 0.1, zOffset)) return;
+                    } else if (dir == Direction.NORTH) {
+                        if (insideVoxelShape(shape, xOffset, yOffset, zOffset + 0.1)) return;
+                        else if (insideVoxelShape(shape, xOffset, yOffset, zOffset + 0.35)) zOffset = 0.1875;
+                        else if (insideVoxelShape(shape, xOffset, yOffset, zOffset + 0.4125)) zOffset = 0.25;
+                        else return;
+                    } else if (dir == Direction.EAST) {
+                        if (insideVoxelShape(shape, xOffset - 0.1, yOffset, zOffset)) return;
+                        else if (insideVoxelShape(shape, xOffset - 0.35, yOffset, zOffset)) xOffset = 0.8125;
+                        else if (insideVoxelShape(shape, xOffset - 0.4125, yOffset, zOffset)) xOffset = 0.75;
+                        else return;
+                    } else if (dir == Direction.SOUTH) {
+                        if (insideVoxelShape(shape, xOffset, yOffset, zOffset - 0.1)) return;
+                        else if (insideVoxelShape(shape, xOffset, yOffset, zOffset - 0.35)) zOffset = 0.8125;
+                        else if (insideVoxelShape(shape, xOffset, yOffset, zOffset - 0.4125)) zOffset = 0.75;
+                        else return;
+                    } else if (dir == Direction.WEST) {
+                        if (insideVoxelShape(shape, xOffset + 0.1, yOffset, zOffset)) return;
+                        else if (insideVoxelShape(shape, xOffset + 0.35, yOffset, zOffset)) xOffset = 0.1875;
+                        else if (insideVoxelShape(shape, xOffset + 0.4125, yOffset, zOffset)) xOffset = 0.25;
+                        else return;
+                    }
+
+                    VoxelShape neighborShape = blockState.getShape(level, relativePos);
+                    if (insideVoxelShape(neighborShape, xOffset + dir.getStepX(), yOffset + dir.getStepY(), zOffset + dir.getStepZ())) return;
+
                     level.addParticle(ParticleTypes.DRIPPING_OBSIDIAN_TEAR, (double) pos.getX() + xOffset, (double) pos.getY() + yOffset, (double) pos.getZ() + zOffset, 0.0F, 0.0F, 0.0F);
                 }
             }
         }
+    }
+
+    private boolean insideVoxelShape(VoxelShape shape, double xPos, double yPos, double zPos) {
+        for (AABB aabb : shape.toAabbs()) {
+            if (aabb.inflate(0.001).contains(xPos, yPos, zPos)) return true;
+        }
+        return false;
     }
 }

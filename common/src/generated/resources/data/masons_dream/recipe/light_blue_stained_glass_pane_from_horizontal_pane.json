@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:light_blue_horizontal_glass_pane"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:light_blue_stained_glass_pane"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "horizontal_panes_reverse",
+  "key": {
+    "p": "masons_dream:light_blue_horizontal_glass_pane"
+  },
+  "pattern": [
+    "p",
+    "p",
+    "p"
+  ],
+  "result": {
+    "count": 3,
+    "id": "minecraft:light_blue_stained_glass_pane"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:light_blue_horizontal_glass_pane"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:light_blue_stained_glass_pane"
+      ]
+    }
+  ]
+}

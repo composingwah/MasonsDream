@@ -1,7 +1,7 @@
 {
   "type": "masons_dream:custom_stone_generation_feature",
   "config": {
-    "replaceable": "#minecraft:base_stone_overworld",
+    "replaceable": "#masons_dream:stone_variants_replaceable",
     "targets": [
       {
         "density": 0.1,

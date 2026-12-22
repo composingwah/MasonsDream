@@ -26,6 +26,20 @@ public final class MDCreativeTabContents {
     private MDCreativeTabContents() {
     }
 
+    @SuppressWarnings({"RedundantIfStatement"})
+    public static boolean removeItemsFromTabs() {
+        if (MDConfigAccess.biomeStaffDisabled()) return true;
+        if (!MDConfigAccess.biomeStaffRequiresCatalyst()) return true;
+        return false;
+    }
+
+    @SuppressWarnings("RedundantIfStatement")
+    public static boolean itemDisabled(ItemStack itemStack) {
+        if (MDConfigAccess.biomeStaffDisabled() && itemStack.is(MDItemTags.BIOME_STAFF_ITEM)) return true;
+        else if (!MDConfigAccess.biomeStaffRequiresCatalyst() && itemStack.is(MDItemTags.BIOME_CATALYST_ITEM)) return true;
+        return false;
+    }
+
     static ResourceKey<CreativeModeTab> vanillaTab(String name) {
         return ResourceKey.create(Registries.CREATIVE_MODE_TAB,
                 Identifier.withDefaultNamespace(name));
@@ -1231,6 +1245,29 @@ public final class MDCreativeTabContents {
                 MDBlocks.PURPLE_LAMP_SLAB.item(),
                 MDBlocks.MAGENTA_LAMP_SLAB.item(),
                 MDBlocks.PINK_LAMP_SLAB.item()
+        ));
+
+        Services.REGISTRY.addToCreativeTab(COLORED_BLOCKS, IRegistryHelper.TabInsertion.AFTER, () -> new ItemStack(MDBlocks.PINK_LAMP_SLAB.item().get()), List.of(
+                () -> new ItemStack(Items.END_ROD)
+        ));
+
+        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.END_ROD), List.of(
+                MDBlocks.WHITE_GLOWING_ROD.item(),
+                MDBlocks.LIGHT_GRAY_GLOWING_ROD.item(),
+                MDBlocks.GRAY_GLOWING_ROD.item(),
+                MDBlocks.BLACK_GLOWING_ROD.item(),
+                MDBlocks.BROWN_GLOWING_ROD.item(),
+                MDBlocks.RED_GLOWING_ROD.item(),
+                MDBlocks.ORANGE_GLOWING_ROD.item(),
+                MDBlocks.YELLOW_GLOWING_ROD.item(),
+                MDBlocks.LIME_GLOWING_ROD.item(),
+                MDBlocks.GREEN_GLOWING_ROD.item(),
+                MDBlocks.CYAN_GLOWING_ROD.item(),
+                MDBlocks.LIGHT_BLUE_GLOWING_ROD.item(),
+                MDBlocks.BLUE_GLOWING_ROD.item(),
+                MDBlocks.PURPLE_GLOWING_ROD.item(),
+                MDBlocks.MAGENTA_GLOWING_ROD.item(),
+                MDBlocks.PINK_GLOWING_ROD.item()
         ));
 
         //Natural Blocks

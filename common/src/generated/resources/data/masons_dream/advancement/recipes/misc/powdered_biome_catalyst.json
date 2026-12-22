@@ -3,6 +3,14 @@
     {
       "type": "neoforge:registered",
       "value": "masons_dream:powdered_biome_catalyst"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "biome_catalyst_required"
     }
   ],
   "parent": "minecraft:recipes/root",
@@ -42,6 +50,14 @@
       "values": [
         "masons_dream:powdered_biome_catalyst"
       ]
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "biome_catalyst_required"
     }
   ]
 }

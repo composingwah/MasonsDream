@@ -24,5 +24,14 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "masons_dream:blocks/chiseled_polished_gilded_blackstone"
+  "random_sequence": "masons_dream:blocks/chiseled_polished_gilded_blackstone",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:block",
+      "values": [
+        "masons_dream:chiseled_polished_gilded_blackstone"
+      ]
+    }
+  ]
 }

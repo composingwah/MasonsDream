@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:redstone"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:diorite_redstone_ore"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "redstone_ores_blasting",
+  "ingredient": "masons_dream:diorite_redstone_ore",
+  "result": {
+    "id": "minecraft:redstone"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:redstone"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:diorite_redstone_ore"
+      ]
+    }
+  ]
+}

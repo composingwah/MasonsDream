@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_cobbled_chert"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cobbled_chert"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "making_mossy",
+  "ingredients": [
+    "minecraft:stone",
+    [
+      "minecraft:moss_block",
+      "minecraft:vine"
+    ]
+  ],
+  "result": {
+    "id": "masons_dream:mossy_cobbled_chert"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_cobbled_chert"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cobbled_chert"
+      ]
+    }
+  ]
+}

@@ -493,7 +493,19 @@ public class MDBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.BATS_SPAWNABLE_ON)
                 .addOptional(Blocks.CALCITE)
                 .addOptional(Blocks.DRIPSTONE_BLOCK)
-                .addOptionalTag(MDBlockTags.MOSSY_STONES);
+                .addOptionalTag(MDBlockTags.MOSSY_STONES)
+                .addOptional(Blocks.AMETHYST_BLOCK)
+                .addOptional(MDBlocks.CITRINE_BLOCK.block().get())
+                .addOptional(MDBlocks.RAW_EMERALD.block().get())
+                .addOptional(MDBlocks.PRISMARINE_CRYSTAL_BLOCK.block().get())
+                .addOptionalTag(MDBlockTags.MOSSY_STONES)
+                .addOptionalTag(Tags.Blocks.ORES)
+                .addOptionalTag(Tags.Blocks.BUDDING_BLOCKS)
+                .addOptionalTag(Tags.Blocks.BUDS)
+                .addOptionalTag(Tags.Blocks.CLUSTERS);
+        tag(MDBlockTags.STONE_VARIANTS_REPLACEABLE)
+                .addOptional(Blocks.STONE)
+                .addOptional(Blocks.DEEPSLATE);
         tag(MDBlockTags.STONES_OVERWORLD)
                 .addOptionalTag(BlockTags.BASE_STONE_OVERWORLD)
                 .addOptionalTag(MDBlockTags.MOSSY_STONES)
@@ -650,16 +662,6 @@ public class MDBlockTagProvider extends BlockTagsProvider {
                 .addOptionalTag(BlockTags.GEODE_INVALID_BLOCKS);
         tag(BlockTags.MOSS_REPLACEABLE)
                 .addOptionalTag(MDBlockTags.MOSSY_STONES);
-        tag(BlockTags.BATS_SPAWNABLE_ON)
-                .addOptional(Blocks.AMETHYST_BLOCK)
-                .addOptional(MDBlocks.CITRINE_BLOCK.block().get())
-                .addOptional(MDBlocks.RAW_EMERALD.block().get())
-                .addOptional(MDBlocks.PRISMARINE_CRYSTAL_BLOCK.block().get())
-                .addOptionalTag(MDBlockTags.MOSSY_STONES)
-                .addOptionalTag(Tags.Blocks.ORES)
-                .addOptionalTag(Tags.Blocks.BUDDING_BLOCKS)
-                .addOptionalTag(Tags.Blocks.BUDS)
-                .addOptionalTag(Tags.Blocks.CLUSTERS);
         tag(BlockTags.SUPPORTS_AZALEA)
                 .addOptionalTag(MDBlockTags.MOSSY_STONES);
         tag(BlockTags.SUPPORTS_BIG_DRIPLEAF)

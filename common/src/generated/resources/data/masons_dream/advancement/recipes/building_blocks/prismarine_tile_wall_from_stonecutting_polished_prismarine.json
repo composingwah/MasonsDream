@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:prismarine_tile_wall"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_prismarine"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_prismarine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:polished_prismarine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:prismarine_tile_wall_from_stonecutting_polished_prismarine"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_prismarine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:prismarine_tile_wall_from_stonecutting_polished_prismarine"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:prismarine_tile_wall"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:polished_prismarine"
+      ]
+    }
+  ]
+}

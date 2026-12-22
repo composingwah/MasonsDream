@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "minecraft:lapis_lazuli"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:chiseled_lapis_block"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#masons_dream:lapis_slabs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:lapis_lazuli"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "minecraft:lapis_lazuli"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:chiseled_lapis_block"
+      ]
+    }
+  ]
+}

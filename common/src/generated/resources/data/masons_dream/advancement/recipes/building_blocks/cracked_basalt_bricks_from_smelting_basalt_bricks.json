@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cracked_basalt_bricks"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:basalt_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_basalt_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:basalt_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:cracked_basalt_bricks_from_smelting_basalt_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_basalt_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:cracked_basalt_bricks_from_smelting_basalt_bricks"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cracked_basalt_bricks"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:basalt_bricks"
+      ]
+    }
+  ]
+}

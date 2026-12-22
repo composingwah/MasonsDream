@@ -3,6 +3,10 @@
     {
       "type": "neoforge:registered",
       "value": "masons_dream:basic_biome_staff_base"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
     }
   ],
   "parent": "minecraft:recipes/root",
@@ -42,6 +46,10 @@
       "values": [
         "masons_dream:basic_biome_staff_base"
       ]
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
     }
   ]
 }

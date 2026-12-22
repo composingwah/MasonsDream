@@ -42,20 +42,20 @@ public class MDEnUSLanguageProvider extends LanguageProvider {
 
         if (replaced.startsWith("tag.worldgen.biome.c.")) {
             reformatted = replaced.replace("tag.worldgen.biome.c.", "");
-        } else if (replaced.startsWith("tag.worldgen.biome.masons_dream.")) {
-            reformatted = replaced.replace("tag.worldgen.biome.masons_dream.", "");
+        } else if (replaced.startsWith("tag.worldgen.biome.masons dream.")) {
+            reformatted = replaced.replace("tag.worldgen.biome.masons dream.", "");
         } else if (replaced.startsWith("tag.block.c.")) {
             reformatted = replaced.replace("tag.block.c.", "");
-        } else if (replaced.startsWith("tag.block.masons_dream.")) {
-            reformatted = replaced.replace("tag.block.masons_dream.", "");
+        } else if (replaced.startsWith("tag.block.masons dream.")) {
+            reformatted = replaced.replace("tag.block.masons dream.", "");
         } else if (replaced.startsWith("tag.item.c.")) {
             reformatted = replaced.replace("tag.item.c.", "");
-        } else if (replaced.startsWith("tag.item.masons_dream.")) {
-            reformatted = replaced.replace("tag.item.masons_dream.", "");
-        } else if (replaced.startsWith("item.masons_dream.")) {
-            reformatted = replaced.replace("item.masons_dream.", "");
-        } else if (replaced.startsWith("block.masons_dream.")) {
-            reformatted = replaced.replace("block.masons_dream.", "");
+        } else if (replaced.startsWith("tag.item.masons dream.")) {
+            reformatted = replaced.replace("tag.item.masons dream.", "");
+        } else if (replaced.startsWith("item.masons dream.")) {
+            reformatted = replaced.replace("item.masons dream.", "");
+        } else if (replaced.startsWith("block.masons dream.")) {
+            reformatted = replaced.replace("block.masons dream.", "");
         } else {
             reformatted = replaced.replace('.', ' ');
         }

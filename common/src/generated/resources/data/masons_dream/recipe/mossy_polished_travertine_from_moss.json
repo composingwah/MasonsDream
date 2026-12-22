@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_polished_travertine"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "natures_spirit:polished_travertine"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "making_mossy",
+  "ingredients": [
+    "minecraft:stone",
+    [
+      "minecraft:moss_block",
+      "minecraft:vine"
+    ]
+  ],
+  "result": {
+    "id": "masons_dream:mossy_polished_travertine"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_polished_travertine"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "natures_spirit:polished_travertine"
+      ]
+    }
+  ]
+}

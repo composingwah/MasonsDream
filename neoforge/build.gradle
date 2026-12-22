@@ -48,19 +48,19 @@ tasks.register('addFabricConditions', JavaExec) {
 }
 
 dependencies {
-    compileOnly "me.fzzyhmstrs:fzzy_config:${fzzy_config_version}+neoforge"
+    implementation "me.fzzyhmstrs:fzzy_config:${fzzy_config_version}+neoforge"
 
-    compileOnly "com.github.glitchfiend:BiomesOPlenty-neoforge:$minecraft_version-$biomesOPlenty_version"
-    //runtimeOnly "com.github.glitchfiend:GlitchCore-neoforge:$minecraft_version-$glitchCore_version"
-    //runtimeOnly "com.github.glitchfiend:TerraBlender-neoforge:$minecraft_version-$terraBlender_version"
+    implementation "com.github.glitchfiend:BiomesOPlenty-neoforge:$minecraft_version-$biomesOPlenty_version"
+    runtimeOnly "com.github.glitchfiend:GlitchCore-neoforge:$minecraft_version-$glitchCore_version"
+    runtimeOnly "com.github.glitchfiend:TerraBlender-neoforge:$minecraft_version-$terraBlender_version"
 
-    compileOnly "maven.modrinth:regions-unexplored:$regionsUnexplored_version-neoforge-26.1"
-    //runtimeOnly "maven.modrinth:lithostitched:$lithostitched_version-neoforge-26.1"
+    implementation "maven.modrinth:regions-unexplored:$regionsUnexplored_version-neoforge-26.1"
+    runtimeOnly "maven.modrinth:lithostitched:$lithostitched_version-neoforge-26.1"
 
-    compileOnly "maven.modrinth:drops-backport:$drops_backport_version-neoforge"
-    compileOnly "maven.modrinth:unified-api:$unified_api_version-neoforge"
+    implementation "maven.modrinth:drops-backport:$drops_backport_version-neoforge"
+    implementation "maven.modrinth:unified-api:$unified_api_version-neoforge"
 
-    compileOnly "maven.modrinth:WBvnqHfV:fXzcxJN1" // Natures Spirit
+    implementation "maven.modrinth:WBvnqHfV:fXzcxJN1" // Natures Spirit
 
     //implementation "maven.modrinth:supplementaries:$minecraft_version-$supplementaries_version-neoforge"
     //runtimeOnly "maven.modrinth:moonlight:$minecraft_version-$moonlight_version-neoforge"

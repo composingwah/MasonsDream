@@ -17,5 +17,14 @@
   "result": {
     "count": 6,
     "id": "masons_dream:diorite_brick_wall"
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:diorite_brick_wall"
+      ]
+    }
+  ]
 }

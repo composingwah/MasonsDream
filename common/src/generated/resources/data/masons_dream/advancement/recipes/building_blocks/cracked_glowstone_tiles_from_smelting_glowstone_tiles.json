@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:cracked_glowstone_tiles"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:glowstone_tiles"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glowstone_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:glowstone_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:cracked_glowstone_tiles_from_smelting_glowstone_tiles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glowstone_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:cracked_glowstone_tiles_from_smelting_glowstone_tiles"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:cracked_glowstone_tiles"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:glowstone_tiles"
+      ]
+    }
+  ]
+}

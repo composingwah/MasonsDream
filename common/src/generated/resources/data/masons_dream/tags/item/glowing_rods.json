@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:white_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_gray_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:gray_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:black_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:brown_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:red_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:orange_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:yellow_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:lime_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:green_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:cyan_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:light_blue_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:blue_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:purple_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:magenta_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "masons_dream:pink_glowing_rod",
+      "required": false
+    },
+    {
+      "id": "minecraft:end_rod",
+      "required": false
+    }
+  ]
+}

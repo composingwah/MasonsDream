@@ -76,10 +76,19 @@ public class MDFabricConditionPostProcessor {
                 if (value == null) yield null;
                 JsonObject o = new JsonObject();
                 o.addProperty("condition", "fabric:registry_contains");
-                // "registry" is optional in the codec and defaults to minecraft:item
+                // "registry" is compat in the codec and defaults to minecraft:item
                 JsonElement registry = cond.get("registry");
                 o.addProperty("registry", registry == null ? "minecraft:item" : registry.getAsString());
                 o.add("values", jsonArrayOf(value.getAsString()));
+                yield o;
+            }
+
+            case "masons_dream:module_enabled" -> {
+                JsonElement module = cond.get("module");
+                if (module == null) yield null;
+                JsonObject o = new JsonObject();
+                o.addProperty("condition", "masons_dream:module_enabled");
+                o.add("module", module);
                 yield o;
             }
 

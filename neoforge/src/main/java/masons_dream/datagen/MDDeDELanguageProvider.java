@@ -44,6 +44,11 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 || string.endsWith("fliesen");
     }
 
+    public static Boolean isAdverb(String string) {
+        return string.contains("leuchtend");
+    }
+
+
     protected Iterable<Block> getKnownBlocks() { // gets every new block from Masons Dream
         return NeoForgeRegistryHelper.BLOCKS.getEntries()
                 .stream()
@@ -347,6 +352,8 @@ public class MDDeDELanguageProvider extends LanguageProvider {
             translatedMaterial = translatedVariant.replace("travertine", "kalktuff");
         } else if (translatedVariant.contains("chert")) {
             translatedMaterial = translatedVariant.replace("chert", "hornstein");
+        } else if (translatedVariant.contains("glowing rod")) {
+            translatedMaterial = translatedVariant.replace("glowing rod", "leuchtender stab");
         } else {
             translatedMaterial = translatedVariant;
         }
@@ -514,7 +521,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("chiseled", "gemeißelter");
             }
         } else if (translatedQualifier.contains("white ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("white", "weiß");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("white", "weiße");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("white", "weißes");
@@ -522,7 +531,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("white", "weißer");
             }
         } else if (translatedQualifier.contains("light gray ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("light gray", "hellgrau");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("light gray", "hellgraue");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("light gray", "hellgraues");
@@ -530,7 +541,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("light gray", "hellgrauer");
             }
         } else if (translatedQualifier.contains("gray ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("gray", "grau");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("gray", "graue");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("gray", "graues");
@@ -538,7 +551,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("gray", "grauer");
             }
         } else if (translatedQualifier.contains("black ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("black", "schwarz");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("black", "schwarze");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("black", "schwarzes");
@@ -546,7 +561,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("black", "schwarzer");
             }
         } else if (translatedQualifier.contains("brown ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("brown", "braun");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("brown", "braune");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("brown", "braunes");
@@ -554,7 +571,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("brown", "brauner");
             }
         } else if (translatedQualifier.contains("red ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("red", "rot");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("red", "rote");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("red", "rotes");
@@ -562,7 +581,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("red", "roter");
             }
         } else if (translatedQualifier.contains("orange ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier;
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier;
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("orange", "oranges");
@@ -570,7 +591,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("orange", "oranger");
             }
         } else if (translatedQualifier.contains("yellow ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("yellow", "gelb");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("yellow", "gelbe");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("yellow", "gelbes");
@@ -578,7 +601,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("yellow", "gelber");
             }
         } else if (translatedQualifier.contains("lime ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("lime", "hellgrün");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("lime", "hellgrüne");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("lime", "hellgrünes");
@@ -586,7 +611,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("lime", "hellgrüner");
             }
         } else if (translatedQualifier.contains("green ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("green", "grün");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("green", "grüne");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("green", "grünes");
@@ -594,7 +621,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("green", "grüner");
             }
         } else if (translatedQualifier.contains("cyan ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("cyan", "türkis");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("cyan", "türkise");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("cyan", "türkises");
@@ -602,7 +631,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("cyan", "türkiser");
             }
         } else if (translatedQualifier.contains("light blue ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("light blue", "hellblau");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("light blue", "hellblaue");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("light blue", "hellblaues");
@@ -610,7 +641,9 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("light blue", "hellblauer");
             }
         } else if (translatedQualifier.contains("blue ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)){
+                translated = translatedQualifier.replace("blue", "blau");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("blue", "blaue");
             } else if (isNeutrum(translatedQualifier)){
                 translated = translatedQualifier.replace("blue", "blaues");
@@ -618,29 +651,19 @@ public class MDDeDELanguageProvider extends LanguageProvider {
                 translated = translatedQualifier.replace("blue", "blauer");
             }
         } else if (translatedQualifier.contains("purple ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
+            if (isAdverb(translatedQualifier)) {
+                translated = translatedQualifier.replace("purple", "violett");
+            } else if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("purple", "violette");
-            } else if (isNeutrum(translatedQualifier)){
+            } else if (isNeutrum(translatedQualifier)) {
                 translated = translatedQualifier.replace("purple", "violettes");
             } else {
                 translated = translatedQualifier.replace("purple", "violetter");
             }
         } else if (translatedQualifier.contains("magenta ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
-                translated = translatedQualifier;
-            } else if (isNeutrum(translatedQualifier)){
-                translated = translatedQualifier;
-            } else {
-                translated = translatedQualifier;
-            }
+            translated = translatedQualifier;
         } else if (translatedQualifier.contains("pink ")) {
-            if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
-                translated = translatedQualifier.replace("pink", "rosa");
-            } else if (isNeutrum(translatedQualifier)){
-                translated = translatedQualifier.replace("pink", "rosa");
-            } else {
-                translated = translatedQualifier.replace("pink", "rosa");
-            }
+            translated = translatedQualifier.replace("pink", "rosa");
         } else if (translatedQualifier.contains("small")) {
             if (isFeminine(translatedQualifier) || isPlural(translatedQualifier)) {
                 translated = translatedQualifier.replace("small", "kleine");
@@ -745,13 +768,13 @@ public class MDDeDELanguageProvider extends LanguageProvider {
         add("masons_dream.biomeStaff.noBiomeCatalystFound", "Kein Biomkatalysator vorhanden!");
         add("masons_dream.biomeStaffCatalyst.useless", "Ohne Nutzen mit aktueller Modkonfiguration");
 
-        add("masons_dream.masonsDreamConfig", "Konfigurierung für Mason's Dream");
-        add("masons_dream.masonsDreamConfig.biomeStaffRangeMultiplier", "Biomstabreichweitenfaktor");
-        add("masons_dream.masonsDreamConfig.biomeStaffRangeMultiplier.desc", "Modifiziert den Radius des Biomstabs");
-        add("masons_dream.masonsDreamConfig.biomeStaffRestrictedToOverworld", "Nur Oberwelt");
-        add("masons_dream.masonsDreamConfig.biomeStaffRestrictedToOverworld.desc", "Legt fest, ob der Biomstab nur mit Oberweltbiomen funktionieren soll");
-        add("masons_dream.masonsDreamConfig.biomeStaffRequiresCatalyst", "Katalysator benötigt");
-        add("masons_dream.masonsDreamConfig.biomeStaffRequiresCatalyst.desc", "Legt fest, ob der Biomkatalysator benötigt wird");
+        add("masons_dream.CONFIG", "Konfigurierung für Mason's Dream");
+        add("masons_dream.CONFIG.biomeStaffRangeMultiplier", "Biomstabreichweitenfaktor");
+        add("masons_dream.CONFIG.biomeStaffRangeMultiplier.desc", "Modifiziert den Radius des Biomstabs");
+        add("masons_dream.CONFIG.biomeStaffRestrictedToOverworld", "Nur Oberwelt");
+        add("masons_dream.CONFIG.biomeStaffRestrictedToOverworld.desc", "Legt fest, ob der Biomstab nur mit Oberweltbiomen funktionieren soll");
+        add("masons_dream.CONFIG.biomeStaffRequiresCatalyst", "Katalysator benötigt");
+        add("masons_dream.CONFIG.biomeStaffRequiresCatalyst.desc", "Legt fest, ob der Biomkatalysator benötigt wird");
 
         add("trim_material.masons_dream.malachite", "Rüstungsbesatz Malachit");
         add("trim_material.masons_dream.citrine", "Rüstungsbesatz Citrin");

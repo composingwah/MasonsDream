@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:argillite_brick_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_argillite"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "masons_dream:polished_argillite",
+  "result": {
+    "id": "masons_dream:argillite_brick_stairs"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:argillite_brick_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:polished_argillite"
+      ]
+    }
+  ]
+}

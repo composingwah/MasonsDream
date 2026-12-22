@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_smooth_stone_wall"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_smooth_stone"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mossy_smooth_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:mossy_smooth_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:mossy_smooth_stone_wall_from_stonecutting_mossy_smooth_stone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mossy_smooth_stone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:mossy_smooth_stone_wall_from_stonecutting_mossy_smooth_stone"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_smooth_stone_wall"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_smooth_stone"
+      ]
+    }
+  ]
+}

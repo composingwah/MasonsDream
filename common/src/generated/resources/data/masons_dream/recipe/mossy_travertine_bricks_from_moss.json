@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "natures_spirit:mossy_travertine_bricks"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "natures_spirit:travertine_bricks"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "making_mossy",
+  "ingredients": [
+    "minecraft:stone",
+    [
+      "minecraft:moss_block",
+      "minecraft:vine"
+    ]
+  ],
+  "result": {
+    "id": "natures_spirit:mossy_travertine_bricks"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "natures_spirit:mossy_travertine_bricks"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "natures_spirit:travertine_bricks"
+      ]
+    }
+  ]
+}

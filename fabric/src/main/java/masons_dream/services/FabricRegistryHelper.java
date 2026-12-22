@@ -1,5 +1,6 @@
 package masons_dream.services;
 
+import masons_dream.config.MDConfigAccess;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Holder;
@@ -102,6 +103,7 @@ public class FabricRegistryHelper implements IRegistryHelper {
     public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, TabInsertion mode, Supplier<ItemStack> anchor, List<Supplier<ItemStack>> entries) {
         CreativeModeTabEvents.modifyOutputEvent(tab).register(
                 output -> {
+                    if (!MDConfigAccess.modifyCreativeModeTabs()) return;
                     List<ItemStack> toAdd = entries.stream().map(Supplier::get).toList();
                     switch (mode) {
                         case APPEND -> toAdd.forEach(output::accept);

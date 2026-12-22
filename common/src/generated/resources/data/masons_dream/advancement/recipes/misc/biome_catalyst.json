@@ -7,15 +7,23 @@
     {
       "type": "neoforge:registered",
       "value": "masons_dream:powdered_biome_catalyst"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "biome_catalyst_required"
     }
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_netherite_ingot": {
+    "has_chorus_fruit": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:netherite_ingot"
+            "items": "minecraft:chorus_fruit"
           }
         ]
       },
@@ -31,7 +39,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_netherite_ingot"
+      "has_chorus_fruit"
     ]
   ],
   "rewards": {
@@ -53,6 +61,14 @@
       "values": [
         "masons_dream:powdered_biome_catalyst"
       ]
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "biome_catalyst_required"
     }
   ]
 }

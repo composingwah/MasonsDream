@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:lapis_brick_slab"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:lapis_bricks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lapis_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:lapis_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:lapis_brick_slab_from_stonecutting_lapis_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lapis_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:lapis_brick_slab_from_stonecutting_lapis_bricks"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:lapis_brick_slab"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:lapis_bricks"
+      ]
+    }
+  ]
+}

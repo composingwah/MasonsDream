@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -326,10 +327,12 @@ public class MDItemTagProvider extends ItemTagsProvider {
                         else if (itemName.contains("black_sandstone")) ;
                         else if (itemName.contains("pink_sandstone")) ;
                         else tag(Tags.Items.SANDSTONE_UNCOLORED_BLOCKS).addOptional(item);
-                    } else if (itemName.contains("lamp"))
+                    } else if (itemName.contains("lamp")) {
                         tag(MDItemTags.LAMPS).addOptional(item);
-                    else if (itemName.contains("mossy_")) {
+                    } else if (itemName.contains("mossy_")) {
                         tag(MDItemTags.MOSSY).addOptional(item);
+                    } else if (itemName.contains("glowing_rod")) {
+                        tag(MDItemTags.GLOWING_RODS).addOptional(item);
                     }
                 }
         );
@@ -395,5 +398,20 @@ public class MDItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.TRIM_MATERIALS)
                 .addOptional(MDItems.MALACHITE.get())
                 .addOptional(MDItems.CITRINE_SHARD.get());
+        tag(MDItemTags.GLOWING_RODS)
+                .addOptional(Items.END_ROD);
+        tag(MDItemTags.BIOME_STAFF_ITEM)
+                .addOptional(MDItems.BIOME_CRYSTAL.get())
+                .addOptional(MDItems.BASIC_BIOME_STAFF_BASE.get())
+                .addOptional(MDItems.BASIC_BIOME_STAFF.get())
+                .addOptional(MDItems.ADVANCED_BIOME_STAFF_BASE.get())
+                .addOptional(MDItems.ADVANCED_BIOME_STAFF.get())
+                .addOptional(MDItems.GREATER_BIOME_STAFF_BASE.get())
+                .addOptional(MDItems.GREATER_BIOME_STAFF.get())
+                .addOptional(MDItems.LEGENDARY_BIOME_STAFF.get())
+                .addOptionalTag(MDItemTags.BIOME_CATALYST_ITEM);
+        tag(MDItemTags.BIOME_CATALYST_ITEM)
+                .addOptional(MDItems.POWDERED_BIOME_CATALYST.get())
+                .addOptional(MDItems.BIOME_CATALYST.get());
     }
 }

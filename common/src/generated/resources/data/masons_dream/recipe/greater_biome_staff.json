@@ -3,6 +3,10 @@
     {
       "type": "neoforge:registered",
       "value": "masons_dream:greater_biome_staff"
+    },
+    {
+      "type": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -25,6 +29,10 @@
       "values": [
         "masons_dream:greater_biome_staff"
       ]
+    },
+    {
+      "condition": "masons_dream:module_enabled",
+      "module": "biome_staff_enabled"
     }
   ]
 }

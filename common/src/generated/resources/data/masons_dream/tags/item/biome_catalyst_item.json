@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "masons_dream:powdered_biome_catalyst",
+      "required": false
+    },
+    {
+      "id": "masons_dream:biome_catalyst",
+      "required": false
+    }
+  ]
+}

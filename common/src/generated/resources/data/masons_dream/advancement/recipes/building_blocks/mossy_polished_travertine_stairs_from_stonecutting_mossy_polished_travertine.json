@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_polished_travertine_stairs"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:mossy_polished_travertine"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mossy_polished_travertine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:mossy_polished_travertine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:mossy_polished_travertine_stairs_from_stonecutting_mossy_polished_travertine"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mossy_polished_travertine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:mossy_polished_travertine_stairs_from_stonecutting_mossy_polished_travertine"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_polished_travertine_stairs"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:mossy_polished_travertine"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:netherrack_bricks"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:polished_netherrack"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_netherrack": {
+      "conditions": {
+        "items": [
+          {
+            "items": "masons_dream:polished_netherrack"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "masons_dream:netherrack_bricks_from_stonecutting_polished_netherrack"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_netherrack"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "masons_dream:netherrack_bricks_from_stonecutting_polished_netherrack"
+    ]
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:netherrack_bricks"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:polished_netherrack"
+      ]
+    }
+  ]
+}

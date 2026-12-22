@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:malachite"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "masons_dream:diorite_malachite_ore"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "group": "malachite_ores_blasting",
+  "ingredient": "masons_dream:diorite_malachite_ore",
+  "result": {
+    "id": "masons_dream:malachite"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:malachite"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "masons_dream:diorite_malachite_ore"
+      ]
+    }
+  ]
+}
