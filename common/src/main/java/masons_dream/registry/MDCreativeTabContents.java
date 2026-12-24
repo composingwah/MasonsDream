@@ -26,13 +26,6 @@ public final class MDCreativeTabContents {
     private MDCreativeTabContents() {
     }
 
-    @SuppressWarnings({"RedundantIfStatement"})
-    public static boolean removeItemsFromTabs() {
-        if (MDConfigAccess.biomeStaffDisabled()) return true;
-        if (!MDConfigAccess.biomeStaffRequiresCatalyst()) return true;
-        return false;
-    }
-
     @SuppressWarnings("RedundantIfStatement")
     public static boolean itemDisabled(ItemStack itemStack) {
         if (MDConfigAccess.biomeStaffDisabled() && (

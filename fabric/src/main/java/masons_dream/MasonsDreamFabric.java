@@ -34,10 +34,8 @@ public class MasonsDreamFabric implements ModInitializer {
 
         CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register(
                 (_, output) -> {
-                    if (MDCreativeTabContents.removeItemsFromTabs()) {
                         output.getDisplayStacks().removeIf(MDCreativeTabContents::itemDisabled);
                         output.getSearchTabStacks().removeIf(MDCreativeTabContents::itemDisabled);
-                    }
                 }
         );
 
