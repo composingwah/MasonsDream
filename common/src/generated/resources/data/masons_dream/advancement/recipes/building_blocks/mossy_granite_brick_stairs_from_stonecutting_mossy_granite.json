@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_granite_brick_stairs_from_stonecutting_mossy_granite"
+        "recipes": "masons_dream:mossy_granite_brick_stairs_from_stonecutting_mossy_granite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

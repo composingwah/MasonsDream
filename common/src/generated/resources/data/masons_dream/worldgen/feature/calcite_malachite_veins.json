@@ -1,0 +1,17 @@
+{
+  "type": "masons_dream:small_noise_vein_feature",
+  "biomes": "#masons_dream:generates_calcite_malachite_veins",
+  "filler_block": "minecraft:calcite",
+  "maxRichness": 0.2,
+  "minRichness": 0.0,
+  "min_y": -10,
+  "ore_block": "masons_dream:calcite_malachite_ore",
+  "radius": 14,
+  "raw_ore_block": "masons_dream:calcite_gold_ore",
+  "raw_ore_chance": 0.3,
+  "replaceable": "#minecraft:stone_ore_replaceables",
+  "stretchFactorXZ": 4.0,
+  "stretchFactorY": 15.0,
+  "threshold": 0.2,
+  "verticalStretch": 25
+}

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:calcite_slab"
+        "recipes": "masons_dream:calcite_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

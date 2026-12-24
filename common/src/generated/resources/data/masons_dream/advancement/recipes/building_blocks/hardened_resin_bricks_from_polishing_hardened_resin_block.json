@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:hardened_resin_bricks_from_polishing_hardened_resin_block"
+        "recipes": "masons_dream:hardened_resin_bricks_from_polishing_hardened_resin_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

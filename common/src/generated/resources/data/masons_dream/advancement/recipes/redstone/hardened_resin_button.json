@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:hardened_resin_button"
+        "recipes": "masons_dream:hardened_resin_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

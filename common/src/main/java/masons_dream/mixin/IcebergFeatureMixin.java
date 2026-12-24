@@ -1,16 +1,17 @@
 package masons_dream.mixin;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.IcebergFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,25 +21,23 @@ import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.MDBlocks;
 
 @Mixin(IcebergFeature.class)
-public abstract class IcebergFeatureMixin extends Feature<BlockStateConfiguration> {
+public abstract class IcebergFeatureMixin implements Feature {
 
+    @Shadow
+    @Final
+    private BlockState state;
     @Unique
     private BlockState masonsDream$snowCoverState; // null = no cover
 
-    protected IcebergFeatureMixin(Codec<BlockStateConfiguration> codec) {
-        super(codec);
-    }
-
-    @SuppressWarnings("RedundantCast")
     @Inject(method = "place", at = @At("HEAD"))
-    private void masonsDream$rollCover(FeaturePlaceContext<BlockStateConfiguration> context, CallbackInfoReturnable<Boolean> cir) {
-        double roll = context.random().nextDouble();
+    private void masonsDream$rollCover(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin, CallbackInfoReturnable<Boolean> cir) {
+        double roll = random.nextDouble();
         if (roll < 0.10) {
             masonsDream$snowCoverState = Blocks.SNOW_BLOCK.defaultBlockState();
         } else if (roll < 0.40) {
             masonsDream$snowCoverState = MDBlocks.PACKED_SNOW.defaultBlockState();
         } else {
-            masonsDream$snowCoverState = ((BlockStateConfiguration) context.config()).state;
+            masonsDream$snowCoverState = this.state;
         }
     }
 

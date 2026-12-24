@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:bone_wall_from_stonecutting_bone_block"
+        "recipes": "masons_dream:bone_wall_from_stonecutting_bone_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

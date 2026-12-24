@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:red_concrete_wall"
+        "recipes": "masons_dream:red_concrete_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:diamond_from_blasting_calcite_diamond_ore"
+        "recipes": "masons_dream:diamond_from_blasting_calcite_diamond_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

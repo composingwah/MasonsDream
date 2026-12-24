@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:malachite_from_malachite_block"
+        "recipes": "masons_dream:malachite_from_malachite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

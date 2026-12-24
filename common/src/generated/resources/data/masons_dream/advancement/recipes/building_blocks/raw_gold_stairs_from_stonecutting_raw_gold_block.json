@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:raw_gold_stairs_from_stonecutting_raw_gold_block"
+        "recipes": "masons_dream:raw_gold_stairs_from_stonecutting_raw_gold_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

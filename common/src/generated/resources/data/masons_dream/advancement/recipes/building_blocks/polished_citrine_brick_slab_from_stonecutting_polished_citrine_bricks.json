@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_citrine_brick_slab_from_stonecutting_polished_citrine_bricks"
+        "recipes": "masons_dream:polished_citrine_brick_slab_from_stonecutting_polished_citrine_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:brown_lamp_stairs_from_dyeing"
+        "recipes": "masons_dream:brown_lamp_stairs_from_dyeing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -15,6 +15,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "blocks",
+  "cookingtime": 200,
   "experience": 0.1,
   "group": "malachite_ores_smelting",
   "ingredient": "masons_dream:basalt_malachite_ore",

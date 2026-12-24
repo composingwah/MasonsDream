@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_polished_tuff_slab_from_stonecutting_mossy_polished_tuff"
+        "recipes": "masons_dream:mossy_polished_tuff_slab_from_stonecutting_mossy_polished_tuff"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

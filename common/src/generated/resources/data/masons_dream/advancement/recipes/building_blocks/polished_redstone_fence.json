@@ -31,7 +31,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_redstone_fence"
+        "recipes": "masons_dream:polished_redstone_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,6 @@
 package masons_dream.services.types;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -68,7 +69,7 @@ public interface IRegistryHelper {
         return ResourceKey.create(Registries.ITEM, Constants.id(name));
     }
 
-    <T extends Feature<?>> RegistryHandle<T> registerFeature(String name, Supplier<T> feature);
+    <T extends Feature> RegistryHandle<MapCodec<T>> registerFeatureType(String name, Supplier<MapCodec<T>> feature);
 
     @FunctionalInterface
     interface CreativeTabOutput {

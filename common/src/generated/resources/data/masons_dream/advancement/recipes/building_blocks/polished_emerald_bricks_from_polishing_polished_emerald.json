@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_emerald_bricks_from_polishing_polished_emerald"
+        "recipes": "masons_dream:polished_emerald_bricks_from_polishing_polished_emerald"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:white_lamp_stairs"
+        "recipes": "masons_dream:white_lamp_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

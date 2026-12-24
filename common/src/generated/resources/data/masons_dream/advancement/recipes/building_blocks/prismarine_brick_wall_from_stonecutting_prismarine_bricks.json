@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:prismarine_brick_wall_from_stonecutting_prismarine_bricks"
+        "recipes": "masons_dream:prismarine_brick_wall_from_stonecutting_prismarine_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

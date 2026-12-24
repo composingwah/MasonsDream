@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_orange_sandstone_stairs_from_stonecutting_cut_orange_sandstone"
+        "recipes": "masons_dream:cut_orange_sandstone_stairs_from_stonecutting_cut_orange_sandstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

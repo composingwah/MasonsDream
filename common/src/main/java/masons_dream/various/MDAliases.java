@@ -14,8 +14,8 @@ public class MDAliases {
     }
 
     static void addWoolConcreteAlias(String name) {
-        Services.REGISTRY.addBlockAlias(Identifier.withDefaultNamespace(name), Identifier.fromNamespaceAndPath(Constants.MOD_ID, name));
-        Services.REGISTRY.addItemAlias(Identifier.withDefaultNamespace(name), Identifier.fromNamespaceAndPath(Constants.MOD_ID, name));
+        Services.REGISTRY.addBlockAlias(Constants.id(name), Identifier.withDefaultNamespace(name));
+        Services.REGISTRY.addItemAlias(Constants.id(name), Identifier.withDefaultNamespace(name));
     }
 
     static void forEachColor(String blocktype) {
@@ -39,13 +39,13 @@ public class MDAliases {
 
     static void orpimentAliasFromString(String name, String newModID) {
         String oldName = name.replace("orpiment", "brimstone").replace("polished", "smooth");
-        Services.REGISTRY.addBlockAlias(Identifier.fromNamespaceAndPath(Constants.MOD_ID, oldName), Identifier.fromNamespaceAndPath(newModID, name));
-        Services.REGISTRY.addItemAlias(Identifier.fromNamespaceAndPath(Constants.MOD_ID, oldName), Identifier.fromNamespaceAndPath(newModID, name));
+        Services.REGISTRY.addBlockAlias(Constants.id(oldName), Identifier.fromNamespaceAndPath(newModID, name));
+        Services.REGISTRY.addItemAlias(Constants.id(oldName), Identifier.fromNamespaceAndPath(newModID, name));
     }
     static void orpimentTileAliasFromID(Identifier id) {
         String oldName = id.getPath().replace("orpiment", "brimstone");
-        Services.REGISTRY.addBlockAlias(Identifier.fromNamespaceAndPath(Constants.MOD_ID, oldName), id);
-        Services.REGISTRY.addItemAlias(Identifier.fromNamespaceAndPath(Constants.MOD_ID, oldName), id);
+        Services.REGISTRY.addBlockAlias(Constants.id(oldName), id);
+        Services.REGISTRY.addItemAlias(Constants.id(oldName), id);
     }
 
     public static void load() {

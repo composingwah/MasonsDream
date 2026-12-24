@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cracked_stone_tiles_from_smelting_stone_tiles"
+        "recipes": "masons_dream:cracked_stone_tiles_from_smelting_stone_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

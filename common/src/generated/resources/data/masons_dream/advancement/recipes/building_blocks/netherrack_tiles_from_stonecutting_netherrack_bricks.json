@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:netherrack_tiles_from_stonecutting_netherrack_bricks"
+        "recipes": "masons_dream:netherrack_tiles_from_stonecutting_netherrack_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_tuff_wall_from_stonecutting_tuff"
+        "recipes": "masons_dream:cobbled_tuff_wall_from_stonecutting_tuff"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

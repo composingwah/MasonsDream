@@ -26,13 +26,6 @@ public final class MDCreativeTabContents {
     private MDCreativeTabContents() {
     }
 
-    @SuppressWarnings({"RedundantIfStatement"})
-    public static boolean removeItemsFromTabs() {
-        if (MDConfigAccess.biomeStaffDisabled()) return true;
-        if (!MDConfigAccess.biomeStaffRequiresCatalyst()) return true;
-        return false;
-    }
-
     @SuppressWarnings("RedundantIfStatement")
     public static boolean itemDisabled(ItemStack itemStack) {
         if (MDConfigAccess.biomeStaffDisabled() && (
@@ -1161,17 +1154,9 @@ public final class MDCreativeTabContents {
 
 
         //Colored Blocks
-        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WOOL.pink()),
-                colorSorted(MDBlocks.WOOL_SLABS.map(BlockWithItemRegistryHandle::item)));
-        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.WOOL.pink()),
-                colorSorted(MDBlocks.WOOL_STAIRS.map(BlockWithItemRegistryHandle::item)));
 
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
                 colorSorted(MDBlocks.CONCRETE_WALLS.map(BlockWithItemRegistryHandle::item)));
-        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
-                colorSorted(MDBlocks.CONCRETE_SLABS.map(BlockWithItemRegistryHandle::item)));
-        addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.CONCRETE.pink()),
-                colorSorted(MDBlocks.CONCRETE_STAIRS.map(BlockWithItemRegistryHandle::item)));
 
         addAfterToTab(COLORED_BLOCKS, () -> new ItemStack(Items.DYED_TERRACOTTA.pink()),
                 colorSorted(MDBlocks.DYED_TERRACOTTA_WALLS.map(BlockWithItemRegistryHandle::item)));

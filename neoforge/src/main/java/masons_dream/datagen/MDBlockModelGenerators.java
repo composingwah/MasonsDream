@@ -251,7 +251,7 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
             mapping.put(TextureSlot.TOP, texture(Blocks.RED_SANDSTONE, "_top"));
             mapping.put(TextureSlot.BOTTOM, texture(Blocks.RED_SANDSTONE, "_top"));
         } else if (fullBlock == MDBlocks.SOUL_SANDSTONE.block().get()) {
-            mapping = TexturedModel.CUBE_TOP_BOTTOM.get(MDBlocks.SOUL_SANDSTONE.block().get()).getMapping();
+            mapping = TexturedModel.CUBE_BOTTOM_TOP.get(MDBlocks.SOUL_SANDSTONE.block().get()).getMapping();
             mapping.put(TextureSlot.SIDE, texture(MDBlocks.SOUL_SANDSTONE.block().get(), ""));
             mapping.put(TextureSlot.TOP, texture(MDBlocks.SOUL_SANDSTONE.block().get(), "_top"));
             mapping.put(TextureSlot.BOTTOM, texture(MDBlocks.SOUL_SANDSTONE.block().get(), "_bottom"));
@@ -427,7 +427,7 @@ public class MDBlockModelGenerators extends BlockModelGenerators {
         this.folderedCubeModel(MDBlocks.FIRED_MUD_BLOCK.block().get());
         this.folderedCubeModel(MDBlocks.MUD_TILES.block().get());
 
-        this.createTrivialBlock(MDBlocks.SOUL_SANDSTONE.block().get(), TexturedModel.CUBE_TOP_BOTTOM.updateTexture(
+        this.createTrivialBlock(MDBlocks.SOUL_SANDSTONE.block().get(), TexturedModel.CUBE_BOTTOM_TOP.updateTexture(
                 (mapping) -> mapping.put(TextureSlot.SIDE, texture(MDBlocks.SOUL_SANDSTONE.block().get()))
                         .put(TextureSlot.TOP, texture(MDBlocks.SOUL_SANDSTONE.block().get(), "_top"))
                         .put(TextureSlot.BOTTOM, texture(MDBlocks.SOUL_SANDSTONE.block().get(), "_bottom"))

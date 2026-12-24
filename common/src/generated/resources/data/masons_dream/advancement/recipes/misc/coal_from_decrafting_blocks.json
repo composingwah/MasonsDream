@@ -31,7 +31,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:coal_from_decrafting_blocks"
+        "recipes": "masons_dream:coal_from_decrafting_blocks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

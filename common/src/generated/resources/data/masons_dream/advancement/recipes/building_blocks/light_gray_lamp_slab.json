@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:light_gray_lamp_slab"
+        "recipes": "masons_dream:light_gray_lamp_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

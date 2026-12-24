@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:obsidian_tile_stairs"
+        "recipes": "masons_dream:obsidian_tile_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

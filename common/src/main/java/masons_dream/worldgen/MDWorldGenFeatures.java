@@ -2,38 +2,38 @@ package masons_dream.worldgen;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import masons_dream.Constants;
 
 public final class MDWorldGenFeatures {
     @SuppressWarnings("unused")
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NO_OP_CF = configuredFeatureKey("no_op_cf");
+    public static final ResourceKey<Feature> NO_OP_CF = featureKey("no_op_cf");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MALACHITE_ORE = configuredFeatureKey("malachite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MALACHITE_ORE_DRIPSTONE_CAVE = configuredFeatureKey("malachite_ore_dripstone_cave");
+    public static final ResourceKey<Feature> MALACHITE_ORE = featureKey("malachite_ore");
+    public static final ResourceKey<Feature> MALACHITE_ORE_DRIPSTONE_CAVE = featureKey("malachite_ore_dripstone_cave");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CALCITE_MALACHITE_VEINS = configuredFeatureKey("calcite_malachite_veins");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CALCITE_COAL_VEINS = configuredFeatureKey("calcite_coal_veins");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DRIPSTONE_VEINS = configuredFeatureKey("dripstone_veins");
+    public static final ResourceKey<Feature> CALCITE_MALACHITE_VEINS = featureKey("calcite_malachite_veins");
+    public static final ResourceKey<Feature> CALCITE_COAL_VEINS = featureKey("calcite_coal_veins");
+    public static final ResourceKey<Feature> DRIPSTONE_VEINS = featureKey("dripstone_veins");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> STONE_VARIANTS = configuredFeatureKey("stone_variants");
+    public static final ResourceKey<Feature> STONE_VARIANTS = featureKey("stone_variants");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_GRAVEL = configuredFeatureKey("cave_gravel");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_DIRT = configuredFeatureKey("cave_dirt");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_MUD = configuredFeatureKey("cave_mud");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CAVE_COARSE_DIRT = configuredFeatureKey("cave_coarse_dirt");
+    public static final ResourceKey<Feature> CAVE_GRAVEL = featureKey("cave_gravel");
+    public static final ResourceKey<Feature> CAVE_DIRT = featureKey("cave_dirt");
+    public static final ResourceKey<Feature> CAVE_MUD = featureKey("cave_mud");
+    public static final ResourceKey<Feature> CAVE_COARSE_DIRT = featureKey("cave_coarse_dirt");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MOSSY_STONES = configuredFeatureKey("mossy_stones");
+    public static final ResourceKey<Feature> MOSSY_STONES = featureKey("mossy_stones");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> STONY_CLIFFS = configuredFeatureKey("stony_cliffs");
+    public static final ResourceKey<Feature> STONY_CLIFFS = featureKey("stony_cliffs");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PACKED_SNOW = configuredFeatureKey("packed_snow");
+    public static final ResourceKey<Feature> PACKED_SNOW = featureKey("packed_snow");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CITRINE_GEODE = configuredFeatureKey("citrine_geode");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> EMERALD_GEODE = configuredFeatureKey("emerald_geode");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PRISMARINE_GEODE = configuredFeatureKey("prismarine_geode");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> EXPOSED_PRISMARINE_GEODE = configuredFeatureKey("exposed_prismarine_geode");
+    public static final ResourceKey<Feature> CITRINE_GEODE = featureKey("citrine_geode");
+    public static final ResourceKey<Feature> EMERALD_GEODE = featureKey("emerald_geode");
+    public static final ResourceKey<Feature> PRISMARINE_GEODE = featureKey("prismarine_geode");
+    public static final ResourceKey<Feature> EXPOSED_PRISMARINE_GEODE = featureKey("exposed_prismarine_geode");
 
 
     @SuppressWarnings("unused")
@@ -71,8 +71,8 @@ public final class MDWorldGenFeatures {
     public static void load() {
     }
 
-    private static ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.id(name));
+    private static ResourceKey<Feature> featureKey(String name) {
+        return ResourceKey.create(Registries.FEATURE, Constants.id(name));
     }
 
     private static ResourceKey<PlacedFeature> placedFeatureKey(String name) {

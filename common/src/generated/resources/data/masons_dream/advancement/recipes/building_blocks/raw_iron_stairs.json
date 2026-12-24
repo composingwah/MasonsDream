@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:raw_iron_stairs"
+        "recipes": "masons_dream:raw_iron_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

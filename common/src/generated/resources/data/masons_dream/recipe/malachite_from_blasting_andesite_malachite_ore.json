@@ -15,6 +15,7 @@
   ],
   "type": "minecraft:blasting",
   "category": "blocks",
+  "cookingtime": 100,
   "experience": 0.1,
   "group": "malachite_ores_blasting",
   "ingredient": "masons_dream:andesite_malachite_ore",

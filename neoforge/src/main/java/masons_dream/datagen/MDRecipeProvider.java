@@ -4,13 +4,14 @@ import biomesoplenty.api.block.BOPBlocks;
 import biomesoplenty.api.item.BOPItems;
 import com.google.common.collect.ImmutableMap;
 import masons_dream.configConditions.ModuleEnabledCondition;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.BlockFamily.Variant;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
@@ -41,7 +42,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 @SuppressWarnings({"RedundantCast", "SameParameterValue", "NullableProblems"})
 public class MDRecipeProvider extends RecipeProvider {
@@ -50,8 +50,12 @@ public class MDRecipeProvider extends RecipeProvider {
         RecipeBuilder create(MDRecipeProvider var1, ItemLike var2, ItemLike var3);
     }
 
-    protected MDRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public MDRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
+    }
+
+    public static MultiRegistryBootstrap create() {
+        return RecipeProvider.asBootstrap(MDRecipeProvider::new);
     }
 
     protected RecipeOutput outputIfRegistered(ItemLike result) {
@@ -70,22 +74,22 @@ public class MDRecipeProvider extends RecipeProvider {
     }
     protected RecipeOutput outputIfBothNotHidden(ItemLike result, ItemLike resource) {
         Set<ICondition> conditions = new HashSet<>();
-        if (MDItemTagProvider.isColoredBlock(result) || MDItemTagProvider.isColoredBlock(resource)) {
+        if (MDItemClassifications.isColoredBlock(result) || MDItemClassifications.isColoredBlock(resource)) {
             conditions.add(new ModuleEnabledCondition("colored_blocks_enabled"));
         }
-        if (MDItemTagProvider.isGemOrResourcesBlock(result) || MDItemTagProvider.isGemOrResourcesBlock(resource)) {
+        if (MDItemClassifications.isGemOrResourcesBlock(result) || MDItemClassifications.isGemOrResourcesBlock(resource)) {
             conditions.add(new ModuleEnabledCondition("gem_and_resource_blocks_enabled"));
         }
-        if (MDItemTagProvider.isSnowOrIceBlock(result) || MDItemTagProvider.isSnowOrIceBlock(resource)) {
+        if (MDItemClassifications.isSnowOrIceBlock(result) || MDItemClassifications.isSnowOrIceBlock(resource)) {
             conditions.add(new ModuleEnabledCondition("snow_and_ice_blocks_enabled"));
         }
-        if (MDItemTagProvider.isMossyBlock(result) || MDItemTagProvider.isMossyBlock(resource)) {
+        if (MDItemClassifications.isMossyBlock(result) || MDItemClassifications.isMossyBlock(resource)) {
             conditions.add(new ModuleEnabledCondition("mossy_blocks_enabled"));
         }
-        if (MDItemTagProvider.isFenceOrFenceGate(result) || MDItemTagProvider.isFenceOrFenceGate(resource)) {
+        if (MDItemClassifications.isFenceOrFenceGate(result) || MDItemClassifications.isFenceOrFenceGate(resource)) {
             conditions.add(new ModuleEnabledCondition("fences_enabled"));
         }
-        if (MDItemTagProvider.isButtonOrPressurePlate(result) || MDItemTagProvider.isButtonOrPressurePlate(resource)) {
+        if (MDItemClassifications.isButtonOrPressurePlate(result) || MDItemClassifications.isButtonOrPressurePlate(resource)) {
             conditions.add(new ModuleEnabledCondition("buttons_and_pressure_plates_enabled"));
         }
         return this.output.withConditions(conditions.toArray(ICondition[]::new));
@@ -96,8 +100,7 @@ public class MDRecipeProvider extends RecipeProvider {
     }
 
     protected static ResourceKey<Recipe<?>> getItemResource(ItemLike itemLike, String suffix) {
-        return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(
-                Constants.MOD_ID, getItemName(itemLike) + suffix)
+        return ResourceKey.create(Registries.RECIPE, Constants.id( getItemName(itemLike) + suffix)
         );
     }
     protected static ResourceKey<Recipe<?>> getItemResource(ItemLike itemLike) {
@@ -880,14 +883,16 @@ public class MDRecipeProvider extends RecipeProvider {
 
     protected void buildRecipes() {
 
+        MDItemClassifications.addToSet();
+
         generateForEnabledBlockFamilies(FeatureFlagSet.of(FeatureFlags.VANILLA)); // Auto-generate crafting recipes for blocks in blockFamilies
 
         // Manually generate custom crafting recipes:
 
         //Stone Set
         polished(RecipeCategory.BUILDING_BLOCKS, MDBlocks.STONE_TILES.item().get(), Items.COBBLESTONE);
-        fence(MDBlocks.STONE_TILE_FENCE.item().get(), MDBlocks.STONE_TILES.item().get(), Tags.Items.COBBLESTONES_NORMAL, 6);
-        fenceGate(MDBlocks.STONE_TILE_FENCE_GATE.item().get(), MDBlocks.STONE_TILES.item().get(), Tags.Items.COBBLESTONES_NORMAL, 2);
+        fence(MDBlocks.STONE_TILE_FENCE.item().get(), MDBlocks.STONE_TILES.item().get(), Tags.BlockItems.COBBLESTONES_NORMAL.item(), 6);
+        fenceGate(MDBlocks.STONE_TILE_FENCE_GATE.item().get(), MDBlocks.STONE_TILES.item().get(), Tags.BlockItems.COBBLESTONES_NORMAL.item(), 2);
 
         //Mossy Stone Set
         mossy(MDBlocks.MOSSY_STONE.item().get(), Items.STONE);
@@ -901,12 +906,12 @@ public class MDRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, Items.MOSSY_STONE_BRICK_WALL, MDBlocks.MOSSY_STONE.item().get());
         mossy(MDBlocks.MOSSY_SMOOTH_STONE.item().get(), Items.SMOOTH_STONE);
         mossy(MDBlocks.MOSSY_STONE_TILES.item().get(), MDBlocks.STONE_TILES.item().get());
-        fence(MDBlocks.MOSSY_STONE_TILE_FENCE.item().get(), MDBlocks.MOSSY_STONE_TILES.item().get(), Tags.Items.COBBLESTONES_MOSSY, 6);
-        fenceGate(MDBlocks.MOSSY_STONE_TILE_FENCE_GATE.item().get(), MDBlocks.MOSSY_STONE_TILES.item().get(), Tags.Items.COBBLESTONES_MOSSY, 2);
+        fence(MDBlocks.MOSSY_STONE_TILE_FENCE.item().get(), MDBlocks.MOSSY_STONE_TILES.item().get(), Tags.BlockItems.COBBLESTONES_MOSSY.item(), 6);
+        fenceGate(MDBlocks.MOSSY_STONE_TILE_FENCE_GATE.item().get(), MDBlocks.MOSSY_STONE_TILES.item().get(), Tags.BlockItems.COBBLESTONES_MOSSY.item(), 2);
 
         //Deepslate Set
-        fence(MDBlocks.DEEPSLATE_TILE_FENCE.item().get(), Items.DEEPSLATE_TILES, Tags.Items.COBBLESTONES_DEEPSLATE, 6);
-        fenceGate(MDBlocks.DEEPSLATE_TILE_FENCE_GATE.item().get(), Items.DEEPSLATE_TILES, Tags.Items.COBBLESTONES_DEEPSLATE, 2);
+        fence(MDBlocks.DEEPSLATE_TILE_FENCE.item().get(), Items.DEEPSLATE_TILES, Tags.BlockItems.COBBLESTONES_DEEPSLATE.item(), 6);
+        fenceGate(MDBlocks.DEEPSLATE_TILE_FENCE_GATE.item().get(), Items.DEEPSLATE_TILES, Tags.BlockItems.COBBLESTONES_DEEPSLATE.item(), 2);
 
         //Mossy Deepslate Set
 
@@ -1438,13 +1443,6 @@ public class MDRecipeProvider extends RecipeProvider {
         fence(MDBlocks.MALACHITE_ADORNED_BRICK_FENCE.item().get(), MDBlocks.MALACHITE_ADORNED_BRICKS.item().get(), Tags.Items.BRICKS_NORMAL, 6);
         fenceGate(MDBlocks.MALACHITE_ADORNED_BRICK_FENCE_GATE.item().get(), MDBlocks.MALACHITE_ADORNED_BRICKS.item().get(), Tags.Items.BRICKS_NORMAL, 2);
 
-        //Wool Stairs & Slabs
-
-        for(DyeColor color : DyeColor.values()) {
-            coloredWool(MDBlocks.WOOL_STAIRS.pick(color).item().get(), MDItemTags.WOOL_STAIRS, Items.DYE.pick(color));
-            coloredWool(MDBlocks.WOOL_SLABS.pick(color).item().get(), MDItemTags.WOOL_SLABS, Items.DYE.pick(color));
-        }
-
         //Horizontal Panes
 
         horizontalPane(MDBlocks.HORIZONTAL_GLASS_PANE.item().get(), Items.GLASS_PANE, Items.GLASS);
@@ -1476,7 +1474,7 @@ public class MDRecipeProvider extends RecipeProvider {
 
         //Biome Staff
         shaped(RecipeCategory.TOOLS, MDItems.BIOME_CRYSTAL.get())
-                .define('e', Items.ENDER_PEARL).define('o', Tags.Items.OBSIDIANS_NORMAL).define('l', ItemTags.LEAVES)
+                .define('e', Items.ENDER_PEARL).define('o', Tags.BlockItems.OBSIDIANS_NORMAL.item()).define('l', ItemTags.LEAVES)
                 .pattern("lol")
                 .pattern("oeo")
                 .pattern("lol")
@@ -1762,22 +1760,5 @@ public class MDRecipeProvider extends RecipeProvider {
 //                            BlockFamily::shouldGenerateCraftingRecipe
 //                    ).forEach((p_359455_) -> this.generateRecipes(p_359455_, enabledFeatures));
 //        }
-    }
-
-    public static class Runner extends RecipeProvider.Runner {
-
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        @Override
-        protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider provider, @NonNull RecipeOutput recipeOutput) {
-            return new MDRecipeProvider(provider, recipeOutput);
-        }
-
-        @Override
-        public @NonNull String getName() {
-            return Constants.MOD_ID + " Recipes";
-        }
     }
 }

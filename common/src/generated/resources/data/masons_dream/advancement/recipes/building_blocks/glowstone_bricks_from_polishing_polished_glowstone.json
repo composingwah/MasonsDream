@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:glowstone_bricks_from_polishing_polished_glowstone"
+        "recipes": "masons_dream:glowstone_bricks_from_polishing_polished_glowstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

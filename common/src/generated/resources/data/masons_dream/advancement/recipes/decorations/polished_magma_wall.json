@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_magma_wall"
+        "recipes": "masons_dream:polished_magma_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

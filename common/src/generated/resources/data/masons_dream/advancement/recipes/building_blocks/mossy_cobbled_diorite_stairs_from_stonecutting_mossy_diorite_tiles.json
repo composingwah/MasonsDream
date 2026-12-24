@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_cobbled_diorite_stairs_from_stonecutting_mossy_diorite_tiles"
+        "recipes": "masons_dream:mossy_cobbled_diorite_stairs_from_stonecutting_mossy_diorite_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

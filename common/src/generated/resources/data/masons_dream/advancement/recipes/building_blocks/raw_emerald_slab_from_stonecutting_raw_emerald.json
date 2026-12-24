@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:raw_emerald_slab_from_stonecutting_raw_emerald"
+        "recipes": "masons_dream:raw_emerald_slab_from_stonecutting_raw_emerald"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:red_terracotta_wall_from_stonecutting_red_terracotta"
+        "recipes": "masons_dream:red_terracotta_wall_from_stonecutting_red_terracotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

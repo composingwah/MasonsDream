@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:magma_tile_stairs_from_stonecutting_polished_magma_block"
+        "recipes": "masons_dream:magma_tile_stairs_from_stonecutting_polished_magma_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

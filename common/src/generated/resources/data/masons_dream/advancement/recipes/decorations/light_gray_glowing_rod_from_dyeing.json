@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:light_gray_glowing_rod_from_dyeing"
+        "recipes": "masons_dream:light_gray_glowing_rod_from_dyeing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

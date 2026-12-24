@@ -1,10 +1,13 @@
 package masons_dream.worldgen;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -13,36 +16,39 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import org.jspecify.annotations.NonNull;
 import masons_dream.config.MDConfigAccess;
 
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-public class MDBetterCliffFacesFeature extends Feature<MDBetterCliffFacesConfig> {
+public record MDBetterCliffFacesFeature(BlockState topMaterial, BlockState lowerMaterial,
+        HolderSet<Block> replaceable, HolderSet<Biome> biomeWhitelist, HolderSet<Biome> biomeBlacklist) implements Feature {
     // A feature aiming to replace dirtlike blocks on cliff faces with stone
 
-    public MDBetterCliffFacesFeature(Codec<MDBetterCliffFacesConfig> codec) {
-        super(codec);
+    public static final MapCodec<MDBetterCliffFacesFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BlockState.CODEC.fieldOf("topMaterial").forGetter(MDBetterCliffFacesFeature::topMaterial),
+            BlockState.CODEC.fieldOf("lowerMaterial").forGetter(MDBetterCliffFacesFeature::lowerMaterial),
+            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("replaceable").forGetter(MDBetterCliffFacesFeature::replaceable),
+            RegistryCodecs.holderSet(Registries.BIOME).fieldOf("biomeWhitelist").forGetter(MDBetterCliffFacesFeature::biomeWhitelist),
+            RegistryCodecs.holderSet(Registries.BIOME).fieldOf("biomeBlacklist").forGetter(MDBetterCliffFacesFeature::biomeBlacklist)
+
+    ).apply(instance, MDBetterCliffFacesFeature::new));
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(@NonNull FeaturePlaceContext<MDBetterCliffFacesConfig> context) {
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource randomSource, BlockPos origin) {
 
         if (!MDConfigAccess.stonyCliffs()) return false; // does not place feature if feature disabled
 
-        MDBetterCliffFacesConfig config = context.config();
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        ChunkAccess chunk = level.getChunk(context.origin());
-        BlockState topMaterial = config.topMaterial();
-        BlockState lowerMaterial = config.lowerMaterial();
-        HolderSet<Biome> biomeWhitelist = config.biomeWhitelist();
-        HolderSet<Biome> biomeBlacklist = config.biomeBlacklist();
+        ChunkAccess chunk = worldGenLevel.getChunk(origin);
 
         boolean nsCompat = MDConfigAccess.naturesSpiritCompat();
 
@@ -52,7 +58,7 @@ public class MDBetterCliffFacesFeature extends Feature<MDBetterCliffFacesConfig>
         int[][] heights = new int[18][18];
         for (int x = 0; x < 18; x++) {
             for (int z = 0; z < 18; z++) {
-                heights[x][z] = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, minX + x - 1, minZ + z - 1);
+                heights[x][z] = worldGenLevel.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, minX + x - 1, minZ + z - 1);
             }
         }
 
@@ -65,8 +71,8 @@ public class MDBetterCliffFacesFeature extends Feature<MDBetterCliffFacesConfig>
         BlockPos.MutableBlockPos placePos = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos below = new BlockPos.MutableBlockPos();
 
-        Set<Block> replaceable = new HashSet<>();
-        config.replaceable().forEach(holder -> replaceable.add(holder.value()));
+        Set<Block> replaceableBlocks = new HashSet<>();
+        replaceable.forEach(holder -> replaceableBlocks.add(holder.value()));
 
         for (int x = 1; x <= 16; x++) {
             for (int z = 1; z <= 16; z++) {
@@ -75,17 +81,17 @@ public class MDBetterCliffFacesFeature extends Feature<MDBetterCliffFacesConfig>
                 int height =heights[x][z];
                 testPos.set(dx, height, dz);
 
-                Holder<Biome> currentBiome = level.getBiome(testPos);
+                Holder<Biome> currentBiome = worldGenLevel.getBiome(testPos);
                 if (biomeBlacklist.contains(currentBiome) && !biomeWhitelist.contains(currentBiome)) {
                     continue;
                 }
 
 
-                boolean isSteep = steepCached(x, z, heights, steepCache, level, random, minX, minZ, testPos);
+                boolean isSteep = steepCached(x, z, heights, steepCache, worldGenLevel, randomSource, minX, minZ, testPos);
                 boolean skipTop;
 
                 if (!isSteep) {
-                    if (random.nextIntBetweenInclusive(1, 4) > steepNeighbors(x, z, heights, steepCache, level, random, minX, minZ, testPos)) {
+                    if (randomSource.nextIntBetweenInclusive(1, 4) > steepNeighbors(x, z, heights, steepCache, worldGenLevel, randomSource, minX, minZ, testPos)) {
                         continue;
                     }
                     skipTop = false;
@@ -95,38 +101,38 @@ public class MDBetterCliffFacesFeature extends Feature<MDBetterCliffFacesConfig>
 
                 for (int dy = 0; dy <= 8; dy++) {
                     placePos.set(dx, height - dy - 1, dz);
-                    BlockState currentBlock = level.getBlockState(placePos);
+                    BlockState currentBlock = worldGenLevel.getBlockState(placePos);
                     if (currentBlock.is(Blocks.SNOW_BLOCK) || currentBlock.is(Blocks.POWDER_SNOW)) continue;
-                    if (!replaceable.contains(currentBlock.getBlock())) break;
+                    if (!replaceableBlocks.contains(currentBlock.getBlock())) break;
 
                     below.set(dx, height - dy - 1, dz);
-                    BlockState belowState = level.getBlockState(below);
+                    BlockState belowState = worldGenLevel.getBlockState(below);
 
                     if (nsCompat) {
                         if (belowState.is(NSBlocks.CHERT.getBase().get())) {
-                            level.setBlock(placePos, NSBlocks.CHERT.getBase().get().defaultBlockState(), 2);
+                            worldGenLevel.setBlock(placePos, NSBlocks.CHERT.getBase().get().defaultBlockState(), 2);
                             placed = true;
                             break;
                         }
                         if (belowState.is(NSBlocks.TRAVERTINE.getBase().get())) {
-                            level.setBlock(placePos, NSBlocks.TRAVERTINE.getBase().get().defaultBlockState(), 2);
+                            worldGenLevel.setBlock(placePos, NSBlocks.TRAVERTINE.getBase().get().defaultBlockState(), 2);
                             placed = true;
                             break;
                         }
                         if (belowState.is(NSBlocks.WHITE_CHALK.get())) {
-                            level.setBlock(placePos, NSBlocks.WHITE_CHALK.get().defaultBlockState(), 2);
+                            worldGenLevel.setBlock(placePos, NSBlocks.WHITE_CHALK.get().defaultBlockState(), 2);
                             placed = true;
                             break;
                         }
                     }
                     if (belowState.is(Blocks.TERRACOTTA)) {
-                        level.setBlock(placePos, Blocks.TERRACOTTA.defaultBlockState(), 2);
+                        worldGenLevel.setBlock(placePos, Blocks.TERRACOTTA.defaultBlockState(), 2);
                         placed = true;
                         break;
                     }
 
-                    if (dy == 0 && !skipTop) level.setBlock(placePos, topMaterial, 2);
-                    else level.setBlock(placePos, lowerMaterial, 2);
+                    if (dy == 0 && !skipTop) worldGenLevel.setBlock(placePos, topMaterial, 2);
+                    else worldGenLevel.setBlock(placePos, lowerMaterial, 2);
                     placed = true;
                 }
             }

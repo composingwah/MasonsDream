@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:lapis_button"
+        "recipes": "masons_dream:lapis_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

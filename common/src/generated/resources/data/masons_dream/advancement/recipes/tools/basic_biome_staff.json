@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:basic_biome_staff"
+        "recipes": "masons_dream:basic_biome_staff"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

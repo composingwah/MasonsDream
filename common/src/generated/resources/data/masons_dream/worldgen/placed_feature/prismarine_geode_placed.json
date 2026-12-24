@@ -23,8 +23,16 @@
     {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
-        "type": "minecraft:solid",
-        "offset": [
+        "type": "minecraft:volume_match",
+        "match": {
+          "type": "minecraft:solid"
+        },
+        "max": [
+          0,
+          15,
+          0
+        ],
+        "min": [
           0,
           15,
           0

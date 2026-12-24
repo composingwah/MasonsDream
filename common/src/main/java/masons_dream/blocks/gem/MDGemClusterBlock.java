@@ -13,7 +13,7 @@ public class MDGemClusterBlock extends AmethystClusterBlock {
                 properties
                         .forceSolidOn()
                         .noOcclusion()
-                        .pushReaction(PushReaction.DESTROY)
+                        .pushReaction(PushReaction.POPPED)
         );
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP));
     }

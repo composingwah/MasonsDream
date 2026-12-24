@@ -15,6 +15,7 @@
   ],
   "type": "minecraft:smelting",
   "category": "blocks",
+  "cookingtime": 200,
   "experience": 0.5,
   "group": "misc",
   "ingredient": "masons_dream:mossy_cobbled_dripstone",

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:green_lamp_slab_from_stonecutting_green_lamp"
+        "recipes": "masons_dream:green_lamp_slab_from_stonecutting_green_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

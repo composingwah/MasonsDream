@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:obsidian_tile_slab_from_stonecutting_obsidian_tiles"
+        "recipes": "masons_dream:obsidian_tile_slab_from_stonecutting_obsidian_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

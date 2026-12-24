@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:magma_tile_wall_from_stonecutting_magma_tiles"
+        "recipes": "masons_dream:magma_tile_wall_from_stonecutting_magma_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:granite_tile_slab_from_stonecutting_granite_tiles"
+        "recipes": "masons_dream:granite_tile_slab_from_stonecutting_granite_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

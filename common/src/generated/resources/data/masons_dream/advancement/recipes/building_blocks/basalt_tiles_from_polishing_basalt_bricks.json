@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:basalt_tiles_from_polishing_basalt_bricks"
+        "recipes": "masons_dream:basalt_tiles_from_polishing_basalt_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

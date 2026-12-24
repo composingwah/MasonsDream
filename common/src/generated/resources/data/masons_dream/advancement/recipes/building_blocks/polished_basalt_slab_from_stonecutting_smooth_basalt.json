@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_basalt_slab_from_stonecutting_smooth_basalt"
+        "recipes": "masons_dream:polished_basalt_slab_from_stonecutting_smooth_basalt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

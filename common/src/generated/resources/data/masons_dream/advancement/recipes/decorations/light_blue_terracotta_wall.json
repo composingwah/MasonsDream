@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:light_blue_terracotta_wall"
+        "recipes": "masons_dream:light_blue_terracotta_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

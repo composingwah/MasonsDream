@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:greater_biome_staff_base"
+        "recipes": "masons_dream:greater_biome_staff_base"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

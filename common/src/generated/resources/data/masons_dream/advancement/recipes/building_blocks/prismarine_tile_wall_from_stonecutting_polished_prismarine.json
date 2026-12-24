@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:prismarine_tile_wall_from_stonecutting_polished_prismarine"
+        "recipes": "masons_dream:prismarine_tile_wall_from_stonecutting_polished_prismarine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

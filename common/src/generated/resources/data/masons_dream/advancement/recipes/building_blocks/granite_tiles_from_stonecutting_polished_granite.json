@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:granite_tiles_from_stonecutting_polished_granite"
+        "recipes": "masons_dream:granite_tiles_from_stonecutting_polished_granite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

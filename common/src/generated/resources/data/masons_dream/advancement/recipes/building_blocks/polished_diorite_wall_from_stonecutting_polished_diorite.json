@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_diorite_wall_from_stonecutting_polished_diorite"
+        "recipes": "masons_dream:polished_diorite_wall_from_stonecutting_polished_diorite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

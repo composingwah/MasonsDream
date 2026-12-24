@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:smooth_soul_sandstone_from_smelting"
+        "recipes": "masons_dream:smooth_soul_sandstone_from_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

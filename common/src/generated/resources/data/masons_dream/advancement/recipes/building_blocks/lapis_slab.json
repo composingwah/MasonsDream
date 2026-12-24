@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:lapis_slab"
+        "recipes": "masons_dream:lapis_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

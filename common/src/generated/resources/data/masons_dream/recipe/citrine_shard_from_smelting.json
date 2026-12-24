@@ -10,6 +10,7 @@
     }
   ],
   "type": "minecraft:smelting",
+  "cookingtime": 200,
   "experience": 0.05,
   "group": "misc",
   "ingredient": "minecraft:amethyst_shard",

@@ -5,7 +5,6 @@ import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.MDCreativeTabContents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -44,8 +43,8 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
             new ArrayList<>();
     public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Constants.MOD_ID);
-    public static final DeferredRegister<Feature<?>> FEATURES =
-            DeferredRegister.create(BuiltInRegistries.FEATURE, Constants.MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES =
+            DeferredRegister.create(Registries.FEATURE_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Constants.MOD_ID);
 
@@ -56,7 +55,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
         eventBus.addListener(NeoForgeRegistryHelper::onBuildTabContents);
         eventBus.addListener(NeoForgeRegistryHelper::removeTabContents);
         DATA_COMPONENTS.register(eventBus);
-        FEATURES.register(eventBus);
+        FEATURE_TYPES.register(eventBus);
         LOOT_MODIFIERS.register(eventBus);
     }
 
@@ -163,7 +162,6 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     }
 
     private static void removeTabContents(BuildCreativeModeTabContentsEvent event) {
-        if (!MDCreativeTabContents.removeItemsFromTabs()) return;
         event.removeIf(MDCreativeTabContents::itemDisabled,
                 CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
@@ -206,9 +204,9 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     }
 
     @Override
-    public <T extends Feature<?>> RegistryHandle<T> registerFeature(String name, Supplier<T> feature) {
+    public <T extends Feature> RegistryHandle<MapCodec<T>> registerFeatureType(String name, Supplier<MapCodec<T>> codec) {
         Identifier id = Constants.id(name);
-        DeferredHolder<Feature<?>, T> holder = FEATURES.register(name, feature);
+        DeferredHolder<MapCodec<? extends Feature>, MapCodec<T>> holder = FEATURE_TYPES.register(name, codec);
         return new RegistryHandle<>() {
             @Override
             public Identifier id() {
@@ -216,7 +214,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
             }
 
             @Override
-            public T get() {
+            public MapCodec<T> get() {
                 return holder.get();
             }
         };

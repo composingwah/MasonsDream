@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_cobbled_deepslate_stairs_from_stonecutting_mossy_deepslate_tiles"
+        "recipes": "masons_dream:mossy_cobbled_deepslate_stairs_from_stonecutting_mossy_deepslate_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

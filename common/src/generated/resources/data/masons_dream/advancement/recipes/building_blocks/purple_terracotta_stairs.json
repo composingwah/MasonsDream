@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:purple_terracotta_stairs"
+        "recipes": "masons_dream:purple_terracotta_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

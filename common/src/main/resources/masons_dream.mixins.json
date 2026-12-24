@@ -4,13 +4,14 @@
   "package": "masons_dream.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "OreConfigurationMixin",
-    "OreVeinifierMixin",
-    "ServerGamePacketListenerImplMixin",
+    "IcebergFeatureMixin",
+    "OreFeatureMixin",
+    "OreVeinRuleMixin",
     "PlayerMixin",
-    "IcebergFeatureMixin"
+    "ScatteredOreFeatureMixin"
   ],
   "client": [
+    "MinecraftAttackMixin",
     "MixinMinecraft"
   ],
   "server": [],

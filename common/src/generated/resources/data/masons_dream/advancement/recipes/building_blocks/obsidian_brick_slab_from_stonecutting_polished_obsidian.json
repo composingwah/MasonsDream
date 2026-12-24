@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:obsidian_brick_slab_from_stonecutting_polished_obsidian"
+        "recipes": "masons_dream:obsidian_brick_slab_from_stonecutting_polished_obsidian"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

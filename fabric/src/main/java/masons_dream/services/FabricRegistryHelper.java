@@ -1,5 +1,6 @@
 package masons_dream.services;
 
+import com.mojang.serialization.MapCodec;
 import masons_dream.config.MDConfigAccess;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -156,9 +157,9 @@ public class FabricRegistryHelper implements IRegistryHelper {
     }
 
     @Override
-    public <T extends Feature<?>> RegistryHandle<T> registerFeature(String name, Supplier<T> feature) {
+    public <T extends Feature> RegistryHandle<MapCodec<T>> registerFeatureType(String name, Supplier<MapCodec<T>> codec) {
         Identifier id = Constants.id(name);
-        T registered = Registry.register(BuiltInRegistries.FEATURE, id, feature.get());
+        MapCodec<T> registered = Registry.register(BuiltInRegistries.FEATURE_TYPE, id, codec.get());
 
         return new RegistryHandle<>() {
             @Override
@@ -167,7 +168,7 @@ public class FabricRegistryHelper implements IRegistryHelper {
             }
 
             @Override
-            public T get() {
+            public MapCodec<T> get() {
                 return registered;
             }
         };

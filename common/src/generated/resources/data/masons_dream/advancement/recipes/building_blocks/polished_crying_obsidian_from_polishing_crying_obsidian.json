@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_crying_obsidian_from_polishing_crying_obsidian"
+        "recipes": "masons_dream:polished_crying_obsidian_from_polishing_crying_obsidian"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

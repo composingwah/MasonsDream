@@ -31,7 +31,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:lapis_fence"
+        "recipes": "masons_dream:lapis_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

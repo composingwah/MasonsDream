@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:quartz_from_decrafting_blocks"
+        "recipes": "masons_dream:quartz_from_decrafting_blocks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

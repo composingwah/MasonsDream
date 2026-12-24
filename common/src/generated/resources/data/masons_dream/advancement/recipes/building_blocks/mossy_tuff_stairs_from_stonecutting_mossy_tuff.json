@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_tuff_stairs_from_stonecutting_mossy_tuff"
+        "recipes": "masons_dream:mossy_tuff_stairs_from_stonecutting_mossy_tuff"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

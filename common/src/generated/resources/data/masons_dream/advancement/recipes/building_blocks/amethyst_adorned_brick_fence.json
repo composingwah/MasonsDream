@@ -31,7 +31,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:amethyst_adorned_brick_fence"
+        "recipes": "masons_dream:amethyst_adorned_brick_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

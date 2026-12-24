@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:blackstone_tile_wall_from_stonecutting_polished_blackstone"
+        "recipes": "masons_dream:blackstone_tile_wall_from_stonecutting_polished_blackstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

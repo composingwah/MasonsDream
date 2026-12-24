@@ -31,7 +31,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:prismarine_crystals_from_decrafting_slabs"
+        "recipes": "masons_dream:prismarine_crystals_from_decrafting_slabs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

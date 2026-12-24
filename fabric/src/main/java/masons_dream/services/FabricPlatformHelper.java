@@ -1,7 +1,9 @@
 package masons_dream.services;
 
 import masons_dream.services.types.IPlatformHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 public class FabricPlatformHelper implements IPlatformHelper {
 
@@ -33,5 +35,10 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public boolean isDatagenEnvironment() {
         return System.getProperty("fabric-api.datagen") != null;
+    }
+
+    @Override
+    public void sendToServer(CustomPacketPayload payload) {
+        ClientPlayNetworking.send(payload);
     }
 }

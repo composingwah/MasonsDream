@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:brown_concrete_wall_from_stonecutting_brown_concrete"
+        "recipes": "masons_dream:brown_concrete_wall_from_stonecutting_brown_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

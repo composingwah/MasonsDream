@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:copper_nugget_from_blasting_malachite"
+        "recipes": "masons_dream:copper_nugget_from_blasting_malachite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

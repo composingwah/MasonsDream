@@ -1,19 +1,26 @@
 package masons_dream.worldgen;
 
-import com.mojang.serialization.Codec;
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.MapCodec;
+import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
+import it.unimi.dsi.fastutil.doubles.DoubleList;
+import it.unimi.dsi.fastutil.ints.IntBidirectionalIterator;
+import it.unimi.dsi.fastutil.ints.IntRBTreeSet;
+import it.unimi.dsi.fastutil.ints.IntSortedSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.synth.Noise;
+import net.minecraft.world.level.levelgen.synth.NoiseStack;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.MDBiomeTags;
@@ -25,34 +32,39 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfiguration> {
+public class MDPackedSnowGenerationFeature implements Feature {
     // A feature aiming to replace Snow and Packed Ice with Packed Snow in fitting Environments
 
-    public MDPackedSnowGenerationFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public static final MDPackedSnowGenerationFeature INSTANCE = new MDPackedSnowGenerationFeature();
+    public static final MapCodec<MDPackedSnowGenerationFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    private MDPackedSnowGenerationFeature() {
     }
 
-    private static final Map<Long, PerlinNoise> NOISE_CACHE = new ConcurrentHashMap<>();
+    @Override
+    public MapCodec<MDPackedSnowGenerationFeature> codec() {
+        return CODEC;
+    }
+
+    private static final Map<Long, NoiseStack> NOISE_CACHE = new ConcurrentHashMap<>();
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        ChunkPos chunk = level.getChunk(origin).getPos();
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource randomSource, BlockPos origin) {
+        ChunkPos chunk = worldGenLevel.getChunk(origin).getPos();
 
         if (!MDConfigAccess.packedSnowGeneration()) return false; // does not place feature if disabled
 
         boolean placed = false;
 
         // Seeded noise from world seed for cross-chunk-consistency
-        long seed = level.getSeed();
-        PerlinNoise noise = NOISE_CACHE.computeIfAbsent(seed, s ->
-                PerlinNoise.create(new WorldgenRandom(new LegacyRandomSource(s)), List.of(-2, -1, 0)));
+        long seed = worldGenLevel.getSeed();
+        NoiseStack noise = NOISE_CACHE.computeIfAbsent(seed, s -> createNoise(
+                randomSource, List.of(-2, -1, 0)));
 
         int minX = chunk.getMinBlockX();
         int minZ = chunk.getMinBlockZ();
-        int seaLevel = level.getSeaLevel();
-        int minY = level.getMinY();
+        int seaLevel = worldGenLevel.getSeaLevel();
+        int minY = worldGenLevel.getMinY();
 
         int[][] heights = new int[18][18];
         for (int x = 0; x < 18; x++) {
@@ -60,7 +72,7 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
                 int worldX = minX + x - 1;
                 int worldZ = minZ + z - 1;
 
-                heights[x][z] = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, worldX, worldZ) - 1;
+                heights[x][z] = worldGenLevel.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, worldX, worldZ) - 1;
             }
         }
 
@@ -80,7 +92,7 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
                 if (surfaceY < minY) continue;
 
                 pos.set(dx, surfaceY, dz);
-                Holder<Biome> currentBiome = level.getBiome(pos);
+                Holder<Biome> currentBiome = worldGenLevel.getBiome(pos);
 
                 boolean hasIcebergs = currentBiome.is(MDBiomeTags.HAS_ICEBERGS);
                 boolean generatesPackedSnow = currentBiome.is(MDBiomeTags.GENERATES_PACKED_SNOW);
@@ -88,18 +100,18 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
 
                 if (hasIcebergs) { // Puts packed Ice on Icebergs
 
-                    double noiseValueIceberg = uniformNoiseValue(noise.getValue(dx * 0.15, 1, dz * 0.15));
+                    double noiseValueIceberg = uniformNoiseValue(getNoise(noise, dx * 0.15, 1, dz * 0.15));
 
                     for (int dy = seaLevel; dy <= surfaceY; dy++) {
                         pos.set(dx, dy, dz);
 
-                        BlockState current = level.getBlockState(pos);
+                        BlockState current = worldGenLevel.getBlockState(pos);
                         if (!current.is(Blocks.PACKED_ICE) && !current.is(Blocks.BLUE_ICE) && !current.is(Blocks.SNOW_BLOCK)) continue;
 
                         neighbor.set(dx, dy + 1, dz);
-                        BlockState above = level.getBlockState(neighbor);
+                        BlockState above = worldGenLevel.getBlockState(neighbor);
                         if (above.is(Blocks.SNOW_BLOCK)) {
-                            level.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
+                            worldGenLevel.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
                             placed = true;
                             continue;
                         }
@@ -107,12 +119,12 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
                         if (steepCached(x, z, heights, steepCache)) continue;
 
                         if (noiseValueIceberg < 0.4) {
-                            level.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
+                            worldGenLevel.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
                             if (noiseValueIceberg < 0.15) {
                                 neighbor.set(dx, dy - 1, dz);
-                                BlockState below = level.getBlockState(neighbor);
+                                BlockState below = worldGenLevel.getBlockState(neighbor);
                                 if (below.is(Blocks.PACKED_ICE) || below.is(Blocks.BLUE_ICE)) {
-                                    level.setBlock(neighbor, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
+                                    worldGenLevel.setBlock(neighbor, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
                                 }
                             }
                             placed = true;
@@ -125,24 +137,24 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
                     if (surfaceY < seaLevel) continue;
 
                     pos.set(dx, surfaceY, dz);
-                    BlockState current = level.getBlockState(pos);
+                    BlockState current = worldGenLevel.getBlockState(pos);
                     if (!current.is(MDBlockTags.PACKED_SNOW_REPLACEABLE)) continue;
 
                     boolean isSnow = current.is(Blocks.SNOW_BLOCK) || current.is(Blocks.POWDER_SNOW);
                     if (!isSnow && steepCached(x, z, heights, steepCache)) continue;
 
-                    double noiseValueMountains = uniformNoiseValue(noise.getValue((dx + 500) * 0.2, 0, (dz + 500) * 0.2));
+                    double noiseValueMountains = uniformNoiseValue(getNoise(noise, (dx + 500) * 0.2, 0, (dz + 500) * 0.2));
                     if (noiseValueMountains < 0.7) continue;
 
                     int depth = !isSnow ? (int) ((noiseValueMountains - 0.7) / 0.7 * 6) : 6;
 
                     for (int dy = 0; dy <= depth; dy++) {
                         pos.set(dx, surfaceY - dy, dz);
-                        if (!level.getBlockState(pos).is(MDBlockTags.PACKED_SNOW_REPLACEABLE)) continue;
-                        level.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
+                        if (!worldGenLevel.getBlockState(pos).is(MDBlockTags.PACKED_SNOW_REPLACEABLE)) continue;
+                        worldGenLevel.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
                     }
 
-                    placePackedSnowColumn(level, pos, neighbor, dx, surfaceY, dz);
+                    placePackedSnowColumn(worldGenLevel, pos, neighbor, dx, surfaceY, dz);
 
                     placed = true;
                 }
@@ -152,28 +164,28 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
                     if (surfaceY < seaLevel) continue;
 
                     pos.set(dx, surfaceY, dz);
-                    BlockState current = level.getBlockState(pos);
+                    BlockState current = worldGenLevel.getBlockState(pos);
 
                     if (!current.is(MDBlockTags.PACKED_SNOW_REPLACEABLE)) continue;
                     boolean isSnow = current.is(Blocks.SNOW_BLOCK) || current.is(Blocks.POWDER_SNOW);
                     if (!isSnow && steepCached(x, z, heights, steepCache)) continue;
 
-                    double noiseValueSnow = uniformNoiseValue(noise.getValue((dx + 1000) * 0.05, 0, (dz + 1000) * 0.05));
+                    double noiseValueSnow = uniformNoiseValue(getNoise(noise, (dx + 1000) * 0.05, 0, (dz + 1000) * 0.05));
                     if (noiseValueSnow < 0.85) continue;
 
                     if (isSnow) {
                         for (int dy = 1; dy <= 5; dy++) {
                             pos.set(dx, surfaceY - dy, dz);
-                            BlockState belowState = level.getBlockState(pos);
+                            BlockState belowState = worldGenLevel.getBlockState(pos);
                             if (!belowState.is(Blocks.SNOW) && !belowState.is(Blocks.POWDER_SNOW)) break;
-                            level.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
+                            worldGenLevel.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
                         }
                     }
 
                     pos.set(dx, surfaceY, dz);
-                    level.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
+                    worldGenLevel.setBlock(pos, MDBlocks.PACKED_SNOW.defaultBlockState(), 2);
 
-                    placePackedSnowColumn(level, pos, neighbor, dx, surfaceY, dz);
+                    placePackedSnowColumn(worldGenLevel, pos, neighbor, dx, surfaceY, dz);
 
                     placed = true;
                 }
@@ -265,5 +277,56 @@ public class MDPackedSnowGenerationFeature extends Feature<NoneFeatureConfigurat
          * Approximation on interval [ -0.8, 0.8 ] with a polynomial of degree 5.
          */
         return ((((0.98832232f * x + 0.0021932919f) * x - 1.6058296f) * x - 0.0013540642f) * x + 1.2490637f) * x + 0.50019288f;
+    }
+
+    private static double getNoise(Noise noise, double x, double y, double z) {
+        return noise.get(wrapped(x), wrapped(y), wrapped(z));
+    }
+
+    private static double wrapped(double raw) {
+        return raw - Mth.lfloor(raw / 33554432.0 + 0.5) * 33554432.0;
+    }
+
+    private static NoiseStack createNoise(RandomSource random, List<Integer> octaves) {
+
+        Pair<Integer, double[]> pair = makeAmplitudes(new IntRBTreeSet(octaves));
+        int firstOctave = pair.getFirst();
+        double[] amplitudes = pair.getSecond();
+
+        int n = amplitudes.length;
+        double valueFactor = Math.pow(2, n - 1) / (Math.pow(2, n) - 1);
+
+        NoiseStack.Builder builder = NoiseStack.builder();
+        for (int i = 0; i < amplitudes.length; i++) {
+            if (amplitudes[i] == 0.0) continue;
+            double frequency = Math.scalb(1.0, firstOctave + i);
+            builder.add(new PerlinNoise(random.forkPositional().fromHashOf("octave_" + (firstOctave + i))), frequency,(float) (amplitudes[i] * valueFactor));
+            valueFactor /= 2.0;
+        }
+        return builder.build();
+    }
+
+    private static Pair<Integer, double[]> makeAmplitudes(IntSortedSet octaveSet) {
+        if (octaveSet.isEmpty()) {
+            throw new IllegalArgumentException("Need some octaves!");
+        } else {
+            int lowFreqOctaves = -octaveSet.firstInt();
+            int highFreqOctaves = octaveSet.lastInt();
+            int octaves = lowFreqOctaves + highFreqOctaves + 1;
+            if (octaves < 1) {
+                throw new IllegalArgumentException("Total number of octaves needs to be >= 1");
+            } else {
+                DoubleList amplitudes = new DoubleArrayList(new double[octaves]);
+                IntBidirectionalIterator iterator = octaveSet.iterator();
+
+                while(iterator.hasNext()) {
+                    int octave = iterator.nextInt();
+                    amplitudes.set(octave + lowFreqOctaves, (double)1.0F);
+                }
+                double[] amplitudeArray = amplitudes.toDoubleArray();
+
+                return Pair.of(-lowFreqOctaves, amplitudeArray);
+            }
+        }
     }
 }

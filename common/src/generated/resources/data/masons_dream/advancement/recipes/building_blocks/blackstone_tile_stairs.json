@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:blackstone_tile_stairs"
+        "recipes": "masons_dream:blackstone_tile_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

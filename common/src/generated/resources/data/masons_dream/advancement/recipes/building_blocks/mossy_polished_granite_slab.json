@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_polished_granite_slab"
+        "recipes": "masons_dream:mossy_polished_granite_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

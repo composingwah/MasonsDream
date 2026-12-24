@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:packed_ice_stairs"
+        "recipes": "masons_dream:packed_ice_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

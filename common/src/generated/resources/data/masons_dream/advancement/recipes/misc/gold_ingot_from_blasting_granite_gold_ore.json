@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:gold_ingot_from_blasting_granite_gold_ore"
+        "recipes": "masons_dream:gold_ingot_from_blasting_granite_gold_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

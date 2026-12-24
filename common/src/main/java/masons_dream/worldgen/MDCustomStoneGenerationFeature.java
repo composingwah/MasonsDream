@@ -1,15 +1,28 @@
 package masons_dream.worldgen;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
+import it.unimi.dsi.fastutil.doubles.DoubleList;
+import it.unimi.dsi.fastutil.ints.IntBidirectionalIterator;
+import it.unimi.dsi.fastutil.ints.IntRBTreeSet;
+import it.unimi.dsi.fastutil.ints.IntSortedSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.synth.Noise;
+import net.minecraft.world.level.levelgen.synth.NoiseStack;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import masons_dream.Constants;
 import masons_dream.config.MDConfigAccess;
@@ -17,35 +30,64 @@ import masons_dream.config.MDConfigAccess;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class MDCustomStoneGenerationFeature extends Feature<MDCustomStoneGenerationConfig> {
+public record MDCustomStoneGenerationFeature(HolderSet<Block> replaceable, List<StoneTarget> targets) implements Feature {
     // A feature aiming to replace the vanilla blobs of stones like andesite, diorite, granite, tuff
 
-    public MDCustomStoneGenerationFeature(Codec<MDCustomStoneGenerationConfig> codec) {
-        super(codec);
+    public record StoneTarget(
+            BlockState rock,
+            int offset,
+            int minY,
+            int maxY,
+            float rarity,
+            float density,
+            float rockSizeModifier,
+            float stretchFactorXZ,
+            float stretchFactorY
+    ) {
+        @SuppressWarnings("SpellCheckingInspection")
+        public static final Codec<StoneTarget> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        BlockState.CODEC.fieldOf("rock").forGetter(StoneTarget::rock),
+                        Codec.INT.optionalFieldOf("offset", 320).forGetter(StoneTarget::offset),
+                        Codec.INT.fieldOf("minY").forGetter(StoneTarget::minY),
+                        Codec.INT.fieldOf("maxY").forGetter(StoneTarget::maxY),
+                        Codec.FLOAT.optionalFieldOf("rarity", 0.2F).forGetter(StoneTarget::rarity),
+                        Codec.FLOAT.optionalFieldOf("density", 0.8F).forGetter(StoneTarget::density),
+                        Codec.FLOAT.optionalFieldOf("rockSizeModifier", 10F).forGetter(StoneTarget::rockSizeModifier),
+                        Codec.FLOAT.optionalFieldOf("stretchFactorXZ", 1.0F).forGetter(StoneTarget::stretchFactorXZ),
+                        Codec.FLOAT.optionalFieldOf("stretchFactorY", 1.0F).forGetter(StoneTarget::stretchFactorY)
+                ).apply(instance, StoneTarget::new)
+        );
     }
 
-    private static final Map<Long, PerlinNoise> NOISE_CACHE = new ConcurrentHashMap<>();
+    public static final MapCodec<MDCustomStoneGenerationFeature> CODEC = RecordCodecBuilder.mapCodec( inst -> inst.group(
+            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("replaceable").forGetter(MDCustomStoneGenerationFeature::replaceable),
+            StoneTarget.CODEC.listOf().fieldOf("targets").forGetter(MDCustomStoneGenerationFeature::targets)
+    ).apply(inst, MDCustomStoneGenerationFeature::new));
+
+    private static final Map<Long, NoiseStack> NOISE_CACHE = new ConcurrentHashMap<>();
 
     @Override
-    public boolean place(FeaturePlaceContext<MDCustomStoneGenerationConfig> context) {
-        MDCustomStoneGenerationConfig config = context.config();
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        ChunkPos chunk = level.getChunk(origin).getPos();
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource randomSource, BlockPos origin) {
+        ChunkPos chunk = worldGenLevel.getChunk(origin).getPos();
 
         if (!MDConfigAccess.customStoneGeneration()) return false; // does not place feature if feature disabled
 
         // Seeded noise from world seed and chunk position for cross-chunk-consistency
-        long seed = level.getSeed();
-        PerlinNoise noise = NOISE_CACHE.computeIfAbsent(seed, s ->
-                PerlinNoise.create(new WorldgenRandom(new LegacyRandomSource(s)), List.of(-2, -1, 0)));
+        long seed = worldGenLevel.getSeed();
+        NoiseStack noise = NOISE_CACHE.computeIfAbsent(seed, s -> createNoise(
+                randomSource, List.of(-2, -1, 0)));
 
         int minX = chunk.getMinBlockX();
         int minZ = chunk.getMinBlockZ();
-        int levelMinY = level.getMinY();
-        int levelMaxY = level.getMaxY();
+        int levelMinY = worldGenLevel.getMinY();
+        int levelMaxY = worldGenLevel.getMaxY();
 
-        record Prepared(MDCustomStoneGenerationConfig.StoneTarget target,
+        record Prepared(StoneTarget target,
                         int offset, int minY, int maxY, float rarity, float density,
                         float sizeMod, float stretchXZ, float stretchY) {
         }
@@ -56,7 +98,7 @@ public class MDCustomStoneGenerationFeature extends Feature<MDCustomStoneGenerat
         int offsetMinY = levelMinY + 64;
         int offsetMaxY = levelMaxY - 319;
 
-        for (MDCustomStoneGenerationConfig.StoneTarget target : config.targets()) {
+        for (StoneTarget target : targets) {
             int targetMinY = Math.clamp(target.minY() + offsetMinY, levelMinY, levelMaxY - 1);
             int targetMaxY = Math.clamp(target.maxY() + offsetMaxY, targetMinY, levelMaxY);
             if (targetMaxY - targetMinY < 14) {
@@ -82,10 +124,10 @@ public class MDCustomStoneGenerationFeature extends Feature<MDCustomStoneGenerat
             return false;
         }
 
-        Set<Block> replaceable = new HashSet<>();
-        config.replaceable().forEach(holder -> replaceable.add(holder.value()));
+        Set<Block> replaceableBlocks = new HashSet<>();
+        replaceable.forEach(holder -> replaceableBlocks.add(holder.value()));
 
-        if (replaceable.isEmpty()) {
+        if (replaceableBlocks.isEmpty()) {
             Constants.LOG.info("replaceable is empty!");
             return false;
         }
@@ -98,9 +140,9 @@ public class MDCustomStoneGenerationFeature extends Feature<MDCustomStoneGenerat
                 for (int dz = 0; dz < 16; dz++) {
 
                     pos.set(minX + dx, dy, minZ + dz);
-                    BlockState current = level.getBlockState(pos);
+                    BlockState current = worldGenLevel.getBlockState(pos);
 
-                    if (!replaceable.contains(current.getBlock())) continue;
+                    if (!replaceableBlocks.contains(current.getBlock())) continue;
 
                     for (Prepared p : preparedList) {
                         // If outside range or not replaceable block, try next set in List
@@ -117,18 +159,18 @@ public class MDCustomStoneGenerationFeature extends Feature<MDCustomStoneGenerat
                         double noiseY = (dy + 0.5 + p.offset() * 1000) / p.stretchY();
                         double noiseZ = (minZ + dz + 0.5 + p.offset() * 1000) / p.stretchXZ();
 
-                        double largeNoise = noise.getValue(
+                        double largeNoise = getNoise(noise,
                                 (noiseX + p.offset() * 1000) / p.sizeMod(),
                                 (noiseY + p.offset() * 1000) / p.sizeMod(),
                                 (noiseZ + p.offset() * 1000) / p.sizeMod()
                         );
                         if (Math.clamp(uniformNoiseValue(largeNoise), 0, 1) > p.rarity()) continue;
 
-                        double smallNoise = noise.getValue(noiseX, noiseY, noiseZ);
+                        double smallNoise = getNoise(noise, noiseX, noiseY, noiseZ);
 
                         if (Math.clamp(uniformNoiseValue(smallNoise), 0, 1) > taperedDensity) continue;
 
-                        level.setBlock(pos, p.target().rock(), 2);
+                        worldGenLevel.setBlock(pos, p.target().rock(), 2);
 
                         placed = true;
                         break;
@@ -165,5 +207,56 @@ public class MDCustomStoneGenerationFeature extends Feature<MDCustomStoneGenerat
          * Approximation on interval [ -0.8, 0.8 ] with a polynomial of degree 5.
          */
         return ((((0.98832232f * x + 0.0021932919f) * x - 1.6058296f) * x - 0.0013540642f) * x + 1.2490637f) * x + 0.50019288f;
+    }
+
+    private static double getNoise(Noise noise, double x, double y, double z) {
+        return noise.get(wrapped(x), wrapped(y), wrapped(z));
+    }
+
+    private static double wrapped(double raw) {
+        return raw - Mth.lfloor(raw / 33554432.0 + 0.5) * 33554432.0;
+    }
+
+    private static NoiseStack createNoise(RandomSource random, List<Integer> octaves) {
+
+        Pair<Integer, double[]> pair = makeAmplitudes(new IntRBTreeSet(octaves));
+        int firstOctave = pair.getFirst();
+        double[] amplitudes = pair.getSecond();
+
+        int n = amplitudes.length;
+        double valueFactor = Math.pow(2, n - 1) / (Math.pow(2, n) - 1);
+
+        NoiseStack.Builder builder = NoiseStack.builder();
+        for (int i = 0; i < amplitudes.length; i++) {
+            if (amplitudes[i] == 0.0) continue;
+            double frequency = Math.scalb(1.0, firstOctave + i);
+            builder.add(new PerlinNoise(random.forkPositional().fromHashOf("octave_" + (firstOctave + i))), frequency,(float) (amplitudes[i] * valueFactor));
+            valueFactor /= 2.0;
+        }
+        return builder.build();
+    }
+
+    private static Pair<Integer, double[]> makeAmplitudes(IntSortedSet octaveSet) {
+        if (octaveSet.isEmpty()) {
+            throw new IllegalArgumentException("Need some octaves!");
+        } else {
+            int lowFreqOctaves = -octaveSet.firstInt();
+            int highFreqOctaves = octaveSet.lastInt();
+            int octaves = lowFreqOctaves + highFreqOctaves + 1;
+            if (octaves < 1) {
+                throw new IllegalArgumentException("Total number of octaves needs to be >= 1");
+            } else {
+                DoubleList amplitudes = new DoubleArrayList(new double[octaves]);
+                IntBidirectionalIterator iterator = octaveSet.iterator();
+
+                while(iterator.hasNext()) {
+                    int octave = iterator.nextInt();
+                    amplitudes.set(octave + lowFreqOctaves, (double)1.0F);
+                }
+                double[] amplitudeArray = amplitudes.toDoubleArray();
+
+                return Pair.of(-lowFreqOctaves, amplitudeArray);
+            }
+        }
     }
 }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_dripstone_slab_from_stonecutting_dripstone_bricks"
+        "recipes": "masons_dream:cobbled_dripstone_slab_from_stonecutting_dripstone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

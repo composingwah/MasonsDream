@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:raw_copper_slab"
+        "recipes": "masons_dream:raw_copper_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

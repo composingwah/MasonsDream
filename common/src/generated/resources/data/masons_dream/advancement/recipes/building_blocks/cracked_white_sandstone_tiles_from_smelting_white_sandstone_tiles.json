@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cracked_white_sandstone_tiles_from_smelting_white_sandstone_tiles"
+        "recipes": "masons_dream:cracked_white_sandstone_tiles_from_smelting_white_sandstone_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

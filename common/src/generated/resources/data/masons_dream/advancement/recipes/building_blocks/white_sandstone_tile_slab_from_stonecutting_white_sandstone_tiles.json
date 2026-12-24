@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:white_sandstone_tile_slab_from_stonecutting_white_sandstone_tiles"
+        "recipes": "masons_dream:white_sandstone_tile_slab_from_stonecutting_white_sandstone_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

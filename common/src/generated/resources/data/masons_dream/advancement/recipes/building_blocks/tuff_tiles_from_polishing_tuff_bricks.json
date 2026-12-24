@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:tuff_tiles_from_polishing_tuff_bricks"
+        "recipes": "masons_dream:tuff_tiles_from_polishing_tuff_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

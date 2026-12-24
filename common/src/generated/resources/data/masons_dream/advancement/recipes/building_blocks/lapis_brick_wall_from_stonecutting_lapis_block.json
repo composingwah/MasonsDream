@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:lapis_brick_wall_from_stonecutting_lapis_block"
+        "recipes": "masons_dream:lapis_brick_wall_from_stonecutting_lapis_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

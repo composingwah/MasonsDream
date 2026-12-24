@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:coal_from_smelting_andesite_coal_ore"
+        "recipes": "masons_dream:coal_from_smelting_andesite_coal_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

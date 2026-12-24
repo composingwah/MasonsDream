@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:lapis_lazuli_from_blasting_tuff_lapis_ore"
+        "recipes": "masons_dream:lapis_lazuli_from_blasting_tuff_lapis_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

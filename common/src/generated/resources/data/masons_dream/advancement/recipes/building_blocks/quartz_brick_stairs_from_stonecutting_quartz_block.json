@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:quartz_brick_stairs_from_stonecutting_quartz_block"
+        "recipes": "masons_dream:quartz_brick_stairs_from_stonecutting_quartz_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

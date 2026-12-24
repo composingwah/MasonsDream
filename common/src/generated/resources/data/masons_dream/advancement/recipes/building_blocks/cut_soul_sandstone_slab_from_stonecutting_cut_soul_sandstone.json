@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_soul_sandstone_slab_from_stonecutting_cut_soul_sandstone"
+        "recipes": "masons_dream:cut_soul_sandstone_slab_from_stonecutting_cut_soul_sandstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

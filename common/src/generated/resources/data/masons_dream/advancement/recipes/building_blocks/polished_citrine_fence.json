@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_citrine_fence"
+        "recipes": "masons_dream:polished_citrine_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

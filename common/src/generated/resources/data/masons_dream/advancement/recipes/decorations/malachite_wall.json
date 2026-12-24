@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:malachite_wall"
+        "recipes": "masons_dream:malachite_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

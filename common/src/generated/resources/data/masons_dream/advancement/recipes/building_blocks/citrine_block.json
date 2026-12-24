@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:citrine_block"
+        "recipes": "masons_dream:citrine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

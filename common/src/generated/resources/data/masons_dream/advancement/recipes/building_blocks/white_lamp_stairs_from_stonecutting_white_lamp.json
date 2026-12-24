@@ -17,7 +17,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:white_lamp_stairs_from_stonecutting_white_lamp"
+        "recipes": "masons_dream:white_lamp_stairs_from_stonecutting_white_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

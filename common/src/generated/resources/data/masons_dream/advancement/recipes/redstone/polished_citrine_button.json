@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_citrine_button"
+        "recipes": "masons_dream:polished_citrine_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

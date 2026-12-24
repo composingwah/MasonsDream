@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:rose_quartz_wall"
+        "recipes": "masons_dream:rose_quartz_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

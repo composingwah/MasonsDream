@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_cobbled_calcite_from_stonecutting_mossy_calcite_tiles"
+        "recipes": "masons_dream:mossy_cobbled_calcite_from_stonecutting_mossy_calcite_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

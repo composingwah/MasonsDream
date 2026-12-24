@@ -9,7 +9,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:white_sandstone_tile_wall"
+        "recipes": "masons_dream:white_sandstone_tile_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

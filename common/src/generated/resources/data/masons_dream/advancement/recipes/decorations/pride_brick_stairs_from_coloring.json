@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:pride_brick_stairs_from_coloring"
+        "recipes": "masons_dream:pride_brick_stairs_from_coloring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

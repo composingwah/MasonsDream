@@ -15,9 +15,8 @@ public class MDPressurePlateBlock extends PressurePlateBlock {
                         .jumpFactor(Blocks.AIR.getJumpFactor())
                         .speedFactor(Blocks.AIR.getSpeedFactor())
                         .friction(Blocks.AIR.getFriction())
-                        .pushReaction(PushReaction.DESTROY)
                         .noCollision()
-                        .pushReaction(PushReaction.DESTROY));
+                        .pushReaction(PushReaction.POPPED));
     }
     public MDPressurePlateBlock(BlockSetType type, Properties properties, int time) {
         super(type,
@@ -26,9 +25,8 @@ public class MDPressurePlateBlock extends PressurePlateBlock {
                         .jumpFactor(Blocks.AIR.getJumpFactor())
                         .speedFactor(Blocks.AIR.getSpeedFactor())
                         .friction(Blocks.AIR.getFriction())
-                        .pushReaction(PushReaction.DESTROY)
                         .noCollision()
-                        .pushReaction(PushReaction.DESTROY));
+                        .pushReaction(PushReaction.POPPED));
         pressedTime = time;
     }
 

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:dripstone_brick_slab_from_stonecutting_dripstone_bricks"
+        "recipes": "masons_dream:dripstone_brick_slab_from_stonecutting_dripstone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

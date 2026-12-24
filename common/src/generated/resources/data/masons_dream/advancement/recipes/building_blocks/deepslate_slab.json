@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:deepslate_slab"
+        "recipes": "masons_dream:deepslate_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

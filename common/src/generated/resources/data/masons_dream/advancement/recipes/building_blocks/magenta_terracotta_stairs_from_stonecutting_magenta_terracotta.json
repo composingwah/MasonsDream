@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:magenta_terracotta_stairs_from_stonecutting_magenta_terracotta"
+        "recipes": "masons_dream:magenta_terracotta_stairs_from_stonecutting_magenta_terracotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

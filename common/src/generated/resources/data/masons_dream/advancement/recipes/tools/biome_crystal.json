@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:biome_crystal"
+        "recipes": "masons_dream:biome_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:purpur_gence_gate"
+        "recipes": "masons_dream:purpur_gence_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

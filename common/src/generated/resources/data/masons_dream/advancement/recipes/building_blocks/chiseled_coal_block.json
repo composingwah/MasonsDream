@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:chiseled_coal_block"
+        "recipes": "masons_dream:chiseled_coal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

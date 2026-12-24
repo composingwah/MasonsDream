@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:blue_stained_glass_pane_from_horizontal_pane"
+        "recipes": "masons_dream:blue_stained_glass_pane_from_horizontal_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

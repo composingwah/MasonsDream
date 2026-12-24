@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:pink_terracotta_slab_from_stonecutting_pink_terracotta"
+        "recipes": "masons_dream:pink_terracotta_slab_from_stonecutting_pink_terracotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

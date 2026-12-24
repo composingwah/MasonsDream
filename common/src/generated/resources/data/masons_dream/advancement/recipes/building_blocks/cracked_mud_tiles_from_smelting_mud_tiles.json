@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cracked_mud_tiles_from_smelting_mud_tiles"
+        "recipes": "masons_dream:cracked_mud_tiles_from_smelting_mud_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

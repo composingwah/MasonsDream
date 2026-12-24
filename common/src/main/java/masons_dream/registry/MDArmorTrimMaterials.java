@@ -5,26 +5,25 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import masons_dream.Constants;
 
 public class MDArmorTrimMaterials {
     public static final ResourceKey<TrimMaterial> MALACHITE = ResourceKey.create(
-            Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "malachite")
+            Registries.TRIM_MATERIAL, Constants.id("malachite")
     );
     public static final ResourceKey<TrimMaterial> CITRINE = ResourceKey.create(
-            Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "citrine")
+            Registries.TRIM_MATERIAL, Constants.id("citrine")
     );
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
         context.register(MALACHITE, new TrimMaterial(
-                MaterialAssetGroup.create("malachite"),
+                Constants.id("trim/malachite"),
                 Component.translatable("trim_material.masons_dream.malachite")
                         .withColor(0x196F3D)
         ));
         context.register(CITRINE, new TrimMaterial(
-                MaterialAssetGroup.create("citrine"),
+                Constants.id("trim/citrine"),
                 Component.translatable("trim_material.masons_dream.citrine")
                         .withColor(0xF6DE72)
         ));

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_polished_deepslate_from_polishing_mossy_deepslate"
+        "recipes": "masons_dream:mossy_polished_deepslate_from_polishing_mossy_deepslate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

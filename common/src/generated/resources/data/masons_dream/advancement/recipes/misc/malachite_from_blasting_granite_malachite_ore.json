@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:malachite_from_blasting_granite_malachite_ore"
+        "recipes": "masons_dream:malachite_from_blasting_granite_malachite_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

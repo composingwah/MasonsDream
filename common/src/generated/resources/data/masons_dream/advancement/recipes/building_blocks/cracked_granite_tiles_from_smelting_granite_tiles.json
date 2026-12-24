@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cracked_granite_tiles_from_smelting_granite_tiles"
+        "recipes": "masons_dream:cracked_granite_tiles_from_smelting_granite_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

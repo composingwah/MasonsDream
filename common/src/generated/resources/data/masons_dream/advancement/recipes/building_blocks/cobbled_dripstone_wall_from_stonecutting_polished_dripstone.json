@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_dripstone_wall_from_stonecutting_polished_dripstone"
+        "recipes": "masons_dream:cobbled_dripstone_wall_from_stonecutting_polished_dripstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

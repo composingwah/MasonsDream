@@ -9,7 +9,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:tuff_tile_slab"
+        "recipes": "masons_dream:tuff_tile_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

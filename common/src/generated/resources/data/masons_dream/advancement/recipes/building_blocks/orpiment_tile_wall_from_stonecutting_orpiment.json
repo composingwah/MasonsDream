@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:orpiment_tile_wall_from_stonecutting_orpiment"
+        "recipes": "masons_dream:orpiment_tile_wall_from_stonecutting_orpiment"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

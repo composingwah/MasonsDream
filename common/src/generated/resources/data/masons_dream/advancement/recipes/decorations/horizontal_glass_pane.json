@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:horizontal_glass_pane"
+        "recipes": "masons_dream:horizontal_glass_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

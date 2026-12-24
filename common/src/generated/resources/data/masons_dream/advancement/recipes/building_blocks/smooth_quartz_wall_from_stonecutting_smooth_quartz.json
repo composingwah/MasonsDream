@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:smooth_quartz_wall_from_stonecutting_smooth_quartz"
+        "recipes": "masons_dream:smooth_quartz_wall_from_stonecutting_smooth_quartz"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

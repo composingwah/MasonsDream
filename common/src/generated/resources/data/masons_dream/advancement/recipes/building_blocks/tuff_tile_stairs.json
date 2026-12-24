@@ -9,7 +9,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:tuff_tile_stairs"
+        "recipes": "masons_dream:tuff_tile_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

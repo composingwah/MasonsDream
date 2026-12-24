@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:citrine_adorned_brick_stairs_from_stonecutting_citrine_adorned_bricks"
+        "recipes": "masons_dream:citrine_adorned_brick_stairs_from_stonecutting_citrine_adorned_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

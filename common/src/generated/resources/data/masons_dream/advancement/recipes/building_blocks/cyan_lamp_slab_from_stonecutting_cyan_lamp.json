@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cyan_lamp_slab_from_stonecutting_cyan_lamp"
+        "recipes": "masons_dream:cyan_lamp_slab_from_stonecutting_cyan_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

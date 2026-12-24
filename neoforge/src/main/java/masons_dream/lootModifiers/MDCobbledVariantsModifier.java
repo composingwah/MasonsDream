@@ -3,6 +3,7 @@ package masons_dream.lootModifiers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import masons_dream.data.MDCobbledVariantDrops;
 
 import java.util.List;
+import java.util.Optional;
 
 @SuppressWarnings("NullableProblems")
 public class MDCobbledVariantsModifier extends LootModifier {
@@ -23,15 +25,18 @@ public class MDCobbledVariantsModifier extends LootModifier {
             instance -> codecStart(instance).apply(instance, MDCobbledVariantsModifier::new)
     );
 
-    public MDCobbledVariantsModifier(LootItemCondition[] conditions, int priority) {
-        super(conditions, priority);
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public MDCobbledVariantsModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-        ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
-        BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+        BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
         if (state == null) return loot;
+        if (!MDCobbledVariantDrops.MAPPINGS.containsKey(state.getBlock())) return loot;
+
+        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
 
         List<ItemStack> newDrops = MDCobbledVariantDrops.apply(loot, state, tool,
                 () -> context.getLevel().registryAccess()
@@ -39,7 +44,6 @@ public class MDCobbledVariantsModifier extends LootModifier {
         if (newDrops == null) return loot;
         return new ObjectArrayList<>(newDrops);
     }
-
 
     @Override
     public MapCodec<? extends IGlobalLootModifier> codec() {

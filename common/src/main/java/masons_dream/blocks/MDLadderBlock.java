@@ -7,7 +7,7 @@ import net.minecraft.world.level.material.PushReaction;
 public class MDLadderBlock extends LadderBlock {
     public MDLadderBlock(Properties properties) {
         super(properties
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .noOcclusion()
         );
     }

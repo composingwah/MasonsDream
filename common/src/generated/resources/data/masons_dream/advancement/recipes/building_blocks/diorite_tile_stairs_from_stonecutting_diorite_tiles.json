@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:diorite_tile_stairs_from_stonecutting_diorite_tiles"
+        "recipes": "masons_dream:diorite_tile_stairs_from_stonecutting_diorite_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

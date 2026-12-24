@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:red_sandstone_tile_stairs_from_stonecutting_smooth_red_sandstone"
+        "recipes": "masons_dream:red_sandstone_tile_stairs_from_stonecutting_smooth_red_sandstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

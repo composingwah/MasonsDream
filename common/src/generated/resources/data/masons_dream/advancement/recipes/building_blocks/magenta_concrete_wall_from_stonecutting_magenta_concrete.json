@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:magenta_concrete_wall_from_stonecutting_magenta_concrete"
+        "recipes": "masons_dream:magenta_concrete_wall_from_stonecutting_magenta_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

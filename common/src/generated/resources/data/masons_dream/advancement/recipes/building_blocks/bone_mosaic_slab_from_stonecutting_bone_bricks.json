@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:bone_mosaic_slab_from_stonecutting_bone_bricks"
+        "recipes": "masons_dream:bone_mosaic_slab_from_stonecutting_bone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

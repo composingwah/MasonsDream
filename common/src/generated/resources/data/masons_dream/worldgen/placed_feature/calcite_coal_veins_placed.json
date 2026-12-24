@@ -17,31 +17,34 @@
       "heightmap": "OCEAN_FLOOR_WG"
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": 0,
-      "y_spread": {
+      "type": "minecraft:offset",
+      "x": 0,
+      "y": {
         "type": "minecraft:uniform",
         "max_inclusive": 0,
         "min_inclusive": -16
-      }
+      },
+      "z": 0
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": 0,
-      "y_spread": {
+      "type": "minecraft:offset",
+      "x": 0,
+      "y": {
         "type": "minecraft:uniform",
         "max_inclusive": 0,
         "min_inclusive": -16
-      }
+      },
+      "z": 0
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": 0,
-      "y_spread": {
+      "type": "minecraft:offset",
+      "x": 0,
+      "y": {
         "type": "minecraft:uniform",
         "max_inclusive": 0,
         "min_inclusive": -16
-      }
+      },
+      "z": 0
     },
     {
       "type": "minecraft:block_predicate_filter",

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:brown_terracotta_slab_from_stonecutting_brown_terracotta"
+        "recipes": "masons_dream:brown_terracotta_slab_from_stonecutting_brown_terracotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

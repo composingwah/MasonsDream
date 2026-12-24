@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_redstone_button"
+        "recipes": "masons_dream:polished_redstone_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

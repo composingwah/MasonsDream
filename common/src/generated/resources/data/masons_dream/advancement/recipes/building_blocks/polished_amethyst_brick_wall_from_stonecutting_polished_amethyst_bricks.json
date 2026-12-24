@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_amethyst_brick_wall_from_stonecutting_polished_amethyst_bricks"
+        "recipes": "masons_dream:polished_amethyst_brick_wall_from_stonecutting_polished_amethyst_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

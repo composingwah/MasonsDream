@@ -3,10 +3,10 @@
     "count": 8,
     "id": "minecraft:amethyst_shard"
   },
-  "max_uses": 10.0,
+  "max_uses": 10,
   "reputation_discount": 0.05,
   "wants": {
     "id": "minecraft:emerald"
   },
-  "xp": 3.0
+  "xp": 3
 }

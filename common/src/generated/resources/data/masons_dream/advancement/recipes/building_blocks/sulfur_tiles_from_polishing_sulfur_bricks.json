@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:sulfur_tiles_from_polishing_sulfur_bricks"
+        "recipes": "masons_dream:sulfur_tiles_from_polishing_sulfur_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

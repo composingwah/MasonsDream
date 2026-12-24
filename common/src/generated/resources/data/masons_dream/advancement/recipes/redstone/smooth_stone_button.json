@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:smooth_stone_button"
+        "recipes": "masons_dream:smooth_stone_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

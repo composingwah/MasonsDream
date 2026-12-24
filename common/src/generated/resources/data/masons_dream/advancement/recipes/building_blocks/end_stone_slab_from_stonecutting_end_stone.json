@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:end_stone_slab_from_stonecutting_end_stone"
+        "recipes": "masons_dream:end_stone_slab_from_stonecutting_end_stone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

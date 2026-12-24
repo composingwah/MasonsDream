@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_sandstone_wall_from_stonecutting_sandstone"
+        "recipes": "masons_dream:cut_sandstone_wall_from_stonecutting_sandstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

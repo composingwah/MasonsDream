@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:fired_mud_wall_from_stonecutting_fired_mud_block"
+        "recipes": "masons_dream:fired_mud_wall_from_stonecutting_fired_mud_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

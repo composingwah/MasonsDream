@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:purple_lamp_stairs_from_stonecutting_purple_lamp"
+        "recipes": "masons_dream:purple_lamp_stairs_from_stonecutting_purple_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

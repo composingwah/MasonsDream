@@ -18,6 +18,7 @@
     }
   ],
   "type": "minecraft:smelting",
+  "cookingtime": 200,
   "experience": 1.0,
   "group": "misc",
   "ingredient": "masons_dream:powdered_biome_catalyst",

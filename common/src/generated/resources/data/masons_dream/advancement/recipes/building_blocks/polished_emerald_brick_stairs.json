@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_emerald_brick_stairs"
+        "recipes": "masons_dream:polished_emerald_brick_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_redstone_brick_wall_from_stonecutting_redstone_block"
+        "recipes": "masons_dream:polished_redstone_brick_wall_from_stonecutting_redstone_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

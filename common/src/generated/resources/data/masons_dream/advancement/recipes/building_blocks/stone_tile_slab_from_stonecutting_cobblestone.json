@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:stone_tile_slab_from_stonecutting_cobblestone"
+        "recipes": "masons_dream:stone_tile_slab_from_stonecutting_cobblestone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_packed_ice_stairs_from_stonecutting_packed_ice"
+        "recipes": "masons_dream:cut_packed_ice_stairs_from_stonecutting_packed_ice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:blue_ice_brick_slab_from_stonecutting_blue_ice_bricks"
+        "recipes": "masons_dream:blue_ice_brick_slab_from_stonecutting_blue_ice_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

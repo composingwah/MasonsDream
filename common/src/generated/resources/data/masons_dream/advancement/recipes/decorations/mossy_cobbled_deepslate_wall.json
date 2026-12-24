@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_cobbled_deepslate_wall"
+        "recipes": "masons_dream:mossy_cobbled_deepslate_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

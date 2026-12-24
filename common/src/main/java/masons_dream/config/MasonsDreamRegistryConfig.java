@@ -21,7 +21,7 @@ import net.minecraft.resources.Identifier;
 public class MasonsDreamRegistryConfig extends Config {
 
     public MasonsDreamRegistryConfig() {
-        super(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "masons_dream_registry_config"));
+        super(Constants.id("masons_dream_registry_config"));
     }
 
         @Name("Biomes O'Plenty compatibility")

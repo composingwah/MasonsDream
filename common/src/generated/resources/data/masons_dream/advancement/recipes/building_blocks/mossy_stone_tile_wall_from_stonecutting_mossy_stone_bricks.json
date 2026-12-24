@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_stone_tile_wall_from_stonecutting_mossy_stone_bricks"
+        "recipes": "masons_dream:mossy_stone_tile_wall_from_stonecutting_mossy_stone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

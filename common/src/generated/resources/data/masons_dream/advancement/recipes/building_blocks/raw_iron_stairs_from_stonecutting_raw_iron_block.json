@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:raw_iron_stairs_from_stonecutting_raw_iron_block"
+        "recipes": "masons_dream:raw_iron_stairs_from_stonecutting_raw_iron_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

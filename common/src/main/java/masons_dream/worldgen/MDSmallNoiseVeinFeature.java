@@ -1,18 +1,28 @@
 package masons_dream.worldgen;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
+import it.unimi.dsi.fastutil.doubles.DoubleList;
+import it.unimi.dsi.fastutil.ints.IntBidirectionalIterator;
+import it.unimi.dsi.fastutil.ints.IntRBTreeSet;
+import it.unimi.dsi.fastutil.ints.IntSortedSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.synth.Noise;
+import net.minecraft.world.level.levelgen.synth.NoiseStack;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import masons_dream.config.MDConfigAccess;
 
@@ -22,67 +32,84 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class MDSmallNoiseVeinFeature extends Feature<MDSmallNoiseVeinConfig> {
+public record MDSmallNoiseVeinFeature(BlockState oreBlock, BlockState rawOreBlock, BlockState fillerBlock,
+                                      HolderSet<Block> replaceable, HolderSet<Biome> biomes,
+                                      int radius, int verticalStretch, int minY, int maxY,
+                                      float stretchFactorXZ, float stretchFactorY,
+                                      float minRichness, float maxRichness, float threshold, float rawOreChance) implements Feature {
     // A highly customizable Feature capable of placing Veins in the ground somewhat in between the vanilla large Ore Veins and the default small Ore blobs
-
-    public MDSmallNoiseVeinFeature(Codec<MDSmallNoiseVeinConfig> codec) {
-        super(codec);
-    }
-
-    private static final Map<Long, PerlinNoise> NOISE_CACHE = new ConcurrentHashMap<>();
+    public static final MapCodec<MDSmallNoiseVeinFeature> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
+            BlockState.CODEC.fieldOf("ore_block").forGetter(f -> f.oreBlock),
+            BlockState.CODEC.fieldOf("raw_ore_block").forGetter(f -> f.rawOreBlock),
+            BlockState.CODEC.fieldOf("filler_block").forGetter(f -> f.fillerBlock),
+            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("replaceable").forGetter(f -> f.replaceable),
+            Biome.LIST_CODEC.fieldOf("biomes").forGetter(f -> f.biomes),
+            Codec.INT.optionalFieldOf("radius", 16).forGetter(f -> f.radius),
+            Codec.INT.optionalFieldOf("verticalStretch", 16).forGetter(f -> f.verticalStretch),
+            Codec.INT.optionalFieldOf("min_y", -63).forGetter(f -> f.minY),
+            Codec.INT.optionalFieldOf("max_y", 320).forGetter(f -> f.maxY),
+            Codec.FLOAT.optionalFieldOf("stretchFactorXZ", 1.0F).forGetter(f -> f.stretchFactorXZ),
+            Codec.FLOAT.optionalFieldOf("stretchFactorY", 1.0F).forGetter(f -> f.stretchFactorY),
+            Codec.FLOAT.optionalFieldOf("minRichness", 0.1F).forGetter(f -> f.minRichness),
+            Codec.FLOAT.optionalFieldOf("maxRichness", 0.3F).forGetter(f -> f.maxRichness),
+            Codec.FLOAT.optionalFieldOf("threshold", 0.4F).forGetter(f -> f.threshold),
+            Codec.FLOAT.optionalFieldOf("raw_ore_chance", 0.02F).forGetter(f -> f.rawOreChance)
+    ).apply(inst, MDSmallNoiseVeinFeature::new));
 
     @Override
-    public boolean place(FeaturePlaceContext<MDSmallNoiseVeinConfig> context) {
-        MDSmallNoiseVeinConfig config = context.config();
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
-        HolderSet<Biome> correctBiomes = config.biomes();
+    public MapCodec<MDSmallNoiseVeinFeature> codec() {
+        return CODEC;
+    }
+
+    private static final Map<Long, NoiseStack> NOISE_CACHE = new ConcurrentHashMap<>();
+
+    @Override
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource randomSource, BlockPos origin) {
 
         int configMinY;
         int configMaxY;
 
-        if (config.maxY() > config.minY()) {
-            configMinY = config.minY();
-            configMaxY = config.maxY();
+        if (this.maxY > this.minY) {
+            configMinY = this.minY;
+            configMaxY = this.maxY;
         } else {
-            configMinY = config.maxY();
-            configMaxY = config.minY();
+            configMinY = this.maxY;
+            configMaxY = this.minY;
         }
 
         if (!MDConfigAccess.generateCustomOreVeins()
-                || !correctBiomes.contains(level.getBiome(origin))) return false; // does not place feature if feature disabled or origin at wrong biome
+                || !biomes.contains(worldGenLevel.getBiome(origin))) return false; // does not place feature if feature disabled or origin at wrong biome
 
         boolean placed = false;
-        int radius = Math.clamp(config.radius(), 1, 16);
-        int verticalStretch = Math.max(config.verticalStretch(), 1);
-        int minY = Math.max(Math.max(configMinY, level.getMinY()), origin.getY() - verticalStretch);
-        int maxY = Math.min(Math.min(configMaxY, level.getMaxY()), origin.getY() + verticalStretch);
+        int radius = Math.clamp(this.radius, 1, 16);
+        int verticalStretch = Math.max(this.verticalStretch, 1);
+        int minY = Math.max(Math.max(configMinY, worldGenLevel.getMinY()), origin.getY() - verticalStretch);
+        int maxY = Math.min(Math.min(configMaxY, worldGenLevel.getMaxY()), origin.getY() + verticalStretch);
 
         if (minY >= maxY) return false;
 
-        BlockState fillerBlock = MasonsDreamOreGenUtils.withCustomOresFiltered(config.fillerBlock());
-        BlockState oreBlock = MasonsDreamOreGenUtils.withCustomOresFiltered(config.oreBlock());
-        BlockState rawOreBlock = MasonsDreamOreGenUtils.withCustomOresFiltered(config.rawOreBlock());
+        BlockState fillerBlock = MasonsDreamOreGenUtils.withCustomOresFiltered(this.fillerBlock);
+        BlockState oreBlock = MasonsDreamOreGenUtils.withCustomOresFiltered(this.oreBlock);
+        BlockState rawOreBlock = MasonsDreamOreGenUtils.withCustomOresFiltered(this.rawOreBlock);
 
-        float minRichness = config.minRichness();
-        float maxRichness = config.maxRichness();
-        float rawOreChance = config.rawOreChance();
+        float minRichness = this.minRichness;
+        float maxRichness = this.maxRichness;
+        float rawOreChance = this.rawOreChance;
         int ox = origin.getX();
         int oz = origin.getZ();
 
         Set<Block> replaceable = new HashSet<>();
-        config.replaceable().forEach(holder -> replaceable.add(holder.value()));
+        this.replaceable.forEach(holder -> replaceable.add(holder.value()));
 
         // Seeded noise from world seed and chunk position for cross-chunk-consistency
-        long seed = level.getSeed();
-        PerlinNoise noise = NOISE_CACHE.computeIfAbsent(seed, s ->
-                PerlinNoise.create(new WorldgenRandom(new LegacyRandomSource(s)), List.of(-2, -1, 0)));
+        long seed = worldGenLevel.getSeed();
+        NoiseStack noise = NOISE_CACHE.computeIfAbsent(seed, s -> createNoise(
+                randomSource, List.of(-2, -1, 0)));
 
-        float stretchFactorXZ = Math.clamp(config.stretchFactorXZ(), 0.00001F, 10000);
-        float stretchFactorY = Math.clamp(config.stretchFactorY(), 0.00001F, 10000);
+        float stretchFactorXZ = Math.clamp(this.stretchFactorXZ, 0.00001F, 10000);
+        float stretchFactorY = Math.clamp(this.stretchFactorY, 0.00001F, 10000);
 
-        double threshold = Math.clamp(config.threshold(), 0, 1);
+        double threshold = Math.clamp(this.threshold, 0, 1);
 
         double[] edgeScaling = new double[radius * 2 + 1];
         for (int i = -radius; i <= radius; i++) {
@@ -121,7 +148,7 @@ public class MDSmallNoiseVeinFeature extends Feature<MDSmallNoiseVeinConfig> {
                     double scalingFactor = xyScaling * edgeScaling[dz + radius];
 
                     pos.set(ox + dx, dy, oz + dz);
-                    BlockState current = level.getBlockState(pos);
+                    BlockState current = worldGenLevel.getBlockState(pos);
 
                     // If the block at the current position should not be replaced continue to the next position
                     if (!replaceable.contains(current.getBlock())
@@ -130,7 +157,7 @@ public class MDSmallNoiseVeinFeature extends Feature<MDSmallNoiseVeinConfig> {
                             || current == fillerBlock) continue;
                     double noiseZ = nz[dz + radius];
                     // Sampling not chunk-relative noiseValue at world coordinates
-                    double noiseValue = noise.getValue(noiseX, noiseY, noiseZ);
+                    double noiseValue = getNoise(noise, noiseX, noiseY, noiseZ);
                     // Approximately linearizes the noiseValue, so that each number between 0 and 1 is equally likely
                     double linearNoise = uniformNoiseValue(noiseValue);
 
@@ -141,14 +168,14 @@ public class MDSmallNoiseVeinFeature extends Feature<MDSmallNoiseVeinConfig> {
 
                     if (scaledNoiseValue <= threshold) { // If the scaledNoiseValue is bigger than the threshold
                         double richness = Mth.clampedMap(scaledNoiseValue, threshold, 1, minRichness, maxRichness);
-                        if (random.nextFloat() < richness) {
+                        if (randomSource.nextFloat() < richness) {
                             // Place ore or raw ore block
-                            BlockState toPlace = random.nextFloat() < rawOreChance
+                            BlockState toPlace = randomSource.nextFloat() < rawOreChance
                                     ? rawOreBlock : oreBlock;
-                            level.setBlock(pos, toPlace, 2);
+                            worldGenLevel.setBlock(pos, toPlace, 2);
                         } else {
                             // Place filler block in the shell of the vein
-                            level.setBlock(pos, fillerBlock, 2);
+                            worldGenLevel.setBlock(pos, fillerBlock, 2);
                         }
                         placed = true;
                     }
@@ -183,5 +210,56 @@ public class MDSmallNoiseVeinFeature extends Feature<MDSmallNoiseVeinConfig> {
          * Approximation on interval [ -0.8, 0.8 ] with a polynomial of degree 5.
          */
         return ((((0.98832232f * x + 0.0021932919f) * x - 1.6058296f) * x - 0.0013540642f) * x + 1.2490637f) * x + 0.50019288f;
+    }
+
+    private static double getNoise(Noise noise, double x, double y, double z) {
+        return noise.get(wrapped(x), wrapped(y), wrapped(z));
+    }
+
+    private static double wrapped(double raw) {
+        return raw - Mth.lfloor(raw / 33554432.0 + 0.5) * 33554432.0;
+    }
+
+    private static NoiseStack createNoise(RandomSource random, List<Integer> octaves) {
+
+        Pair<Integer, double[]> pair = makeAmplitudes(new IntRBTreeSet(octaves));
+        int firstOctave = pair.getFirst();
+        double[] amplitudes = pair.getSecond();
+
+        int n = amplitudes.length;
+        double valueFactor = Math.pow(2, n - 1) / (Math.pow(2, n) - 1);
+
+        NoiseStack.Builder builder = NoiseStack.builder();
+        for (int i = 0; i < amplitudes.length; i++) {
+            if (amplitudes[i] == 0.0) continue;
+            double frequency = Math.scalb(1.0, firstOctave + i);
+            builder.add(new PerlinNoise(random.forkPositional().fromHashOf("octave_" + (firstOctave + i))), frequency,(float) (amplitudes[i] * valueFactor));
+            valueFactor /= 2.0;
+        }
+        return builder.build();
+    }
+
+    private static Pair<Integer, double[]> makeAmplitudes(IntSortedSet octaveSet) {
+        if (octaveSet.isEmpty()) {
+            throw new IllegalArgumentException("Need some octaves!");
+        } else {
+            int lowFreqOctaves = -octaveSet.firstInt();
+            int highFreqOctaves = octaveSet.lastInt();
+            int octaves = lowFreqOctaves + highFreqOctaves + 1;
+            if (octaves < 1) {
+                throw new IllegalArgumentException("Total number of octaves needs to be >= 1");
+            } else {
+                DoubleList amplitudes = new DoubleArrayList(new double[octaves]);
+                IntBidirectionalIterator iterator = octaveSet.iterator();
+
+                while(iterator.hasNext()) {
+                    int octave = iterator.nextInt();
+                    amplitudes.set(octave + lowFreqOctaves, (double)1.0F);
+                }
+                double[] amplitudeArray = amplitudes.toDoubleArray();
+
+                return Pair.of(-lowFreqOctaves, amplitudeArray);
+            }
+        }
     }
 }

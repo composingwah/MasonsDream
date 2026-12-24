@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_andesite_from_stonecutting_andesite"
+        "recipes": "masons_dream:cobbled_andesite_from_stonecutting_andesite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

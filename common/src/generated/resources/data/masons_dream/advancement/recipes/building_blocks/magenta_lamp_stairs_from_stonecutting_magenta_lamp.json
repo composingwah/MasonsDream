@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:magenta_lamp_stairs_from_stonecutting_magenta_lamp"
+        "recipes": "masons_dream:magenta_lamp_stairs_from_stonecutting_magenta_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

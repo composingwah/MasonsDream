@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_packed_ice_wall"
+        "recipes": "masons_dream:cut_packed_ice_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

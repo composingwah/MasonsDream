@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:pink_concrete_wall_from_stonecutting_pink_concrete"
+        "recipes": "masons_dream:pink_concrete_wall_from_stonecutting_pink_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

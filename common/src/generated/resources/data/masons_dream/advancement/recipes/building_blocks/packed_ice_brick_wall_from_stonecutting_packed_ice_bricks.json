@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:packed_ice_brick_wall_from_stonecutting_packed_ice_bricks"
+        "recipes": "masons_dream:packed_ice_brick_wall_from_stonecutting_packed_ice_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

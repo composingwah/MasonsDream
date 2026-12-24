@@ -29,6 +29,7 @@ import masons_dream.various.MDBlockSetTypes;
 import masons_dream.various.MDWoodTypes;
 import masons_dream.services.Services;
 import masons_dream.services.util.BlockWithItemRegistryHandle;
+import net.minecraft.world.phys.AABB;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -52,6 +53,9 @@ public final class MDBlocks {
     private static Boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos, EntityType<?> entityType) {
         return false;
     }
+    private static boolean never(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, AABB aabb) {
+        return false;
+    }
 
     static BlockWithItemRegistryHandle<MDBlock> block(String name, Function<BlockBehaviour.Properties, MDBlock> function) {
         return Services.REGISTRY.registerBlockWithItem(name, function);
@@ -61,37 +65,37 @@ public final class MDBlocks {
         return block(name, _ ->
                 new MDBlock(BlockBehaviour.Properties
                         .ofFullCopy((BlockBehaviour) base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDStairBlock> stairs(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDStairBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDSlabBlock> slab(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDSlabBlock(BlockBehaviour.Properties
                 .ofFullCopy(base.get())
-                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDWallBlock> wall(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDWallBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDFenceBlock> fence(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDFenceBlock(BlockBehaviour.Properties
                         .ofFullCopy((BlockBehaviour) base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDFenceGateBlock> fenceGate(String name, Supplier<Block> base, WoodType type) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDFenceGateBlock(type, BlockBehaviour.Properties
                         .ofFullCopy((BlockBehaviour) base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDFenceGateBlock> fenceGate(String name, Supplier<Block> base) {
         return fenceGate(name, base, WoodType.BAMBOO);
@@ -100,7 +104,7 @@ public final class MDBlocks {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDButtonBlock(type, pressedTime, BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDButtonBlock> button(String name, Supplier<Block> base, BlockSetType type) {
         return button(name, base, type, 20);
@@ -111,7 +115,7 @@ public final class MDBlocks {
     static BlockWithItemRegistryHandle<MDPressurePlateBlock> pressurePlate(String name, Supplier<Block> base, BlockSetType type, int time) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDPressurePlateBlock(type, BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))), time));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))), time));
     }
     static BlockWithItemRegistryHandle<MDPressurePlateBlock> pressurePlate(String name, Supplier<Block> base, BlockSetType type) {
         return pressurePlate(name, base, type, 20);
@@ -123,49 +127,49 @@ public final class MDBlocks {
     static BlockWithItemRegistryHandle<MDGemBlock> gemBlock(String name, BlockBehaviour.Properties properties) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemBlock(properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemBlock> gemBlock(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemStairBlock> gemStairs(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemStairBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemSlabBlock> gemSlab(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemSlabBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemWallBlock> gemWall(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemWallBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemFenceBlock> gemFence(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemFenceBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemFenceGateBlock> gemFenceGate(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemFenceGateBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))))
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))))
         );
     }
     static BlockWithItemRegistryHandle<MDGemFenceGateBlock> gemFenceGate(String name, Supplier<Block> base, WoodType type) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDGemFenceGateBlock(BlockBehaviour.Properties.ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))), type)
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))), type)
         );
     }
 
@@ -242,7 +246,7 @@ public final class MDBlocks {
                 .destroyTime(destroyTime)
                 .explosionResistance(explosionResistance)
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDRedstoneOreBlock> redstoneOres(String name, IntProvider intProvider, float strength) {
         //Same as for OreBlocks, but for RedstoneOreBlocks
@@ -299,13 +303,13 @@ public final class MDBlocks {
                 .destroyTime(destroyTime)
                 .explosionResistance(explosionResistance)
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDHorizontalPaneBlock> horizontalPane(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDHorizontalPaneBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static DyeColor getDyeColor(String name) { // Sets the DyeColor
@@ -2975,28 +2979,6 @@ public final class MDBlocks {
 
     //Colored Blocks:
     //Concrete:
-    public static ColorCollection<BlockWithItemRegistryHandle<MDStairBlock>> CONCRETE_STAIRS =
-            registerDyedBlockWithItem(
-                    "{color}_concrete_stairs",
-                    (color, properties) -> new MDStairBlock(
-                            properties
-                                    .mapColor(color.getMapColor())
-                                    .instrument(NoteBlockInstrument.BASEDRUM)
-                                    .requiresCorrectToolForDrops()
-                                    .strength(1.8F)
-                    )
-            );
-    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> CONCRETE_SLABS =
-            registerDyedBlockWithItem(
-                    "{color}_concrete_slab",
-                    (color, properties) -> new MDSlabBlock(
-                            properties
-                                    .mapColor(color.getMapColor())
-                                    .instrument(NoteBlockInstrument.BASEDRUM)
-                                    .requiresCorrectToolForDrops()
-                                    .strength(1.8F)
-                    )
-            );
     public static ColorCollection<BlockWithItemRegistryHandle<MDWallBlock>> CONCRETE_WALLS =
             registerDyedBlockWithItem(
                     "{color}_concrete_wall",
@@ -3048,33 +3030,6 @@ public final class MDBlocks {
                                     .instrument(NoteBlockInstrument.BASEDRUM)
                                     .requiresCorrectToolForDrops()
                                     .strength(1.25F, 4.2F)
-                    )
-            );
-
-
-    //Wool:
-    public static ColorCollection<BlockWithItemRegistryHandle<MDStairBlock>> WOOL_STAIRS =
-            registerDyedBlockWithItem(
-                    "{color}_wool_stairs",
-                    (color, properties) -> new MDStairBlock(
-                            properties
-                                    .mapColor(color.getMapColor())
-                                    .instrument(NoteBlockInstrument.GUITAR)
-                                    .strength(0.8F)
-                                    .sound(SoundType.WOOL)
-                                    .ignitedByLava()
-                    )
-            );
-    public static ColorCollection<BlockWithItemRegistryHandle<MDSlabBlock>> WOOL_SLABS =
-            registerDyedBlockWithItem(
-                    "{color}_wool_slab",
-                    (color, properties) -> new MDSlabBlock(
-                            properties
-                                    .mapColor(color.getMapColor())
-                                    .instrument(NoteBlockInstrument.GUITAR)
-                                    .strength(0.8F)
-                                    .sound(SoundType.WOOL)
-                                    .ignitedByLava()
                     )
             );
 

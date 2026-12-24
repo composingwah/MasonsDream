@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_packed_snow_stairs"
+        "recipes": "masons_dream:cut_packed_snow_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

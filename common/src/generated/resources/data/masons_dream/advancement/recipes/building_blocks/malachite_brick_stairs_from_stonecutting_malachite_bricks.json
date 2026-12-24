@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:malachite_brick_stairs_from_stonecutting_malachite_bricks"
+        "recipes": "masons_dream:malachite_brick_stairs_from_stonecutting_malachite_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

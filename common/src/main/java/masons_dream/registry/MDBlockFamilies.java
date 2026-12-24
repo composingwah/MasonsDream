@@ -35,8 +35,6 @@ public class MDBlockFamilies { // Basically only used for Datagen
                 BLOCK_BLOCK_FAMILY_MAP.put(
                         Blocks.CONCRETE.pick(dyeColor),
                         familyBuilder(Blocks.CONCRETE.pick(dyeColor))
-                                .stairs(MDBlocks.CONCRETE_STAIRS.pick(dyeColor).block().get())
-                                .slab(MDBlocks.CONCRETE_SLABS.pick(dyeColor).block().get())
                                 .wall(MDBlocks.CONCRETE_WALLS.pick(dyeColor).block().get())
                                 .generateStonecutterRecipe().getFamily()
                 );
@@ -49,15 +47,6 @@ public class MDBlockFamilies { // Basically only used for Datagen
                                 .slab(MDBlocks.DYED_TERRACOTTA_SLAB.pick(dyeColor).block().get())
                                 .wall(MDBlocks.DYED_TERRACOTTA_WALLS.pick(dyeColor).block().get())
                                 .generateStonecutterRecipe().getFamily()
-                );
-            }
-            if (!BLOCK_BLOCK_FAMILY_MAP.containsKey(Blocks.WOOL.pick(dyeColor))) {
-                BLOCK_BLOCK_FAMILY_MAP.put(
-                        Blocks.WOOL.pick(dyeColor),
-                        familyBuilder(Blocks.WOOL.pick(dyeColor))
-                                .stairs(MDBlocks.WOOL_STAIRS.pick(dyeColor).block().get())
-                                .slab(MDBlocks.WOOL_SLABS.pick(dyeColor).block().get())
-                                .getFamily()
                 );
             }
             if (!BLOCK_BLOCK_FAMILY_MAP.containsKey(MDBlocks.DYED_LAMPS.pick(dyeColor).block().get())) {

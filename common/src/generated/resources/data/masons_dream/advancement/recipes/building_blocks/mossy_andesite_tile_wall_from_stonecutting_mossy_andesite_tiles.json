@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_andesite_tile_wall_from_stonecutting_mossy_andesite_tiles"
+        "recipes": "masons_dream:mossy_andesite_tile_wall_from_stonecutting_mossy_andesite_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

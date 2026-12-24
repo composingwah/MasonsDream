@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:red_concrete_wall_from_stonecutting_red_concrete"
+        "recipes": "masons_dream:red_concrete_wall_from_stonecutting_red_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

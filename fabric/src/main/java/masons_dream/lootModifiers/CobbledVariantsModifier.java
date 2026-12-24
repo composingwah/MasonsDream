@@ -19,8 +19,10 @@ public class CobbledVariantsModifier {
         LootTableEvents.MODIFY_DROPS.register(((_, context, drops) -> {
             if (!context.hasParameter(LootContextParams.BLOCK_STATE)) return;
 
-            BlockState state = context.getParameter(LootContextParams.BLOCK_STATE);
-            ItemInstance tool = context.getOptionalParameter(LootContextParams.TOOL);
+            BlockState state = context.getOptional(LootContextParams.BLOCK_STATE);
+            ItemInstance tool = context.getOptional(LootContextParams.TOOL);
+
+            if (state == null) return;
 
             List<ItemStack> newDrops = MDCobbledVariantDrops.apply(drops, state, tool,
                     () -> context.getLevel().registryAccess()

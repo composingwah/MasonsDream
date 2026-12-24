@@ -12,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -66,7 +66,7 @@ public class MDBiomeStaffItem extends Item {
         return super.canDestroyBlock(itemStack, state, level, pos, user);
     }
 
-    public void biomeStaffSwing(ItemStack itemStack, Player player) { // used by the ServerGamePacketListenerImplMixin when punching while sneaking
+    public void biomeStaffSwing(ItemStack itemStack, Player player) { // used by the LivingEntitySwingMixin when punching while sneaking
 
         if (itemStack.has(MDDataComponents.SAVED_BIOME.get()) || itemStack.has(MDDataComponents.BIOME_STAFF_RANGE.get())) {
             ServerLevel level = (ServerLevel) player.level();
@@ -167,7 +167,7 @@ public class MDBiomeStaffItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        player.swing(hand);
+        player.swing(hand, SwingAnimation.DEFAULT, true);
 
         if (!player.isCreative() && MDConfigAccess.biomeStaffRequiresCatalyst()) { // If the use of Biome Catalysts is required, check if the player has one in his inventory
             ItemStack biomeCatalyst = null;
@@ -285,8 +285,7 @@ public class MDBiomeStaffItem extends Item {
 
         for (ChunkAccess chunk : chunks) { // Updates the biome data of all chunks that need to be accessed
             chunk.fillBiomesFromNoise(
-                    makeResolver(changedCount, chunk, region, targetBiome, currentBiome),
-                    serverLevel.getChunkSource().randomState().sampler());
+                    makeResolver(changedCount, chunk, region, targetBiome, currentBiome));
             chunk.markUnsaved();
         }
 
@@ -294,7 +293,7 @@ public class MDBiomeStaffItem extends Item {
     }
 
     private static BiomeResolver makeResolver(MutableInt count, ChunkAccess chunk, BoundingBox region, Holder<Biome> toFill, Holder<Biome> filter) {
-        return (quartX, quartY, quartZ, _) -> { // returns the updated biome for each position
+        return (quartX, quartY, quartZ) -> { // returns the updated biome for each position
             int blockX = QuartPos.toBlock(quartX);
             int blockY = QuartPos.toBlock(quartY);
             int blockZ = QuartPos.toBlock(quartZ);

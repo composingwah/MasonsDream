@@ -38,7 +38,7 @@ public class MDBuddingGemBlock extends MDGemBlock {
                              Supplier<AmethystClusterBlock> cluster) {
         super(properties
                 .randomTicks()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
         );
         this.smallBud = smallBud;
         this.mediumBud = mediumBud;

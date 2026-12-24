@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cracked_glowstone_bricks_from_smelting_glowstone_bricks"
+        "recipes": "masons_dream:cracked_glowstone_bricks_from_smelting_glowstone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,7 @@
 package masons_dream.services.types;
 
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+
 public interface IPlatformHelper {
 
     /**
@@ -42,4 +44,6 @@ public interface IPlatformHelper {
 
         return isDevelopmentEnvironment() ? "development" : "production";
     }
+
+    void sendToServer(CustomPacketPayload payload);
 }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_calcite_wall_from_stonecutting_cobbled_calcite"
+        "recipes": "masons_dream:cobbled_calcite_wall_from_stonecutting_cobbled_calcite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

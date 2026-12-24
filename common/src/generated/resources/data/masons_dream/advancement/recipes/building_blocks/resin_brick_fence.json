@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:resin_brick_fence"
+        "recipes": "masons_dream:resin_brick_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

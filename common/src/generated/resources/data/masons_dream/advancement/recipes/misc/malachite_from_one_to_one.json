@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:malachite_from_one_to_one"
+        "recipes": "masons_dream:malachite_from_one_to_one"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

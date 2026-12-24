@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:end_stone_tile_wall_from_stonecutting_end_stone_tiles"
+        "recipes": "masons_dream:end_stone_tile_wall_from_stonecutting_end_stone_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

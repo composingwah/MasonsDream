@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:crying_obsidian_tile_wall"
+        "recipes": "masons_dream:crying_obsidian_tile_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

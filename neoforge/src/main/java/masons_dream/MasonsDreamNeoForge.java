@@ -22,6 +22,8 @@ public class MasonsDreamNeoForge {
         CommonClass.init();
         eventBus.addListener(MasonsDreamDatagen::onGatherClientData);
         eventBus.addListener(MasonsDreamDatagen::onGatherServerData);
+        eventBus.addListener(MasonsDreamDatagen::onGatherRegistryEntries);
+        eventBus.addListener(MDNeoForgeNetworkHandler::registerPayloads);
         NeoForgeRegistryHelper.register(eventBus);
         NeoForgeRegistryHelper.LOOT_MODIFIERS.register("cobbled_variants", () -> MDCobbledVariantsModifier.CODEC);
         ConfigConditionRegistrar.CONDITION_CODECS.register(eventBus);

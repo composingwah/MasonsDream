@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cracked_prismarine_tiles_from_smelting_prismarine_tiles"
+        "recipes": "masons_dream:cracked_prismarine_tiles_from_smelting_prismarine_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

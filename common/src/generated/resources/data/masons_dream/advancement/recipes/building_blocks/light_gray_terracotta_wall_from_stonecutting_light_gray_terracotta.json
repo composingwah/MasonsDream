@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:light_gray_terracotta_wall_from_stonecutting_light_gray_terracotta"
+        "recipes": "masons_dream:light_gray_terracotta_wall_from_stonecutting_light_gray_terracotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

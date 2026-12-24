@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:black_lamp_stairs_from_stonecutting_black_lamp"
+        "recipes": "masons_dream:black_lamp_stairs_from_stonecutting_black_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

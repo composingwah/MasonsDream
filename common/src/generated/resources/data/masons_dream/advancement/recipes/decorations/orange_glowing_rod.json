@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:orange_glowing_rod"
+        "recipes": "masons_dream:orange_glowing_rod"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

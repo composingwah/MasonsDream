@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:citrine_shard_from_decrafting_slabs"
+        "recipes": "masons_dream:citrine_shard_from_decrafting_slabs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

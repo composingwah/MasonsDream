@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:powdered_biome_catalyst"
+        "recipes": "masons_dream:powdered_biome_catalyst"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

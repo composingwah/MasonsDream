@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_granite_wall_from_stonecutting_cobbled_granite"
+        "recipes": "masons_dream:cobbled_granite_wall_from_stonecutting_cobbled_granite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

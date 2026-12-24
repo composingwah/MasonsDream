@@ -15,13 +15,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 public class MDHorizontalPaneBlock extends Block implements SimpleWaterloggedBlock {
-    public static final MapCodec<MDHorizontalPaneBlock> CODEC = simpleCodec(MDHorizontalPaneBlock::new);
 
     public static final BooleanProperty WATERLOGGED;
 
@@ -30,7 +30,6 @@ public class MDHorizontalPaneBlock extends Block implements SimpleWaterloggedBlo
     public MDHorizontalPaneBlock(Properties properties) {
         super(properties
                 .noOcclusion()
-                .isViewBlocking(MDHorizontalPaneBlock::never)
                 .isSuffocating(MDHorizontalPaneBlock::never)
                 .isValidSpawn(MDHorizontalPaneBlock::never)
                 .isRedstoneConductor(MDHorizontalPaneBlock::never));
@@ -92,6 +91,10 @@ public class MDHorizontalPaneBlock extends Block implements SimpleWaterloggedBlo
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
     }
 
-    private static Boolean never(BlockState blockState, BlockGetter blockView, BlockPos blockPos, EntityType<?> entityType) { return false; }
-    private static boolean never(BlockState blockState, BlockGetter blockView, BlockPos blockPos) { return false; }
+    private static Boolean never(BlockState blockState, BlockGetter blockView, BlockPos blockPos, EntityType<?> entityType) {
+        return false;
+    }
+    private static boolean never(BlockState blockState, BlockGetter blockView, BlockPos blockPos) {
+        return false;
+    }
 }

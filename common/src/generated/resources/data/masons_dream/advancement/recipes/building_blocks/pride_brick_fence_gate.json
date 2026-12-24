@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:pride_brick_fence_gate"
+        "recipes": "masons_dream:pride_brick_fence_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

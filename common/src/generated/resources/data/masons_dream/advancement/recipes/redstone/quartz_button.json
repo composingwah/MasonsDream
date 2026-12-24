@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:quartz_button"
+        "recipes": "masons_dream:quartz_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_stone_tile_slab_from_stonecutting_mossy_cobblestone"
+        "recipes": "masons_dream:mossy_stone_tile_slab_from_stonecutting_mossy_cobblestone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

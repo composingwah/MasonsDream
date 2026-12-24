@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:redstone_from_blasting_diorite_redstone_ore"
+        "recipes": "masons_dream:redstone_from_blasting_diorite_redstone_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

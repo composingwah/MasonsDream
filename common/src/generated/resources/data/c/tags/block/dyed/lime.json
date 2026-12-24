@@ -1,14 +1,6 @@
 {
   "values": [
     {
-      "id": "masons_dream:lime_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:lime_concrete_slab",
-      "required": false
-    },
-    {
       "id": "masons_dream:lime_concrete_wall",
       "required": false
     },
@@ -22,14 +14,6 @@
     },
     {
       "id": "masons_dream:lime_terracotta_wall",
-      "required": false
-    },
-    {
-      "id": "masons_dream:lime_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:lime_wool_slab",
       "required": false
     },
     {

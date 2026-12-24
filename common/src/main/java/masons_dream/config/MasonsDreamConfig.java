@@ -30,7 +30,7 @@ import java.util.List;
 public class MasonsDreamConfig extends Config {
 
     public MasonsDreamConfig() {
-        super(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "masons_dream_config"));
+        super(Constants.id("masons_dream_config"));
     }
 
     @Override

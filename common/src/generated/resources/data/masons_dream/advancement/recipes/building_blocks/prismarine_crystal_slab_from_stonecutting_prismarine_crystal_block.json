@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:prismarine_crystal_slab_from_stonecutting_prismarine_crystal_block"
+        "recipes": "masons_dream:prismarine_crystal_slab_from_stonecutting_prismarine_crystal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

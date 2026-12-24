@@ -46,69 +46,69 @@ public final class MDCompatRUBlocks {
         return block(name, _ ->
                 new MDBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDBlock> block(String name, BlockBehaviour.Properties properties) {
         return block(name, _ ->
                 new MDBlock(properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static BlockWithItemRegistryHandle<MDStairBlock> stairs(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDStairBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDStairBlock> stairs(String name, BlockBehaviour.Properties properties) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDStairBlock(properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static BlockWithItemRegistryHandle<MDSlabBlock> slab(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDSlabBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDSlabBlock> slab(String name, BlockBehaviour.Properties properties) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDSlabBlock(properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static BlockWithItemRegistryHandle<MDWallBlock> wall(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDWallBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDWallBlock> wall(String name, BlockBehaviour.Properties properties) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDWallBlock(properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static BlockWithItemRegistryHandle<MDFenceBlock> fence(String name, Supplier<Block> base) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDFenceBlock(BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static BlockWithItemRegistryHandle<MDFenceGateBlock> fenceGate(String name, Supplier<Block> base, WoodType type) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDFenceGateBlock(type, BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     static BlockWithItemRegistryHandle<MDButtonBlock> button(String name, Supplier<Block> base, BlockSetType type, int pressedTime) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDButtonBlock(type, pressedTime, BlockBehaviour.Properties
                         .ofFullCopy(base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDButtonBlock> button(String name, Supplier<Block> base, BlockSetType type) {
         return button(name, base, type, 20);
@@ -117,7 +117,7 @@ public final class MDCompatRUBlocks {
     static BlockWithItemRegistryHandle<MDButtonBlock> button(String name, BlockBehaviour.Properties properties, BlockSetType type, int pressedTime) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDButtonBlock(type, pressedTime, properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDButtonBlock> button(String name, BlockBehaviour.Properties properties, BlockSetType type) {
         return button(name, properties, type, 20);
@@ -126,7 +126,7 @@ public final class MDCompatRUBlocks {
     static BlockWithItemRegistryHandle<MDPressurePlateBlock> pressurePlate(String name, Supplier<Block> base, BlockSetType type, int time) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDPressurePlateBlock(type, BlockBehaviour.Properties.ofFullCopy((BlockBehaviour) base.get())
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))), time));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))), time));
     }
     static BlockWithItemRegistryHandle<MDPressurePlateBlock> pressurePlate(String name, Supplier<Block> base, BlockSetType type) {
         return pressurePlate(name, base, type, 20);
@@ -135,7 +135,7 @@ public final class MDCompatRUBlocks {
     static BlockWithItemRegistryHandle<MDPressurePlateBlock> pressurePlate(String name, BlockBehaviour.Properties properties, BlockSetType type, int time) {
         return Services.REGISTRY.registerBlockWithItem(name, _ ->
                 new MDPressurePlateBlock(type, properties
-                        .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name))), time));
+                        .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name))), time));
     }
     static BlockWithItemRegistryHandle<MDPressurePlateBlock> pressurePlate(String name, BlockBehaviour.Properties properties, BlockSetType type) {
         return pressurePlate(name, properties, type, 20);
@@ -171,7 +171,7 @@ public final class MDCompatRUBlocks {
                 .destroyTime(destroyTime)
                 .explosionResistance(explosionResistance)
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
     static BlockWithItemRegistryHandle<MDRedstoneOreBlock> redstoneOres(String name, IntProvider intProvider, float strength) {
         //Same as for OreBlocks, but for RedstoneOreBlocks
@@ -203,7 +203,7 @@ public final class MDCompatRUBlocks {
                 .destroyTime(destroyTime)
                 .explosionResistance(explosionResistance)
                 .instrument(NoteBlockInstrument.BASEDRUM)
-                .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name)))));
+                .setId(ResourceKey.create(Registries.BLOCK, Constants.id(name)))));
     }
 
     //Main Registry Body
@@ -360,7 +360,7 @@ public final class MDCompatRUBlocks {
                                     .sound(SoundType.TUFF)
                                     .strength(0.5F)
                                     .requiresCorrectToolForDrops()
-                                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "mossy_chalk_pillar")))
+                                    .setId(ResourceKey.create(Registries.BLOCK, Constants.id("mossy_chalk_pillar")))
                     )
             );
 

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:packed_mud_wall_from_stonecutting_packed_mud"
+        "recipes": "masons_dream:packed_mud_wall_from_stonecutting_packed_mud"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:malachite_adorned_brick_slab"
+        "recipes": "masons_dream:malachite_adorned_brick_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

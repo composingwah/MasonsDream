@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:lime_terracotta_stairs_from_stonecutting_lime_terracotta"
+        "recipes": "masons_dream:lime_terracotta_stairs_from_stonecutting_lime_terracotta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,6 +11,7 @@
   ],
   "type": "minecraft:blasting",
   "category": "blocks",
+  "cookingtime": 100,
   "experience": 1.0,
   "group": "diamond_ores_blasting",
   "ingredient": "masons_dream:basalt_diamond_ore",

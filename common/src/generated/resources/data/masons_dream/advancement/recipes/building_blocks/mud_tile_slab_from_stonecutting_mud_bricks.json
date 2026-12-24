@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mud_tile_slab_from_stonecutting_mud_bricks"
+        "recipes": "masons_dream:mud_tile_slab_from_stonecutting_mud_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

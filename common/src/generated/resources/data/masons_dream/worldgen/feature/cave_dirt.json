@@ -1,0 +1,12 @@
+{
+  "type": "masons_dream:cave_floor_feature",
+  "fuzziness": 0.05,
+  "material": "minecraft:dirt",
+  "minY": 16,
+  "radius": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 12,
+    "min_inclusive": 3
+  },
+  "replaceable": "#masons_dream:stones_overworld"
+}

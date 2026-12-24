@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_rose_quartz_slab"
+        "recipes": "masons_dream:polished_rose_quartz_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

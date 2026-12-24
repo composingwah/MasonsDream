@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:fired_mud_button"
+        "recipes": "masons_dream:fired_mud_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

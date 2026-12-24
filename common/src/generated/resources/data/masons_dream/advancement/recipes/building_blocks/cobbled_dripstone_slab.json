@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cobbled_dripstone_slab"
+        "recipes": "masons_dream:cobbled_dripstone_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

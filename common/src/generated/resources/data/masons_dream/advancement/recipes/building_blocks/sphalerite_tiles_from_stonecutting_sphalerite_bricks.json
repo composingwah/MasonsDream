@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:sphalerite_tiles_from_stonecutting_sphalerite_bricks"
+        "recipes": "masons_dream:sphalerite_tiles_from_stonecutting_sphalerite_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:stone_tiles_from_polishing_cobblestone"
+        "recipes": "masons_dream:stone_tiles_from_polishing_cobblestone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

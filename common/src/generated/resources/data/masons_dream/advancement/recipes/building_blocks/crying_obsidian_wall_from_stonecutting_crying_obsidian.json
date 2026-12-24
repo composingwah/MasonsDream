@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:crying_obsidian_wall_from_stonecutting_crying_obsidian"
+        "recipes": "masons_dream:crying_obsidian_wall_from_stonecutting_crying_obsidian"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

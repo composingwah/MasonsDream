@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_prismarine_slab"
+        "recipes": "masons_dream:polished_prismarine_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

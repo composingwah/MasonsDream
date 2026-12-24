@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:calcite_tile_fence_gate"
+        "recipes": "masons_dream:calcite_tile_fence_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

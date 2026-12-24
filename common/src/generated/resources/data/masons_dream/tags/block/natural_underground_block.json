@@ -9,10 +9,6 @@
       "required": false
     },
     {
-      "id": "#minecraft:overworld_carver_replaceables",
-      "required": false
-    },
-    {
       "id": "#minecraft:dripstone_replaceable_blocks",
       "required": false
     },
@@ -66,10 +62,6 @@
     },
     {
       "id": "#minecraft:base_stone_nether",
-      "required": false
-    },
-    {
-      "id": "#minecraft:nether_carver_replaceables",
       "required": false
     },
     {

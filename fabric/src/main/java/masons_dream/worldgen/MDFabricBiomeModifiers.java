@@ -127,7 +127,7 @@ public final class MDFabricBiomeModifiers { // Modifies Biomes so that they plac
             );
         }
         if (MDConfigAccess.disableVanillaStoneBlobs()) {
-            BiomeModifications.create(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "remove_vanilla_stone_blobs"))
+            BiomeModifications.create(Constants.id("remove_vanilla_stone_blobs"))
                     .add(ModificationPhase.REMOVALS,
                             BiomeSelectors.tag(MDBiomeTags.OVERWORLD_BIOMES),
                             context -> {
@@ -148,7 +148,7 @@ public final class MDFabricBiomeModifiers { // Modifies Biomes so that they plac
                     );
         }
         if (MDConfigAccess.disableVanillaDirtBlobs()) {
-            BiomeModifications.create(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "remove_vanilla_dirt_blobs"))
+            BiomeModifications.create(Constants.id("remove_vanilla_dirt_blobs"))
                     .add(ModificationPhase.REMOVALS,
                             BiomeSelectors.tag(MDBiomeTags.OVERWORLD_BIOMES),
                             context -> {

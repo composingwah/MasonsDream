@@ -9,7 +9,7 @@ public class MDButtonBlock extends ButtonBlock {
         super(type,
                 ticksToStayPressed,
                 properties
-                        .pushReaction(PushReaction.DESTROY)
+                        .pushReaction(PushReaction.POPPED)
                         .noCollision()
         );
     }

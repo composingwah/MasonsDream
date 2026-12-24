@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:obsidian_tiles_from_polishing_obsidian_bricks"
+        "recipes": "masons_dream:obsidian_tiles_from_polishing_obsidian_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

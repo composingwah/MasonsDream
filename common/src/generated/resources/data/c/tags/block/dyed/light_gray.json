@@ -1,14 +1,6 @@
 {
   "values": [
     {
-      "id": "masons_dream:light_gray_concrete_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_gray_concrete_slab",
-      "required": false
-    },
-    {
       "id": "masons_dream:light_gray_concrete_wall",
       "required": false
     },
@@ -22,14 +14,6 @@
     },
     {
       "id": "masons_dream:light_gray_terracotta_wall",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_gray_wool_stairs",
-      "required": false
-    },
-    {
-      "id": "masons_dream:light_gray_wool_slab",
       "required": false
     },
     {

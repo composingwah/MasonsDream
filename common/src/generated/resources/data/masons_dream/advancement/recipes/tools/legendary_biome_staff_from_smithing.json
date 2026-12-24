@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:legendary_biome_staff_from_smithing"
+        "recipes": "masons_dream:legendary_biome_staff_from_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:rose_quartz_adorned_brick_slab_from_stonecutting_rose_quartz_adorned_bricks"
+        "recipes": "masons_dream:rose_quartz_adorned_brick_slab_from_stonecutting_rose_quartz_adorned_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

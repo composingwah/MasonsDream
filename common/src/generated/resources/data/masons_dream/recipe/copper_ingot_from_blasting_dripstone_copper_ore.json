@@ -11,6 +11,7 @@
   ],
   "type": "minecraft:blasting",
   "category": "blocks",
+  "cookingtime": 100,
   "experience": 0.7,
   "group": "copper_ores_blasting",
   "ingredient": "masons_dream:dripstone_copper_ore",

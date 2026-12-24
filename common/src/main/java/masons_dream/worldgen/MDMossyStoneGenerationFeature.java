@@ -1,6 +1,8 @@
 package masons_dream.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,10 +12,9 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.regions_unexplored.registry.RUBlocks;
-import org.jspecify.annotations.NonNull;
 import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.MDBlockTags;
 import masons_dream.registry.MDBlocks;
@@ -23,8 +24,18 @@ import masons_dream.registry.compat.RegionsUnexplored.MDCompatRUBlocks;
 import java.util.HashMap;
 import java.util.Map;
 
-public class MDMossyStoneGenerationFeature extends Feature<MDMossyStoneGenerationConfig> {
+public record MDMossyStoneGenerationFeature(int radius, float density) implements Feature {
     // A feature replacing stones with their mossy variants given a few details
+
+    public static final MapCodec<MDMossyStoneGenerationFeature> CODEC = RecordCodecBuilder.mapCodec( inst -> inst.group(
+            Codec.INT.optionalFieldOf("radius", 1000).forGetter(MDMossyStoneGenerationFeature::radius),
+            Codec.FLOAT.optionalFieldOf("density", 0.8F).forGetter(MDMossyStoneGenerationFeature::density)
+    ).apply(inst, MDMossyStoneGenerationFeature::new));
+
+    @Override
+    public MapCodec<MDMossyStoneGenerationFeature> codec() {
+        return CODEC;
+    }
 
     private static final Map<Block, BlockState> MOSSY_VARIANTS = new HashMap<>();
 
@@ -39,21 +50,13 @@ public class MDMossyStoneGenerationFeature extends Feature<MDMossyStoneGeneratio
         MOSSY_VARIANTS.put(Blocks.CALCITE, MDBlocks.MOSSY_CALCITE.defaultBlockState());
     }
 
-    public MDMossyStoneGenerationFeature(Codec<MDMossyStoneGenerationConfig> codec) {
-        super(codec);
-    }
-
     @Override
-    public boolean place(@NonNull FeaturePlaceContext<MDMossyStoneGenerationConfig> context) {
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource randomSource, BlockPos origin) {
 
         if (!MDConfigAccess.mossyStoneGeneration()) return false; // does not place feature if feature disabled
 
-        MDMossyStoneGenerationConfig config = context.config();
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
-        int radius = Math.clamp(config.radius(), 1, 16);
-        float density = Math.clamp(config.density(), 0.05F, 1.0F);
+        int radiusFixed = Math.clamp(radius, 1, 16);
+        float densityFixed = Math.clamp(density, 0.05F, 1.0F);
 
         Map<Block, BlockState> variants = new HashMap<>(MOSSY_VARIANTS);
         if (MDConfigAccess.ruCompat()) {
@@ -65,8 +68,8 @@ public class MDMossyStoneGenerationFeature extends Feature<MDMossyStoneGeneratio
             variants.put(NSBlocks.TRAVERTINE.getBase().get(), MDCompatNSBlocks.MOSSY_TRAVERTINE.defaultBlockState());
         }
 
-        int minY = level.getMinY();
-        int maxY = level.getMaxY();
+        int minY = worldGenLevel.getMinY();
+        int maxY = worldGenLevel.getMaxY();
         int ox = origin.getX();
         int oy = origin.getY();
         int oz = origin.getZ();
@@ -80,8 +83,8 @@ public class MDMossyStoneGenerationFeature extends Feature<MDMossyStoneGeneratio
             int yBelow = oy - dy;
             if (yBelow > minY) {
                 cursor.set(ox, yBelow, oz);
-                BlockState state = level.getBlockState(cursor);
-                if (state.is(MDBlockTags.STONES_OVERWORLD) && isExposed(cursor, state, level, neighbor)) {
+                BlockState state = worldGenLevel.getBlockState(cursor);
+                if (state.is(MDBlockTags.STONES_OVERWORLD) && isExposed(cursor, state, worldGenLevel, neighbor)) {
                     newOriginY = yBelow;
                     originFound = true;
                     break;
@@ -90,8 +93,8 @@ public class MDMossyStoneGenerationFeature extends Feature<MDMossyStoneGeneratio
             int yAbove = oy + dy;
             if (yAbove < maxY) {
                 cursor.set(ox, yAbove, oz);
-                BlockState state = level.getBlockState(cursor);
-                if (state.is(MDBlockTags.STONES_OVERWORLD) && isExposed(cursor, state, level, neighbor)) {
+                BlockState state = worldGenLevel.getBlockState(cursor);
+                if (state.is(MDBlockTags.STONES_OVERWORLD) && isExposed(cursor, state, worldGenLevel, neighbor)) {
                     newOriginY = yAbove;
                     originFound = true;
                     break;
@@ -104,30 +107,30 @@ public class MDMossyStoneGenerationFeature extends Feature<MDMossyStoneGeneratio
         boolean placed = false;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
-        int loopMinY = Math.max(newOriginY - radius, minY);
-        int loopMaxY = Math.min(newOriginY + radius, maxY - 1);
-        int radiusSqr = radius * radius;
+        int loopMinY = Math.max(newOriginY - radiusFixed, minY);
+        int loopMaxY = Math.min(newOriginY + radiusFixed, maxY - 1);
+        int radiusSqr = radiusFixed * radiusFixed;
 
-        for (int dx = -radius; dx <= radius; dx++) {
+        for (int dx = -radiusFixed; dx <= radiusFixed; dx++) {
             for (int dy = loopMinY - newOriginY; dy <= loopMaxY - newOriginY; dy++) {
-                for (int dz = -radius; dz <= radius; dz++) {
+                for (int dz = -radiusFixed; dz <= radiusFixed; dz++) {
                     int distSqr = dx * dx + dy * dy + dz * dz;
                     if (distSqr >= radiusSqr) continue;
 
                     double distanceRelative = (double) distSqr / radiusSqr;
-                    double densityRelative = density * Math.sqrt(1 - distanceRelative);
-                    if (densityRelative < random.nextDouble()) continue;
+                    double densityRelative = densityFixed * Math.sqrt(1 - distanceRelative);
+                    if (densityRelative < randomSource.nextDouble()) continue;
 
                     pos.set(ox + dx, newOriginY + dy, oz + dz);
-                    if (!level.ensureCanWrite(pos)) continue;
+                    if (!worldGenLevel.ensureCanWrite(pos)) continue;
 
-                    BlockState current = level.getBlockState(pos);
+                    BlockState current = worldGenLevel.getBlockState(pos);
                     BlockState toPlace = variants.get(current.getBlock());
                     if (toPlace == null) continue;
 
-                    if (!isExposed(pos, current, level, neighbor)) continue;
+                    if (!isExposed(pos, current, worldGenLevel, neighbor)) continue;
 
-                    level.setBlock(pos, toPlace, 2);
+                    worldGenLevel.setBlock(pos, toPlace, 2);
                     placed = true;
                 }
             }

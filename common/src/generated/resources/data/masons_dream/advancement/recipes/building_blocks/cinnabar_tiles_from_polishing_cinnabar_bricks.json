@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cinnabar_tiles_from_polishing_cinnabar_bricks"
+        "recipes": "masons_dream:cinnabar_tiles_from_polishing_cinnabar_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

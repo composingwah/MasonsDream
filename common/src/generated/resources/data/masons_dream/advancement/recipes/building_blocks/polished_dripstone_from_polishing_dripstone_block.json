@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_dripstone_from_polishing_dripstone_block"
+        "recipes": "masons_dream:polished_dripstone_from_polishing_dripstone_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

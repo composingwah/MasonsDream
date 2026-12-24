@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:dark_prismarine_wall_from_stonecutting_dark_prismarine"
+        "recipes": "masons_dream:dark_prismarine_wall_from_stonecutting_dark_prismarine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

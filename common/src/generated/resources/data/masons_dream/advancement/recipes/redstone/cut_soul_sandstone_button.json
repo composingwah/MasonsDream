@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:cut_soul_sandstone_button"
+        "recipes": "masons_dream:cut_soul_sandstone_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

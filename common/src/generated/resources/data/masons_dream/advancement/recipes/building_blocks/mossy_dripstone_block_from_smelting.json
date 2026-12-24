@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_dripstone_block_from_smelting"
+        "recipes": "masons_dream:mossy_dripstone_block_from_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

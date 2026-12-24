@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_redstone_block_from_polishing_redstone_block"
+        "recipes": "masons_dream:polished_redstone_block_from_polishing_redstone_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

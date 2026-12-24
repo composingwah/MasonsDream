@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_calcite_tile_slab_from_stonecutting_mossy_calcite_bricks"
+        "recipes": "masons_dream:mossy_calcite_tile_slab_from_stonecutting_mossy_calcite_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

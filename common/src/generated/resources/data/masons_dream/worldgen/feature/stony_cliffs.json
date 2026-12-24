@@ -1,0 +1,8 @@
+{
+  "type": "masons_dream:stony_cliffs_feature",
+  "biomeBlacklist": "#masons_dream:stony_cliffs_blacklist",
+  "biomeWhitelist": "#masons_dream:stony_cliffs_whitelist",
+  "lowerMaterial": "minecraft:stone",
+  "replaceable": "#masons_dream:stony_cliffs_replaceable",
+  "topMaterial": "minecraft:stone"
+}

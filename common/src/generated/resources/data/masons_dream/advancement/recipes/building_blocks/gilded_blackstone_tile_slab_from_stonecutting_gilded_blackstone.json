@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:gilded_blackstone_tile_slab_from_stonecutting_gilded_blackstone"
+        "recipes": "masons_dream:gilded_blackstone_tile_slab_from_stonecutting_gilded_blackstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

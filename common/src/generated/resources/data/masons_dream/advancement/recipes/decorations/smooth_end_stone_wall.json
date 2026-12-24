@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:smooth_end_stone_wall"
+        "recipes": "masons_dream:smooth_end_stone_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

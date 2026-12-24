@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:smooth_basalt_slab"
+        "recipes": "masons_dream:smooth_basalt_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

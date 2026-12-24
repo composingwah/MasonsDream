@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:polished_citrine_bricks_from_polishing_polished_citrine_block"
+        "recipes": "masons_dream:polished_citrine_bricks_from_polishing_polished_citrine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:black_sandstone_brick_wall_from_stonecutting_black_sandstone_bricks"
+        "recipes": "masons_dream:black_sandstone_brick_wall_from_stonecutting_black_sandstone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "masons_dream:mossy_diorite_bricks_from_moss"
+        "recipes": "masons_dream:mossy_diorite_bricks_from_moss"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

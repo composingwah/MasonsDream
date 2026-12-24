@@ -1,23 +1,29 @@
 package masons_dream.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.regions_unexplored.registry.RUBlocks;
 import net.regions_unexplored.registry.data.RUBiomes;
 import net.regions_unexplored.registry.tag.RUBiomeTags;
-import org.jspecify.annotations.NonNull;
 import masons_dream.config.MDConfigAccess;
 import masons_dream.registry.MDBiomeTags;
 import masons_dream.registry.MDBlockTags;
@@ -25,35 +31,41 @@ import masons_dream.registry.MDBlockTags;
 import java.util.HashSet;
 import java.util.Set;
 
-public class MDCaveFloorGenerationFeature extends Feature<MDCaveFloorGenerationConfig> {
+public record MDCaveFloorGenerationFeature(BlockState material, HolderSet<Block> replaceable,
+        IntProvider radius, int minY, int maxY, float fuzziness) implements Feature {
     // A feature replacing stones on the cave floor
 
-    public MDCaveFloorGenerationFeature(Codec<MDCaveFloorGenerationConfig> codec) {
-        super(codec);
+    public static final MapCodec<MDCaveFloorGenerationFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BlockState.CODEC.fieldOf("material").forGetter(MDCaveFloorGenerationFeature::material),
+            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("replaceable").forGetter(MDCaveFloorGenerationFeature::replaceable),
+            IntProviders.codec(1, 15).fieldOf("radius").forGetter(MDCaveFloorGenerationFeature::radius),
+            Codec.INT.optionalFieldOf("minY", -63).forGetter(MDCaveFloorGenerationFeature::minY),
+            Codec.INT.optionalFieldOf("maxY", 320).forGetter(MDCaveFloorGenerationFeature::maxY),
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("fuzziness", 0.5F).forGetter(MDCaveFloorGenerationFeature::fuzziness)
+    ).apply(instance, MDCaveFloorGenerationFeature::new));
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @SuppressWarnings("deprecation")
     @Override
-    public boolean place(@NonNull FeaturePlaceContext<MDCaveFloorGenerationConfig> context) {
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource randomSource, BlockPos origin) {
 
         if (!MDConfigAccess.customCaveFloorGeneration()) return false; // does not place feature if feature disabled
 
-        MDCaveFloorGenerationConfig config = context.config();
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
-        int radius = Math.clamp(config.radius().sample(random), 0, 14);
-        int minY = Math.clamp(config.minY(), level.getMinY(), level.getMaxY());
-        int maxY = Math.clamp(config.maxY(), level.getMinY(), level.getMaxY());
-        int topY = Math.min(origin.getY(), maxY);
-        float fuzziness = Math.clamp(config.fuzziness(), 0, 1);
-        BlockState material = config.material();
+        int fixedRadius = Math.clamp(radius.sample(randomSource), 0, 14);
+        int minYFixed = Math.clamp(minY, worldGenLevel.getMinY(), worldGenLevel.getMaxY());
+        int maxYFixed = Math.clamp(maxY, worldGenLevel.getMinY(), worldGenLevel.getMaxY());
+        int topY = Math.min(origin.getY(), maxYFixed);
+        float fuzzinessFixed = Math.clamp(fuzziness, 0, 1);
         boolean ruCompat = MDConfigAccess.ruCompat();
 
-        if (topY < minY) return false;
+        if (topY < minYFixed) return false;
         int originY = origin.getY();
-        if (topY > minY) {
-            originY = random.nextInt(minY - level.getMinY(), topY - level.getMinY()) + level.getMinY();
+        if (topY > minYFixed) {
+            originY = randomSource.nextInt(minYFixed - worldGenLevel.getMinY(), topY - worldGenLevel.getMinY()) + worldGenLevel.getMinY();
         }
         int originX = origin.getX();
         int originZ = origin.getZ();
@@ -63,21 +75,21 @@ public class MDCaveFloorGenerationFeature extends Feature<MDCaveFloorGenerationC
 
         cursor.set(originX, originY, originZ);
 
-        if (!level.hasChunkAt(cursor)) return false;
+        if (!worldGenLevel.hasChunkAt(cursor)) return false;
 
-        Set<Block> replaceable = new HashSet<>();
-        config.replaceable().forEach(holder -> replaceable.add(holder.value()));
+        Set<Block> replaceableBlocks = new HashSet<>();
+        replaceable.forEach(holder -> replaceableBlocks.add(holder.value()));
 
-        int distanceToUpperBound = maxY - originY;
-        int distanceToLowerBound = originY - minY;
+        int distanceToUpperBound = maxYFixed - originY;
+        int distanceToLowerBound = originY - minYFixed;
 
-        if (replaceable.contains(level.getBlockState(cursor).getBlock())) {
+        if (replaceableBlocks.contains(worldGenLevel.getBlockState(cursor).getBlock())) {
             above.set(originX, originY + 1, originZ);
-            if (!isNonsolid(above, level)) { // if both are true, origin stays the same
+            if (!isNonsolid(above, worldGenLevel)) { // if both are true, origin stays the same
                 for (int yAbove = 1; yAbove <= distanceToUpperBound; yAbove++) {
                     cursor.set(originX, originY + yAbove, originZ);
                     above.set(originX, originY + yAbove + 1, originZ);
-                    if (replaceable.contains(level.getBlockState(cursor).getBlock()) && isNonsolid(above.above(), level)) {
+                    if (replaceableBlocks.contains(worldGenLevel.getBlockState(cursor).getBlock()) && isNonsolid(above.above(), worldGenLevel)) {
                         originY += yAbove;
                         break;
                     }
@@ -87,7 +99,7 @@ public class MDCaveFloorGenerationFeature extends Feature<MDCaveFloorGenerationC
             for (int yBelow = 1; yBelow <= distanceToLowerBound; yBelow++) {
                 cursor.set(originX, originY - yBelow, originZ);
                 above.set(originX, originY - yBelow + 1, originZ);
-                if (replaceable.contains(level.getBlockState(cursor).getBlock()) && isNonsolid(above.above(), level)) {
+                if (replaceableBlocks.contains(worldGenLevel.getBlockState(cursor).getBlock()) && isNonsolid(above.above(), worldGenLevel)) {
                     originY -= yBelow;
                     break;
                 }
@@ -98,42 +110,42 @@ public class MDCaveFloorGenerationFeature extends Feature<MDCaveFloorGenerationC
         BlockPos.MutableBlockPos testPos = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos placeAt = new BlockPos.MutableBlockPos();
 
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                double distanceRelative = (double) (dx * dx + dz * dz) / ( radius * radius);
+        for (int dx = -fixedRadius; dx <= fixedRadius; dx++) {
+            for (int dz = -fixedRadius; dz <= fixedRadius; dz++) {
+                double distanceRelative = (double) (dx * dx + dz * dz) / ( fixedRadius * fixedRadius);
                 if (distanceRelative > 1) continue;
-                if (fuzziness > 0 && distanceRelative * fuzziness > random.nextDouble()) continue;
-                int depth = Math.clamp(Math.round(radius/2.0 * (1 - distanceRelative)), 0, 3);
+                if (fuzzinessFixed > 0 && distanceRelative * fuzzinessFixed > randomSource.nextDouble()) continue;
+                int depth = Math.clamp(Math.round(fixedRadius /2.0 * (1 - distanceRelative)), 0, 3);
 
                 int testX = originX + dx;
                 int testZ = originZ + dz;
                 testPos.set(testX, originY, testZ);
 
-                if (!level.hasChunkAt(testPos)) continue;
-                if (level.getBiome(testPos).is(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)) continue;
+                if (!worldGenLevel.hasChunkAt(testPos)) continue;
+                if (worldGenLevel.getBiome(testPos).is(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)) continue;
 
-                int height = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, testX, testZ);
+                int height = worldGenLevel.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, testX, testZ);
 
-                for (int yAbove = 0; yAbove <= radius; yAbove++) {
+                for (int yAbove = 0; yAbove <= fixedRadius; yAbove++) {
                     int testY = originY + yAbove;
-                    if (testY > maxY) break;
+                    if (testY > maxYFixed) break;
                     cursor.set(testX, testY, testZ);
-                    if (level.getBiome(cursor).is(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)) break;
+                    if (worldGenLevel.getBiome(cursor).is(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)) break;
                     above.set(testX, testY + 1, testZ);
                     if (above.getY() >= height) break;
-                    if (!isNonsolid(cursor, level) && isNonsolid(above, level)) {
-                        placed |= placeColumn(level, cursor, placeAt, depth, replaceable, material, ruCompat);
+                    if (!isNonsolid(cursor, worldGenLevel) && isNonsolid(above, worldGenLevel)) {
+                        placed |= placeColumn(worldGenLevel, cursor, placeAt, depth, replaceableBlocks, material, ruCompat);
                         break;
                     }
                 }
-                for (int yBelow = 1; yBelow <= radius; yBelow++) {
+                for (int yBelow = 1; yBelow <= fixedRadius; yBelow++) {
                     int testY = originY - yBelow;
-                    if (testY < minY) break;
+                    if (testY < minYFixed) break;
                     cursor.set(testX, testY, testZ);
-                    if (level.getBiome(cursor).is(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)) break;
+                    if (worldGenLevel.getBiome(cursor).is(MDBiomeTags.NO_CUSTOM_CAVE_FLOOR)) break;
                     above.set(testX, testY, testZ);
-                    if (!isNonsolid(cursor, level) && isNonsolid(above, level)) {
-                        placed |= placeColumn(level, cursor, placeAt, depth, replaceable, material, ruCompat);
+                    if (!isNonsolid(cursor, worldGenLevel) && isNonsolid(above, worldGenLevel)) {
+                        placed |= placeColumn(worldGenLevel, cursor, placeAt, depth, replaceableBlocks, material, ruCompat);
                         break;
                     }
                 }
