@@ -163,7 +163,6 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     }
 
     private static void removeTabContents(BuildCreativeModeTabContentsEvent event) {
-        if (!MDCreativeTabContents.removeItemsFromTabs()) return;
         event.removeIf(MDCreativeTabContents::itemDisabled,
                 CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
